@@ -1,0 +1,1337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Java Notes: Encapsulation, Constructors, this keyword and POJO Classes</title>
+<meta name="claude:search" content="Complete Java encapsulation notes for beginners: private variables, setters and getters, validation, the shadowing problem and this keyword, constructors, default constructor, constructor overloading, this() chaining, POJO classes, array of objects, the Scanner buffer problem and comma separated input. Includes animated code traces with stack and heap, model interview answers, interview questions in points, and a coding lab with 10 Java problems, a built-in runner and hidden test cases.">
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#131a30;--line:#262f52;--txt:#e6e9f5;--mut:#9aa4c7;--a:#7c5cff;--b:#22d3ee;--c:#f472b6;--ok:#4ade80;--y:#fde68a;--term:#05070d;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*:before,*:after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(900px 500px at 10% -5%,#2a1f6b55,transparent),radial-gradient(800px 500px at 100% 10%,#0e7490440,transparent),var(--bg);color:var(--txt);font:16px/1.65 "Segoe UI",system-ui,sans-serif}
+.w{max-width:1040px;margin:0 auto;padding:28px 18px 60px}
+h1{font:800 clamp(28px,5vw,44px)/1.15 "Segoe UI",sans-serif;margin:0 0 8px;background:linear-gradient(90deg,var(--b),var(--a),var(--c));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mut);margin:0 0 22px}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+nav a{color:var(--txt);text-decoration:none;font-size:14px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--panel);transition:transform .2s,border-color .2s}
+nav a:hover,nav a:focus-visible{border-color:var(--b);outline:none;transform:translateY(-2px)}
+h2{font-size:24px;margin:42px 0 14px;padding-left:12px;border-left:4px solid var(--b)}
+h3{margin:0 0 8px;font-size:18px;color:var(--b)}
+.card{background:linear-gradient(145deg,var(--panel),#0f1528);border:1px solid var(--line);border-radius:14px;padding:18px;margin:14px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:14px 0}
+.grid .card{margin:0}
+.imp{border-color:#f472b688;background:linear-gradient(145deg,#2a1230,#131a30)}
+.tip{border-color:#22d3ee77;background:linear-gradient(145deg,#0b2a35,#131a30)}
+.bad{border-color:#f8717188;background:linear-gradient(145deg,#2f1218,#131a30)}
+.okc{border-color:#4ade8077;background:linear-gradient(145deg,#0f2a1b,#131a30)}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin:12px 0}
+table{border-collapse:collapse;width:100%;min-width:480px;font-size:15px}
+th{background:linear-gradient(90deg,#3b2a9a,#0e7490);text-align:left;padding:10px 12px}
+td{padding:9px 12px;border-top:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:#ffffff08}
+code{background:#7c5cff26;color:#c4b5fd;padding:1px 6px;border-radius:5px;font-family:Consolas,Menlo,monospace;font-size:.92em}
+p{margin:6px 0}ul,ol{margin:6px 0;padding-left:22px}li{margin:3px 0}
+.note{margin-top:10px;color:var(--mut);font-size:14.5px}.note b{color:var(--ok)}
+.rv{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease}
+.rv.in{opacity:1;transform:none}
+.term{background:var(--term);border:1px solid #1d2745;border-radius:10px;overflow:hidden;margin:10px 0}
+.bar{display:flex;gap:6px;align-items:center;padding:7px 12px;background:#0d1426;color:var(--mut);font:12px Consolas,monospace}
+.bar i{width:10px;height:10px;border-radius:50%;background:#ff5f57}.bar i:nth-child(2){background:#febc2e}.bar i:nth-child(3){background:#28c840}.bar span{margin-left:8px}
+pre{margin:0;padding:14px;overflow-x:auto;font:14px/1.7 Consolas,Menlo,monospace;color:#d7def7;white-space:pre}
+pre.out{border-top:1px dashed #263055;color:#a7f3c0;font-size:13px;line-height:1.5}
+.k{color:#f472b6;font-weight:600}.s{color:#fbbf24}.n{color:#a78bfa}.cm{color:#6b7599}
+/* type diagrams */
+.tg{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.tc{border:1px solid var(--line);border-radius:12px;background:#0a0f1f;padding:8px;text-align:center}
+.tc svg{width:100%;height:auto;display:block}
+.tc h4{margin:2px 0 0;font-size:15px}
+.tc.yes{border-color:#4ade8088}.tc.no{border-color:#f8717199}
+.tc .st{font-size:12px;font-weight:700}.yes .st{color:var(--ok)}.no .st{color:#f87171}
+/* tracer */
+button{font:600 14px "Segoe UI",sans-serif;color:#fff;background:linear-gradient(135deg,var(--a),var(--c));border:0;border-radius:999px;padding:8px 18px;cursor:pointer;transition:transform .2s}
+button:hover{transform:translateY(-2px)}
+button:disabled{opacity:.4;cursor:default;transform:none}
+.rs{background:#2f1218;border:1px solid #f8717188}
+.xb{background:var(--panel);border:1px solid var(--line);padding:6px 14px}
+.launch{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:14px 0 0}
+.lc{border:1px solid var(--line);border-radius:12px;background:#0a0f1f;padding:14px}
+.lc h4{margin:0 0 6px;font-size:16px}.lc p{margin:0 0 12px;color:var(--mut);font-size:14px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mut)}
+.legend i{display:inline-block;width:26px;border-top:3px dashed var(--y);vertical-align:middle;margin-right:6px}
+.legend i.r{border-color:#f87171}.legend i.d{width:10px;height:10px;border:0;border-radius:50%;background:var(--b);box-shadow:0 0 8px var(--b)}
+.modal{position:fixed;inset:0;z-index:50;background:#030611ec;display:flex;align-items:center;justify-content:center;padding:10px}
+.modal[hidden]{display:none}
+.mbox{width:100%;max-width:1420px;max-height:100%;background:#0b1020;border:1px solid var(--line);border-radius:16px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 80px #000a;animation:mi .3s ease-out}
+@keyframes mi{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+.mhead{display:flex;align-items:center;gap:10px;padding:8px 14px;border-bottom:1px solid var(--line)}
+.mhead b{flex:1}
+.mstage{position:relative;margin:8px auto;overflow:hidden;flex:none}
+#cv{position:absolute;left:0;top:0;width:1360px;height:640px;transform-origin:0 0;background:linear-gradient(160deg,#151b2e,#0a0e1a);border-radius:12px}
+.cvg{position:absolute;left:34px;top:22px;width:1292px;display:grid;grid-template-columns:350px 370px 410px;column-gap:81px;align-items:start}
+.blk{margin-bottom:16px}
+.ch{font:700 12px Consolas,monospace;color:var(--mut);margin:0 0 2px 24px;letter-spacing:.04em}
+.L{font:14px/26px Consolas,Menlo,monospace;white-space:pre;color:#cbd5f5}
+.L>span{padding:2px 5px;border-radius:5px;transition:background-color .25s}
+.L.vis>span{color:#fff}
+.L.on>span{background:#22d3ee33;box-shadow:0 0 0 1px #22d3ee88}
+.L.ms>span{background:#f8717133;box-shadow:0 0 0 1px #f8717199}
+#tsvg{position:absolute;left:0;top:0;width:1360px;height:640px;pointer-events:none;overflow:visible}
+.tr{fill:none;stroke:var(--y);stroke-width:2.4;stroke-dasharray:8 6;stroke-linecap:round;opacity:.5}
+.tr.cur{opacity:1}.tr.sh{stroke-dasharray:none}.tr.ms{stroke:#f87171}
+#dot{fill:#22d3ee;filter:drop-shadow(0 0 7px #22d3ee)}
+.memrow{display:flex;align-items:center;margin-top:10px}
+.seg{flex:1;border:2px solid #22d3ee99;border-radius:14px;padding:8px 10px;min-height:196px;background:#0a0f1f99}
+.seg h5{margin:0 0 8px;font:700 14px Consolas,monospace;color:#5eead4;text-align:center}
+.lk{flex:0 0 34px;height:0;border-top:3px dashed var(--y);opacity:0;transition:opacity .4s}
+.lk.on{opacity:1}
+.frm{border:2px dashed var(--y);border-radius:10px;padding:8px;margin-top:6px;min-height:60px}
+.frm b{display:block;font:12px Consolas,monospace;color:var(--mut);margin-bottom:4px}
+.chip{display:inline-block;font:14px Consolas,monospace;background:#0f2a1b;border:1px solid #4ade80aa;border-radius:6px;padding:2px 8px;margin:2px 4px 2px 0}
+.adr{font:700 15px Consolas,monospace;color:#5eead4;margin-bottom:4px;text-align:center}
+.fld{display:flex;align-items:center;gap:8px;margin:5px 0;font:14px Consolas,monospace}
+.fld span{width:40px;text-align:right;color:#5eead4}
+.fld i{flex:1;font-style:normal;text-align:center;border:1.5px solid #4ade80aa;border-radius:6px;background:#0f2a1b;padding:1px 6px}
+.pop{animation:pop .45s ease-out}
+@keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}
+.cons{margin-top:10px;background:var(--term);border:1px solid #1d2745;border-radius:10px;padding:6px 12px;font:14px/1.5 Consolas,monospace;color:#a7f3c0;min-height:84px;white-space:pre-wrap}
+.cons.er{color:#fca5a5;border-color:#f8717188}
+.mfoot{padding:8px 14px 12px;border-top:1px solid var(--line);display:grid;gap:8px}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.cnt{color:var(--mut);font-size:14px;margin-left:auto}
+.msg{padding:8px 12px;border-radius:10px;border-left:4px solid var(--b);background:#0b2a35;height:72px;overflow:hidden;font-size:15px;line-height:1.45}
+.msg.er{border-color:#f87171;background:#2f1218}
+.voicebar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;color:var(--mut);font-size:13px}.voicebar label{display:flex;align-items:center;gap:7px}.voicebar input{accent-color:var(--b)}.voicehint{color:#5eead4}
+.rot{display:none;color:var(--mut);font-size:13px}
+/* lab */
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px;margin-top:12px}
+.pc{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:12px;background:#0a0f1f;padding:10px 12px}
+.pc.ok{border-color:#4ade8088}
+.pn{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:linear-gradient(135deg,var(--a),var(--c))}
+.pm{flex:1;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;font-size:14.5px}
+.lv{font-size:11.5px;font-weight:700;border-radius:999px;padding:1px 9px;border:1px solid}
+.lv.Easy{color:#4ade80;border-color:#4ade8088}.lv.Medium{color:#fbbf24;border-color:#fbbf2488}.lv.Hard{color:#f87171;border-color:#f8717188}.lv.Done{color:#5eead4;border-color:#5eead488}
+.ide{z-index:60;padding:0}
+.idebox{width:100%;height:100%;display:flex;flex-direction:column;background:#0b0f1a}
+.idehead{display:flex;align-items:center;gap:10px;padding:8px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.idehead b{font-size:16px}.sp{flex:1}
+.idebody{flex:1;min-height:0;display:grid;grid-template-columns:minmax(300px,5fr) 6fr}
+.idel{overflow:auto;padding:14px 18px;border-right:1px solid var(--line);font-size:15px}
+.idel h4{margin:16px 0 4px;font-size:16px}.idel .pt{font-size:20px;margin:0 0 8px;padding:0;border:0}
+.idel ul,.idel ol{margin:4px 0 4px;padding-left:22px}.idel code{font-size:13px}
+.dobox{border:1px solid #4ade8066;border-radius:10px;margin:14px 0;background:#0f2a1b44}
+.dohd{padding:8px 12px;font-weight:700;color:#4ade80;border-bottom:1px solid #4ade8044}
+.dobox ol{padding:8px 12px 8px 32px;margin:0}.dobox li{margin:5px 0}
+pre.io{margin:4px 0 8px;padding:8px 12px;background:#161b27;border:1px solid #232b40;border-radius:8px;font:13px/1.55 Consolas,Menlo,monospace;color:#d7def7;white-space:pre-wrap;overflow-x:auto}
+.ider{display:flex;flex-direction:column;min-height:0;min-width:0}
+.edtop{display:flex;align-items:center;gap:12px;padding:6px 12px;color:var(--mut);font-size:13px;border-bottom:1px solid var(--line)}
+.edtop button{margin-left:auto}
+.edwrap{display:flex;flex:1 1 55%;min-height:200px;background:#05070d}
+.gut{margin:0;padding:12px 8px;min-width:42px;text-align:right;color:#4b557c;font:13.5px/21px Consolas,Menlo,monospace;overflow:hidden;user-select:none;background:#080b14}
+#ed{flex:1;border:0;outline:0;resize:none;background:transparent;color:#d7def7;padding:12px;font:13.5px/21px Consolas,Menlo,monospace;white-space:pre;overflow:auto;tab-size:4}
+.ibar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 12px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#0d1220}
+.ibar .gr{background:linear-gradient(135deg,#16a34a,#22c55e)}.ibar .or{background:linear-gradient(135deg,#f97316,#fb923c)}
+.ibar textarea{flex:1;min-width:140px;height:34px;resize:none;background:#05070d;color:#d7def7;border:1px solid var(--line);border-radius:8px;padding:6px 8px;font:12.5px Consolas,monospace}
+.ires{flex:1 1 40%;min-height:140px;overflow:auto;padding:10px 12px}
+.hint{color:var(--mut);font-size:14px}
+.sum{padding:10px 12px;border-radius:10px;font-weight:700;margin-bottom:8px}
+.sum.p{background:#0f2a1b;color:#4ade80;border:1px solid #4ade8077}.sum.f{background:#2f1218;color:#fca5a5;border:1px solid #f8717188}
+.rc{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:8px 0;background:#0a0f1f}
+.rc.p{border-left:4px solid #4ade80}.rc.f{border-left:4px solid #f87171}
+.rh{display:flex;justify-content:space-between;gap:8px}.rc.p .st{color:#4ade80}.rc.f .st{color:#f87171}
+.rl{font-size:12px;color:var(--mut);margin-top:6px}.rl.er{color:#fca5a5;font:13px Consolas,monospace;white-space:pre-wrap}
+@media (max-width:860px){.idebody{grid-template-columns:1fr;grid-template-rows:minmax(0,4fr) minmax(0,6fr)}.idel{border-right:0;border-bottom:1px solid var(--line)}}
+/* qa */
+.q{border-left:4px solid var(--a)}
+.qh{display:flex;gap:10px;align-items:flex-start;margin-bottom:12px}
+.qn{flex:none;background:linear-gradient(135deg,var(--a),var(--c));color:#fff;font-weight:700;font-size:13px;padding:3px 10px;border-radius:999px;margin-top:2px}
+.qt{font-weight:600}
+.ans{background:#05070d;border:1px solid #1d2745;border-radius:10px;padding:12px 14px 12px 8px;border-left:4px solid var(--ok)}
+.ans b.l{color:var(--ok);margin-left:6px}.ans ul{margin:6px 0 2px;padding-left:24px}.ans li::marker{color:var(--b)}
+.tag{display:inline-block;font-size:12px;font-weight:700;color:#0b1020;background:linear-gradient(90deg,var(--b),var(--c));border-radius:999px;padding:1px 9px;margin-left:8px;vertical-align:middle}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.pop{animation:none}nav a,button{transition:none}}
+
+.fig{margin:14px 0;border:1px solid var(--line);border-radius:14px;background:#0a0f1f;padding:10px}.fig svg{width:100%;height:auto;display:block}.fig figcaption{color:var(--mut);font-size:13.5px;text-align:center;margin-top:4px}
+</style>
+</head>
+<body>
+<div class="w">
+<h1 class="rv">Java Notes: Encapsulation, Constructors, this keyword and POJO Classes</h1>
+<p class="sub rv">One complete set of notes for the whole encapsulation module: why we need it, the two steps to achieve it, setters and getters, the shadowing problem and <code>this</code>, constructors (default, overloaded, chained), POJO classes, an employee management system with an array of objects, plus <b>exactly how to answer these topics in an interview</b>. Every code topic has an <b>animated trace</b> (press Open animation) and the page ends with a <b>coding lab</b> of 10 problems with a built-in Java runner and hidden test cases.</p>
+<nav><a href="#rev">Revision</a><a href="#what">What is it</a><a href="#java">In Java</a><a href="#setget">Setters, getters, this</a><a href="#ctor">Constructors</a><a href="#chain">this() chaining</a><a href="#pojo">POJO</a><a href="#arr">Array of objects</a><a href="#how">How to answer</a><a href="#cheat">Cheat sheet</a><a href="#iq">Interview questions</a><a href="#lab">Practice lab</a></nav>
+
+<h2 id="rev">1. Quick revision before encapsulation</h2>
+<div class="grid rv">
+<div class="card tip"><h3>Method overloading (compile time polymorphism)</h3><ul><li>Creating <b>multiple methods with the same name in the same class</b> (for example <code>substring(int)</code> and <code>substring(int, int)</code>).</li><li>The difference must be in the <b>parameters</b>: number, data type or order.</li><li>Also called <b>compile time polymorphism</b>, <b>static binding</b> and <b>early binding</b>. The compiler decides which method runs, so it is fixed (static) before the program runs.</li></ul></div>
+<div class="card"><h3>How the compiler picks the method</h3><ol><li>Match the <b>name</b>.</li><li>Match the <b>number</b> of parameters.</li><li>Match the <b>data types</b>.</li><li>If still nothing matches, try <b>implicit type casting</b>.</li><li>If nothing works: compilation error. If two methods can both accept the arguments: <b>ambiguity error</b>.</li></ol></div>
+<div class="card"><h3>What does NOT take part</h3><p>Return type, access modifier and the method body. Only the <b>signature</b> (name + parameters) matters. <code>main</code> can be overloaded, but the JVM only starts <code>public static void main(String[] args)</code>.</p></div>
+</div>
+<div class="grid rv">
+<div class="card okc"><h3>OOPS: what the letters mean</h3><p><b>O</b>bject <b>O</b>riented <b>P</b>rogramming <b>S</b>ystem. It is called a <i>system</i> because it is a <b>combination of components</b>: classes, objects and the four pillars <b>encapsulation, inheritance, polymorphism, abstraction</b>. If one pillar is weak, the whole building collapses.</p></div>
+<div class="card"><h3>Class vs object</h3><p>A <b>class</b> is an imaginary blueprint (like a house plan: you cannot live in it). An <b>object</b> is real: a block of memory in the RAM (heap). One class, many objects. Variables of an object are its <b>state</b> (also called attributes or fields); methods are its <b>behaviour</b>.</p></div>
+<div class="card"><h3>Why every topic exists</h3><ul><li><b>Variable:</b> stores data and decides where it lives.</li><li><b>Data type:</b> decides size and the kind of data allowed.</li><li><b>Method:</b> code reusability.</li><li><b>OOPS:</b> readable, maintainable, secure code. It is the foundation of system design and Spring Boot.</li></ul></div>
+</div>
+
+<h2 id="what">2. What is encapsulation? (start with the real world)</h2>
+<p class="rv">Do not start with code. Look around: every <b>important</b> thing has <b>security</b>, and you can reach it only in a <b>controlled, indirect</b> way.</p>
+<div class="tbl rv"><table>
+<tr><th>Real object</th><th>Most important part</th><th>Security (direct access blocked)</th><th>Indirect access (allowed)</th></tr>
+<tr><td>Human body</td><td>Brain</td><td>Skull</td><td>Sense organs: eyes, ears, skin send signals</td></tr>
+<tr><td>Human body</td><td>Heart</td><td>Rib cage</td><td>Emotions and exercise change the heartbeat</td></tr>
+<tr><td>Air conditioner</td><td>Coolant gas</td><td>Casing and shield</td><td>Remote: change the temperature</td></tr>
+<tr><td>Camera</td><td>Lens</td><td>Protective glass</td><td>Zoom / focus dial</td></tr>
+<tr><td>ATM</td><td>Cash notes</td><td>Locked machine, bank rules</td><td>Insert card, enter PIN, withdraw up to your balance</td></tr>
+<tr><td>Medicine</td><td>Powder</td><td>Capsule shell</td><td>You swallow the capsule</td></tr>
+</table></div>
+<figure class="fig rv"><svg viewBox="0 0 640 210" role="img" aria-label="Direct access is blocked, indirect access through a public setter and getter is allowed">
+<defs><marker id="mr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#f87171"/></marker><marker id="mg" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#4ade80"/></marker></defs>
+<g font-family="Segoe UI,sans-serif" text-anchor="middle">
+<rect x="10" y="50" width="130" height="110" rx="12" fill="#1b2347" stroke="#7c5cff" stroke-width="2"/><text x="75" y="100" fill="#e6e9f5" font-size="15" font-weight="700">Outside code</text><text x="75" y="122" fill="#9aa4c7" font-size="12">(main method, a hacker)</text>
+<rect x="300" y="14" width="320" height="182" rx="16" fill="#0b2a3555" stroke="#22d3ee" stroke-width="2"/><text x="460" y="36" fill="#22d3ee" font-size="13" font-weight="700">Object (the class)</text>
+<rect x="430" y="64" width="170" height="108" rx="12" fill="#2f1218" stroke="#f87171" stroke-width="2"/><text x="515" y="100" fill="#fca5a5" font-size="14" font-weight="700">private balance</text><text x="515" y="122" fill="#fca5a5" font-size="12">the most important data</text>
+<rect x="294" y="60" width="12" height="48" rx="3" fill="#f87171"/><text x="262" y="50" fill="#f87171" font-size="12" font-weight="700">Step 1: private</text>
+<rect x="286" y="124" width="28" height="48" rx="6" fill="#0f2a1b" stroke="#4ade80" stroke-width="2"/><text x="300" y="192" fill="#4ade80" font-size="12" font-weight="700">Step 2: public setter / getter</text>
+<path d="M142 84 L288 84" stroke="#f87171" stroke-width="2.5" stroke-dasharray="7 6" fill="none" marker-end="url(#mr)"/><text x="206" y="74" fill="#f87171" font-size="12">direct access ✗</text>
+<path d="M142 148 L284 148 M316 148 L428 148" stroke="#4ade80" stroke-width="2.5" stroke-dasharray="7 6" fill="none" marker-end="url(#mg)"/><text x="206" y="166" fill="#4ade80" font-size="12">indirect access ✓</text>
+<circle r="6" fill="#f87171"><animateMotion dur="2.4s" repeatCount="indefinite" path="M142 84 L286 84"/></circle>
+<circle r="6" fill="#4ade80"><animateMotion dur="3s" repeatCount="indefinite" path="M142 148 L428 148"/></circle>
+</g></svg><figcaption>The red dot is stopped by the private wall. The green dot passes through the public setter / getter gate.</figcaption></figure>
+<div class="card imp rv"><h3>The definition to remember</h3><p><b>Encapsulation is a process of providing security to the most important data members of an object.</b> It is done in <b>two steps</b>:</p><ol><li><b>Prevent direct access</b>: declare the data members <code>private</code> (an access modifier).</li><li><b>Provide controlled (indirect) access</b>: through <code>public</code> setters and getters (and constructors).</li></ol><p class="note">“Binding / wrapping data and methods into a single unit” is also correct, but give the definition above and then explain the purpose behind it. Never just recite a definition you have memorised.</p></div>
+
+<h2 id="java">3. Encapsulation in Java: the bank account</h2>
+<div class="grid rv">
+<div class="card bad"><h3>Without encapsulation</h3><p>A bank object has a <code>balance</code>. If anyone can write <code>sbi.balance = -100000;</code>, a negative balance becomes possible and every calculation goes wrong. A hacker could even change it. The most important data member needs security.</p></div>
+<div class="card"><h3>Access modifiers</h3><div class="tbl" style="margin:0"><table style="min-width:0"><tr><th>Modifier</th><th>Accessible</th></tr><tr><td><code>private</code></td><td>only inside the same class</td></tr><tr><td>(none) default</td><td>same package</td></tr><tr><td><code>protected</code></td><td>same package and children</td></tr><tr><td><code>public</code></td><td>everywhere in the project</td></tr></table></div><p class="note">For now: <b>private for data, public for setters/getters</b>.</p></div>
+</div>
+<div class="term rv"><div class="bar"><i></i><i></i><i></i><span>BankAccount: steps 1 and 2</span></div><pre class="jc">class BankAccount {
+    private int balance;                    // step 1: direct access prevented
+
+    public void setBalance(int x) {         // step 2: controlled access (setter)
+        balance = x;
+    }
+    public int getBalance() {               // step 2: controlled access (getter)
+        return balance;
+    }
+}</pre></div>
+<div class="launch rv"><div class="lc"><h4>1. Direct access is blocked</h4><p>Main tries sbi.balance and the compiler refuses.</p><button type="button" data-p="0">▶ Open animation</button></div><div class="lc"><h4>2. Setter and getter</h4><p>How the value travels in and out of the object.</p><button type="button" data-p="1">▶ Open animation</button></div><div class="lc"><h4>3. Validation + System.exit</h4><p>A negative balance is rejected inside the setter.</p><button type="button" data-p="2">▶ Open animation</button></div></div>
+<div class="grid rv">
+<div class="card okc"><h3>Why validation lives in the setter</h3><p>Using <code>private</code> plus a setter that simply assigns is not enough: <code>setBalance(-100000)</code> would still work. The setter is the <b>guard</b>: <code>if (x &gt;= 0) balance = x; else { message; System.exit(0); }</code>. Now the rule is written in <b>one place</b> and nobody can break it.</p></div>
+<div class="card"><h3>System.exit(0)</h3><p>Terminates the program immediately (abrupt termination). Without it, control returns to <code>main</code> after the message and the next line would still print a misleading balance. The integer is the exit code (0 = normal).</p></div>
+</div>
+<div class="card tip rv"><h3>Applying it to any problem</h3><ol><li>Create the <b>class</b> and its attributes (the has-part).</li><li>Decide which data is important and make it <b>private</b>.</li><li>Add <b>public setters</b> and <b>public getters</b>.</li><li>Add <b>validation</b> inside the setter if some values are illegal.</li><li>Create objects in <code>main</code> and test them.</li></ol></div>
+
+<h2 id="setget">4. Setters, getters, shadowing and the this keyword</h2>
+<p class="rv">Imagine you are a junior developer. You write the code, your manager reviews it, and you improve it again and again. This is exactly how real code evolves:</p>
+<div class="tbl rv"><table>
+<tr><th>Version</th><th>What you wrote</th><th>Manager’s feedback</th></tr>
+<tr><td>1</td><td><code>setter1()</code>, <code>setter2()</code>, <code>getter1()</code></td><td>Names say nothing. With 100 variables, what is <code>setter95</code>? Use <code>setCid</code>, <code>setCname</code>, <code>getCid</code> (camelCase).</td></tr>
+<tr><td>2</td><td>Three setters for three variables</td><td>Too many methods. Merge them into <b>one setter</b> with three parameters.</td></tr>
+<tr><td>3</td><td>One getter for all three?</td><td><b>Impossible:</b> a method has only one return type and only one return statement. So getters stay separate.</td></tr>
+<tr><td>4</td><td>Parameters named <code>x, y, z</code></td><td>Parameter names must match the variable they set: <code>cid, cname, cnum</code> (convention).</td></tr>
+<tr><td>5</td><td><code>cid = cid;</code> prints default values!</td><td>Shadowing problem. Use <code>this.cid = cid;</code></td></tr>
+<tr><td>6</td><td>Setter named <code>setCustomerData</code> that returns nothing</td><td>A setter that never returns anything does not need a return type: this is a <b>constructor</b> (next topic).</td></tr>
+</table></div>
+<div class="grid rv">
+<div class="card bad"><h3>The shadowing problem</h3><p>If a local variable (a parameter) has the <b>same name</b> as an instance variable, the compiler cannot tell which one you mean. Inside the method the <b>local variable wins</b> (it shadows the instance variable). <code>cid = cid;</code> copies the local onto itself and the object never gets the data.</p></div>
+<div class="card okc"><h3>The solution: this</h3><p><code>this</code> is a <b>dynamic reference variable</b> created by Java automatically for the <b>currently executing object</b>. <code>this.cid</code> always means the instance variable; plain <code>cid</code> means the local one. If you print <code>this</code> and the outside reference (<code>c</code>) you get the same address, because they point to the same object.</p></div>
+</div>
+<div class="launch rv"><div class="lc"><h4>1. The bug: cid = cid</h4><p>Watch 101 get lost because of shadowing.</p><button type="button" data-p="3">▶ Open animation</button></div><div class="lc"><h4>2. The fix: this.cid = cid</h4><p>The same program, now correct.</p><button type="button" data-p="4">▶ Open animation</button></div></div>
+<div class="grid rv">
+<div class="card"><h3>Remember about this</h3><ul><li>Left side <code>this.x</code> = instance variable (heap). Right side <code>x</code> = local variable (stack).</li><li>If the names are different (<code>this.cid = id</code>), <code>this</code> is not compulsory, but it is a good habit.</li><li><code>this</code> exists only while an object is executing. It can be used in methods and constructors.</li></ul></div>
+<div class="card tip"><h3>Eclipse shortcuts (type it manually first)</h3><ul><li>Right click, <b>Source</b>, <b>Generate Getters and Setters</b>, Select All, Generate.</li><li>Right click, <b>Source</b>, <b>Generate Constructor using Fields</b>.</li><li>Zero-parameter constructor: type the class name then <code>Ctrl + Space</code>.</li><li>Naming: class = <code>Customer</code>, variable = <code>cname</code>, methods = <code>getCname()</code>, packages = <code>com.hr.employee</code>.</li></ul></div>
+</div>
+
+<h2 id="ctor">5. Constructors</h2>
+<div class="card imp rv"><h3>What is a constructor?</h3><p>A constructor is a <b>specialised setter</b> that sets the data of the private members <b>automatically during object creation</b>. Every time you wrote <code>new Dog()</code> you were already calling one: the <code>( )</code> after the class name is a <b>call to a constructor</b>.</p><ul><li>Its name must be <b>exactly the same as the class name</b> (this is how Java knows it must run at object creation).</li><li>It has <b>no return type</b> (a setter never returns anything). If you write <code>void</code> it becomes an ordinary method.</li><li>It is called <b>during object creation</b>, with <code>new</code>. You cannot call it separately later.</li></ul></div>
+<div class="tbl rv"><table>
+<tr><th></th><th>Setter method</th><th>Constructor</th></tr>
+<tr><td>Name</td><td>Anything (<code>setCid</code>)</td><td>Same as the class name</td></tr>
+<tr><td>Return type</td><td>Compulsory (<code>void</code>)</td><td>Not allowed / not required</td></tr>
+<tr><td>When called</td><td>After the object exists, by <code>obj.setCid()</code></td><td>During object creation, by <code>new</code></td></tr>
+<tr><td>How many times</td><td>As many times as you like on one object</td><td>Once per object (you must create a new object to call it again)</td></tr>
+</table></div>
+<div class="launch rv"><div class="lc"><h4>Trace: new Customer(1, "Arun")</h4><p>See the constructor fill the object in the heap.</p><button type="button" data-p="5">▶ Open animation</button></div></div>
+<div class="grid rv">
+<div class="card tip"><h3>Reading new Customer(1, "Arun")</h3><ol><li><code>new</code> = a brand new block of memory with an address.</li><li>The class is checked: instance variables get <b>default values</b>.</li><li><code>( )</code> = constructor call. Java matches the arguments with the constructor parameters (number, type, order).</li><li>The constructor body runs and updates the memory.</li><li>Control returns to the line; the address is stored in the reference variable.</li></ol></div>
+<div class="card okc"><h3>Default constructor</h3><ul><li>A <b>zero-parameter, empty-body</b> constructor named after the class.</li><li>Given by the <b>Java compiler</b> (not the JVM) <b>only if you did not write any constructor</b>.</li><li>This is why <code>new Dog()</code> never failed in the earlier classes.</li></ul></div>
+</div>
+<div class="grid rv">
+<div class="card bad"><h3>The trap</h3><p>The moment you write <b>even one</b> constructor, the default one disappears. Then <code>new Customer()</code> fails with a <b>compilation error</b> “constructor Customer() is undefined”. It is not an exception. Fix: write the zero-parameter constructor yourself, or remove all constructors.</p></div>
+<div class="card"><h3>Why keep a zero-parameter constructor?</h3><p>Sometimes you want an <b>empty object</b> now and the data later (through setters). The zero-parameter constructor gives that facility.</p></div>
+</div>
+<div class="launch rv"><div class="lc"><h4>The missing constructor error</h4><p>Why new Customer() fails after you write a constructor.</p><button type="button" data-p="6">▶ Open animation</button></div><div class="lc"><h4>Constructor overloading</h4><p>Two constructors, two objects, two addresses.</p><button type="button" data-p="7">▶ Open animation</button></div></div>
+<div class="card okc rv"><h3>Constructor overloading</h3><p>A class can have <b>any number of constructors</b> with the same name as long as the <b>parameters differ</b> (number, type or order). All the method overloading rules apply; the difference is that this is a constructor, so it is called <b>constructor overloading</b>. Use as many as your use case needs.</p></div>
+
+<h2 id="chain">6. Constructor chaining with this()</h2>
+<div class="card imp rv"><h3>What is local constructor chaining?</h3><p>Calling <b>one constructor from another constructor of the same class</b> using <code>this(...)</code>. It is called <b>local</b> because it happens inside one class. (Chaining between two classes is done with <code>super(...)</code>, which comes with inheritance.) <b>Constructor chaining</b> is the general term for one constructor calling another.</p><ul><li><code>this(...)</code> must be the <b>first line</b> of the constructor, otherwise: <i>“Constructor call must be the first statement in a constructor”</i>.</li><li>It is allowed <b>only inside a constructor</b>, never in a normal method.</li><li>Java picks the constructor by the arguments: <code>this()</code> = zero parameters, <code>this(name)</code> = the one-String constructor.</li><li>When the called constructor finishes, control <b>returns to the line after <code>this(...)</code></b>.</li></ul></div>
+<div class="launch rv"><div class="lc"><h4>this() calls the zero-parameter constructor</h4><p>The values 2 and Alex are never used.</p><button type="button" data-p="8">▶ Open animation</button></div><div class="lc"><h4>Predict the output: this(cname)</h4><p>Three constructors chained: the trainer’s tricky example.</p><button type="button" data-p="9">▶ Open animation</button></div></div>
+<div class="card tip rv"><h3>Predict the output (try before pressing the animation)</h3><div class="term"><pre class="jc">Customer(int cid, String cname) { this(cname); }                 // A
+Customer(String cname)          { this(); this.cname = cname; }  // B
+Customer()                      { cid = 1; cname = "Arun"; }     // C
+
+new Customer(2, "Alex")  prints cid and cname</pre></div><p><b>Answer: 1 Alex.</b> A calls B, B calls C. C sets 1 and Arun, then B overwrites the name with Alex, and A has nothing more to do. The id 2 is never stored. Whenever you are confused: <b>trace the program line by line</b>.</p></div>
+<div class="tbl rv"><table>
+<tr><th><code>this</code> keyword</th><th><code>this( )</code> call</th></tr>
+<tr><td>A reference to the currently executing object</td><td>A call to another constructor of the same class</td></tr>
+<tr><td>Used to solve the shadowing problem</td><td>Used to achieve local constructor chaining</td></tr>
+<tr><td>Can be used in methods <b>and</b> constructors</td><td>Only inside a constructor</td></tr>
+<tr><td>Can be on <b>any line</b></td><td>Must be the <b>first line</b> of the constructor</td></tr>
+</table></div>
+
+<h2 id="pojo">7. POJO class</h2>
+<div class="card imp rv"><h3>POJO = Plain Old Java Object</h3><p>A POJO class is a simple, <b>independent</b> class that has exactly these five things:</p><ol><li><b>Private</b> instance variables</li><li>A <b>zero-parameter</b> constructor</li><li>A <b>parameterised</b> constructor</li><li>Public <b>setters</b></li><li>Public <b>getters</b></li></ol><p>“Independent” means it does not <code>extends</code> another class or <code>implements</code> an interface (you will see those later). It is simply an encapsulated class. It looks complicated but it is the easiest thing to write because Eclipse generates all of it.</p></div>
+<div class="grid rv">
+<div class="card okc"><h3>Why both a constructor AND setters?</h3><ul><li>The <b>constructor</b> sets the data <b>for the first time</b>, when the object is created.</li><li>The <b>setters</b> update the data <b>again and again</b>. You cannot call a constructor every time: that would create a new object.</li><li>Example: Sundar’s salary 2500 becomes 3000 after a year. Same object, one setter call.</li></ul></div>
+<div class="card"><h3>Why a zero-parameter constructor too?</h3><p>So you can create an object <b>without giving data</b> and fill it later with setters. If you only write the parameterised one, the default constructor is gone.</p></div>
+</div>
+<div class="launch rv"><div class="lc"><h4>Constructor once, setter many times</h4><p>Update a salary on the same object.</p><button type="button" data-p="10">▶ Open animation</button></div></div>
+<div class="term rv"><div class="bar"><i></i><i></i><i></i><span>Employee: a complete POJO class</span></div><pre class="jc">class Employee {
+    private int employeeId;
+    private String employeeName;
+    private double employeeSalary;
+
+    public Employee() { }                                        // zero-parameter
+    public Employee(int employeeId, String employeeName, double employeeSalary) {
+        this.employeeId = employeeId;
+        this.employeeName = employeeName;
+        this.employeeSalary = employeeSalary;
+    }
+    public int getEmployeeId() { return employeeId; }
+    public void setEmployeeId(int employeeId) { this.employeeId = employeeId; }
+    public String getEmployeeName() { return employeeName; }
+    public void setEmployeeName(String employeeName) { this.employeeName = employeeName; }
+    public double getEmployeeSalary() { return employeeSalary; }
+    public void setEmployeeSalary(double employeeSalary) { this.employeeSalary = employeeSalary; }
+}</pre></div>
+
+<h2 id="arr">8. Employee management system: an array of objects</h2>
+<p class="rv"><b>Problem:</b> the user decides how many employees there are. Read the id, name and salary of each employee, store them as objects and print them.</p>
+<div class="grid rv">
+<div class="card bad"><h3>The slow way</h3><p>Creating <code>e1</code>, <code>e2</code>, <code>e3</code> ... separately needs 4 lines per employee: 100 employees = 400 lines. The size is also not known beforehand.</p></div>
+<div class="card bad"><h3>The “one reference” mistake</h3><p>Creating the object in a loop and storing it in <b>one</b> reference <code>e</code> means each new object replaces the old one: <b>one reference can point to only one object</b>, so the previous employee becomes garbage and is deleted.</p></div>
+<div class="card okc"><h3>The solution</h3><p>Every employee is of the same type, so use a <b>fixed data structure: an array of objects</b>. <code>Employee[] emp = new Employee[n];</code> Store each object at <code>emp[i]</code>. The index changes every time, so no object is lost.</p></div>
+</div>
+<div class="card tip rv"><h3>Key facts</h3><ul><li>A new object array holds <b>null</b> in every slot (the default value of any object). No employee exists yet.</li><li>Object creation and storage happen in <b>loop 1</b> (input). Printing happens in a <b>separate loop 2</b>, otherwise output mixes with input.</li><li>Use <code>emp[i].getEmployeeName()</code> to print: <code>emp[i]</code> is the dynamic reference.</li><li>Print helpful prompts: <code>"Enter the employee ID of employee " + (i + 1)</code>.</li></ul></div>
+<div class="launch rv"><div class="lc"><h4>Array of Employee objects</h4><p>Watch the array slots fill up with addresses.</p><button type="button" data-p="11">▶ Open animation</button></div></div>
+<div class="term rv"><div class="bar"><i></i><i></i><i></i><span>Main: the final solution</span></div><pre class="jc">Scanner sc = new Scanner(System.in);
+System.out.println("Enter the number of employees");
+int n = sc.nextInt();
+Employee[] emp = new Employee[n];
+
+for (int i = 0; i &lt; emp.length; i++) {            // loop 1: input
+    System.out.println("Enter ID, name, salary of employee " + (i + 1));
+    int id = sc.nextInt();
+    String name = sc.next();
+    double salary = sc.nextDouble();
+    emp[i] = new Employee(id, name, salary);       // store the object in the array
+}
+for (int i = 0; i &lt; emp.length; i++) {            // loop 2: output
+    System.out.println("Employee ID: " + emp[i].getEmployeeId());
+    System.out.println("Employee Name: " + emp[i].getEmployeeName());
+    System.out.println("Employee Salary: " + emp[i].getEmployeeSalary());
+    System.out.println("----------");
+}</pre></div>
+<h3 style="margin-top:22px">Two input problems you will meet</h3>
+<div class="grid rv">
+<div class="card bad"><h3>1. The buffer problem</h3><p>Pressing Enter is also an input: the character <code>\n</code>. <code>nextInt()</code> reads only the number and leaves the Enter in the buffer, so the next <code>nextLine()</code> reads that leftover Enter and returns an <b>empty string</b>. Fix: write one <b>dummy</b> <code>sc.nextLine();</code> after the integer input. (<code>next()</code> reads one word only, so a name like “Arjun Kumar” needs <code>nextLine()</code>.)</p></div>
+<div class="card tip"><h3>2. Comma separated input</h3><p>If the user gives <code>100,Arjun Kumar,10000</code> in one line, read it with <code>nextLine()</code> (it is always a <b>String</b>), cut it with <code>split(",")</code> (returns a <b>String array</b>), and convert the parts: <code>Integer.parseInt(p[0])</code>, <code>Double.parseDouble(p[2])</code>. You cannot type cast a String to int because explicit type casting works only for primitive types. <code>parseInt</code> and <code>parseDouble</code> come from the <b>wrapper classes</b>.</p></div>
+</div>
+<div class="launch rv"><div class="lc"><h4>The buffer problem</h4><p>nextInt then nextLine: why the name is empty.</p><button type="button" data-p="12">▶ Open animation</button></div><div class="lc"><h4>The fix</h4><p>The dummy nextLine().</p><button type="button" data-p="13">▶ Open animation</button></div><div class="lc"><h4>split and parse</h4><p>One CSV line becomes an Employee object.</p><button type="button" data-p="14">▶ Open animation</button></div></div>
+
+<h2 id="how">9. How to answer encapsulation questions in the interview</h2>
+<div class="grid rv">
+<div class="card imp"><h3>The golden rules (from the mock interview day)</h3><ul><li>Interviewers ask in different ways: “explain OOPS”, “implement all four pillars”, “explain encapsulation end to end”. For an end-to-end question speak for <b>3 to 4 minutes</b>. One or two lines is a failure; 15 minutes is also a failure.</li><li>Do not use the long classroom examples (fan, AC, capacitor) in the interview. Use <b>one short example</b>. Over-explaining makes it sound like you are reading from an AI tool.</li><li><b>Look at the interviewer’s face</b> while answering. Looking down or around shows low confidence.</li><li>Never say only “no”. Say what you know, in your own words, like explaining to a friend.</li><li>Give the reason, not just the fact. “Why?” is the real question.</li></ul></div>
+<div class="card okc"><h3>The answer formula</h3><ol><li><b>Definition</b> in one sentence.</li><li><b>Why</b> it exists (the problem it solves).</li><li><b>How</b> (the steps).</li><li><b>Example</b> (short, with code or a real-world object).</li><li><b>Extra</b> that shows depth (constructor, validation, POJO).</li></ol><p class="note">Practise saying every answer aloud. Knowing is not enough: <b>you must be able to deliver it</b>.</p></div>
+</div>
+<div class="card rv"><h3>Model answer: “Explain encapsulation”</h3><ol>
+<li><b>Definition:</b> “Encapsulation is a process of providing security to the most important data members of an object.”</li>
+<li><b>Real-world:</b> “In an ATM, the cash is the most important thing. I cannot touch the notes directly. I insert my card and PIN and I can withdraw only up to my balance. So direct access is restricted and indirect, controlled access is given.”</li>
+<li><b>How in Java (two steps):</b> “Step one: prevent direct access by declaring the data members as <code>private</code>. Private is an access modifier, so the variables are accessible only inside the class. Step two: provide controlled access using public setters and getters.”</li>
+<li><b>Example:</b> “In a BankAccount class, <code>balance</code> is private. <code>setBalance</code> checks the value, so a negative balance is rejected. <code>getBalance</code> returns it.”</li>
+<li><b>Constructor:</b> “A constructor is a specialised setter called during object creation to set the initial data. Its name is the class name and it has no return type. Setters then update the data later.”</li>
+<li><b>Shadowing and this:</b> “If a parameter name is the same as the instance variable, shadowing happens, so I use the <code>this</code> keyword.”</li>
+<li><b>POJO:</b> “An encapsulated class with private variables, zero and parameterised constructors, setters and getters is a POJO class.”</li>
+<li><b>Benefits:</b> “It gives security, validation in one place, and code that is easy to maintain.”</li></ol></div>
+<div class="tbl rv"><table>
+<tr><th>If they ask</th><th>Start with</th><th>Points you must include</th></tr>
+<tr><td>What is a constructor?</td><td>“A specialised setter called during object creation.”</td><td>same name as class, no return type, called by <code>new</code>, sets private data, default constructor, overloading</td></tr>
+<tr><td>Method vs constructor</td><td>“Both look similar but differ in four things.”</td><td>name, return type, when called, how many times</td></tr>
+<tr><td>Default constructor</td><td>“Zero-parameter, empty-body constructor given by the compiler.”</td><td>only if you wrote none; disappears when you write one; compile error for <code>new X()</code></td></tr>
+<tr><td>What is <code>this</code>?</td><td>“A reference to the currently executing object.”</td><td>shadowing, same address, usable in methods and constructors; and the separate <code>this()</code> call</td></tr>
+<tr><td>Constructor chaining</td><td>“One constructor calling another.”</td><td>local chaining with <code>this()</code>, first line rule, only in constructors; across classes with <code>super()</code></td></tr>
+<tr><td>What is a POJO?</td><td>“Plain Old Java Object, a simple independent class.”</td><td>five parts, no extends/implements, why constructor and setter both</td></tr>
+<tr><td>Why constructor and setter both?</td><td>“Different jobs.”</td><td>constructor = first time, setter = update again and again, cannot make a new object every time</td></tr>
+</table></div>
+<div class="card tip rv"><h3>Interview day checklist</h3><ul><li>Dress formally (a plain shirt and trouser, formal shoes; they cost very little). People judge appearance before they hear you.</li><li>Laptop fully charged. The first round may be a coding test, and you may still get a face-to-face round even if you do not clear it.</li><li>Check your coding output <b>exactly</b>: capital letters, colon, space. A tiny spelling mistake fails a test case. Click Run and compare before you Submit.</li><li>A weak LinkedIn profile, resume or project also counts against you. Fix the small things first.</li></ul></div>
+
+<h2 id="cheat">10. Cheat sheet</h2>
+<div class="tbl rv"><table>
+<tr><th>Topic</th><th>One-line memory</th></tr>
+<tr><td>Encapsulation</td><td>Security for the most important data: <b>private</b> + <b>public setters/getters</b>.</td></tr>
+<tr><td>Setter / getter</td><td>Setter has a parameter and returns nothing; getter has no parameter and returns the value; one return only.</td></tr>
+<tr><td>Shadowing</td><td>Local name = instance name, local wins. Cure: <code>this.</code></td></tr>
+<tr><td>Constructor</td><td>Same name as class, no return type, runs at <code>new</code>.</td></tr>
+<tr><td>Default constructor</td><td>Compiler gives it only if you wrote none.</td></tr>
+<tr><td>Overloading</td><td>Same name, different parameters (methods and constructors).</td></tr>
+<tr><td><code>this()</code></td><td>Call another constructor of the same class, first line only.</td></tr>
+<tr><td>POJO</td><td>Private variables, 2 constructors, setters, getters, independent.</td></tr>
+<tr><td>Object array</td><td><code>Employee[] emp = new Employee[n];</code> then <code>emp[i] = new Employee(...)</code>.</td></tr>
+<tr><td>Buffer problem</td><td>After <code>nextInt()</code> add a dummy <code>nextLine()</code>.</td></tr>
+<tr><td>String to number</td><td><code>Integer.parseInt</code>, <code>Double.parseDouble</code> (not type casting).</td></tr>
+</table></div>
+
+<h2 id="iq">11. Interview questions with answers in points</h2>
+<div id="iq-box"></div>
+
+<h2 id="lab">12. Coding practice lab: 10 problems with a built-in Java runner</h2>
+<div class="card rv"><p>Write Java code, press <b>Run</b> to test the sample cases automatically, then <b>Submit</b> to check the hidden test cases. Your code is saved in this browser. The problems follow the order of these notes.</p>
+<p class="note"><b>Note:</b> the runner is a small Java interpreter built into this page (classes, constructors, <code>this</code>, <code>Scanner</code>, <code>printf</code>, strings, arrays, loops). It is not the full <code>javac</code>, so rare Java features may not work. Expected outputs were verified with real Java 21.</p>
+<div class="pgrid" id="pgrid"></div></div>
+</div>
+
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-label="Code animation">
+<div class="mbox" id="mbox">
+<div class="mhead" id="mhead"><b id="mt"></b><button type="button" class="xb" id="mx">✕ Close</button></div>
+<div class="mstage" id="mstage"><div id="cv"><div class="cvg" id="cvg"></div>
+<svg id="tsvg" aria-hidden="true"><defs>
+<marker id="am" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0 0L14 7L0 14z" fill="#22d3ee"/></marker>
+<marker id="amr" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0 0L14 7L0 14z" fill="#f87171"/></marker>
+<mask id="tm" maskUnits="userSpaceOnUse" x="0" y="0" width="1360" height="640"><path id="tmp" d="" fill="none" stroke="#fff" stroke-width="12"/></mask></defs>
+<g id="tg2"></g><circle id="dot" r="6" cx="0" cy="0" opacity="0"/></svg></div></div>
+<div class="mfoot" id="mfoot">
+<div class="legend"><span><i class="d"></i>current position</span><span><i></i>path already taken</span><span><i class="r"></i>not found here, go to parent</span></div>
+<div class="voicebar"><label><input type="checkbox" id="voiceOn" checked> 🔊 Explain steps with voice</label><span class="voicehint" id="voiceStatus">Voice explanation is on during Auto play.</span></div>
+<div class="ctl"><button id="bp" type="button">◀ Prev</button><button id="bn" type="button">Next ▶</button><button id="ba" type="button">▶ Auto play</button><button id="br" type="button" class="rs">⟲ Reset</button><span class="cnt" id="cnt"></span></div>
+<div class="msg" id="msg"></div><div class="rot" id="rot"></div>
+</div></div></div>
+<div class="modal ide" id="ide" hidden role="dialog" aria-modal="true" aria-label="Coding problem">
+<div class="idebox">
+<div class="idehead"><button type="button" class="xb" id="ix">← Back</button><b id="it"></b><span class="lv" id="ilv"></span><span class="sp"></span><button type="button" class="xb" id="isol">Show solution</button></div>
+<div class="idebody"><div class="idel" id="idesc"></div>
+<div class="ider"><div class="edtop"><span>&lt;/&gt; Code</span><span>Java</span><button type="button" class="xb" id="irst">⟲ Reset code</button></div>
+<div class="edwrap"><pre class="gut" id="gut">1</pre><textarea id="ed" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" aria-label="Java code editor"></textarea></div>
+<div class="ibar"><button type="button" class="gr" id="irun">▶ Run</button><button type="button" class="or" id="isub">Submit</button><textarea id="cin" aria-label="Custom input" placeholder="Custom input"></textarea><button type="button" class="xb" id="icus">Run custom</button></div>
+<div class="ires" id="ires"></div></div></div></div></div>
+<script>
+const KW=/("[^"]*")|\b(public|class|static|void|int|double|float|String|new|extends|this|super|return)\b|\b(\d+(?:\.\d+)?)\b/g;
+function hl(t){let e=t.replace(/&/g,'&amp;').replace(/</g,'&lt;');let c='';const i=e.indexOf('//');if(i>-1){c='<span class="cm">'+e.slice(i)+'</span>';e=e.slice(0,i);}
+ return e.replace(KW,(m,s,k,n)=>s?'<span class="s">'+s+'</span>':k?'<span class="k">'+k+'</span>':'<span class="n">'+n+'</span>')+c;}
+const $=id=>document.getElementById(id);
+
+/* ===== animated programs: encapsulation ===== */
+const W=1360,H=640;
+const B=(n,a)=>[n,a.map(s=>{const i=s.indexOf('|');return[s.slice(0,i),s.slice(i+1)]})];
+const M1=B('Main.java',['m0|class Main {','m1|  public static void main(String[] a) {','m2|    BankAccount sbi = new BankAccount();','m3|    sbi.balance = -100000;','|  }','|}']);
+const BA1=B('BankAccount.java',['b0|class BankAccount {','b1|  private int balance;','b2|}']);
+const BA2=B('BankAccount.java',['b0|class BankAccount {','b1|  private int balance;','b2|  public void setBalance(int x) {','b3|    balance = x;','b4|  }','b5|  public int getBalance() {','b6|    return balance;','b7|  }','b8|}']);
+const M2=B('Main.java',['m0|class Main {','m1|  public static void main(String[] a) {','m2|    BankAccount sbi = new BankAccount();','m3|    sbi.setBalance(10000);','m4|    int v = sbi.getBalance();','|  }','|}']);
+const BA3=B('BankAccount.java',['b0|class BankAccount {','b1|  private int balance;','b2|  public void setBalance(int x) {','b3|    if (x >= 0) {','b4|      balance = x;','b5|    } else {','b6|      System.out.println("Invalid");','b7|      System.exit(0);','b8|    }','b9|  }','b10|}']);
+const M3=B('Main.java',['m0|class Main {','m1|  public static void main(String[] a) {','m2|    BankAccount sbi = new BankAccount();','m3|    sbi.setBalance(-100000);','m4|    System.out.println("Done");','|  }','|}']);
+const CU=(fix)=>B('Customer.java',['c0|class Customer {','c1|  private int cid;','c2|  public void setData(int cid) {',fix?'c3|    this.cid = cid;':'c3|    cid = cid;','c4|  }','c5|  public int getCid() {','c6|    return cid;','c7|  }','|}']);
+const MC=B('Main.java',['m0|class Main {','m1|  public static void main(String[] a) {','m2|    Customer c = new Customer();','m3|    c.setData(101);','m4|    System.out.println(c.getCid());','|  }','|}']);
+const SHADOW=fix=>[['m2','new Customer() creates the object. The instance variable cid starts as 0 in the heap.',{H:{'2000':{c:'Customer',f:{cid:0}}},k:{c:'2000'}}],
+['m3','c.setData(101) is called. 101 travels to the method as the argument.',{}],
+['c2','A stack frame is created. The PARAMETER cid is a local variable (stack) holding 101. The instance variable cid is a different box in the heap.',{k:{'cid (local)':101}}],
+fix?['c3','this.cid = cid: LEFT side this.cid is the heap variable (this = the current object). RIGHT side cid is the local parameter. So 101 goes into the heap.',{H:{'2000':{f:{cid:101}}}}]
+   :['c3','cid = cid: both sides mean the LOCAL cid, because a local variable hides (shadows) the instance variable. 101 is copied onto itself. The heap cid is never touched: the shadowing problem.',{},1],
+['m4','main now asks for the value. The setData frame is gone.',{K:{c:'2000'}}],
+['c5','getCid() runs.',{}],['c6','return cid sends the heap value back.',{}],
+fix?['m4','Prints 101. Correct!',{o:'101'}]:['m4','Prints 0. The data was lost. Wrong!',{o:'0',e:1}]];
+const C0=B('Customer.java',['c0|class Customer {','c1|  private int cid;','c2|  private String cname;','c3|  Customer(int cid, String cname) {','c4|    this.cid = cid;','c5|    this.cname = cname;','c6|  }','|}']);
+const MN=B('Main.java',['m0|class Main {','m1|  public static void main(String[] a) {','m2|    Customer c = new Customer(1,"Arun");','|  }','|}']);
+const C7=B('Customer.java',['c0|class Customer {','c1|  private int cid;','c2|  Customer(int cid) {','c3|    this.cid = cid;','c4|  }','c5|}']);
+const M7=B('Main.java',['m0|class Main {','m1|  public static void main(String[] a) {','m2|    Customer c1 = new Customer(5);','m3|    Customer c2 = new Customer();','|  }','|}']);
+const C8=B('Customer.java',['c0|class Customer {','c1|  private int cid;','c2|  private String cname;','c3|  Customer() {','c4|    cid = 1; cname = "Arun";','c5|  }','c6|  Customer(int cid, String cname) {','c7|    this.cid = cid;','c8|    this.cname = cname;','c9|  }','|}']);
+const M8=B('Main.java',['m0|class Main {','m1|  public static void main(String[] a) {','m2|    Customer c1 = new Customer();','m3|    Customer c2 = new Customer(2,"Bo");','|  }','|}']);
+const C9=B('Customer.java',['c0|class Customer {','c1|  private int cid;','c2|  private String cname;','c3|  Customer() {','c4|    cid = 1; cname = "Arun";','c5|  }','c6|  Customer(int cid, String cname) {','c7|    this();','c8|  }','|}']);
+const M9=B('Main.java',['m0|class Main {','m1|  public static void main(String[] a) {','m2|    Customer c = new Customer(2,"Alex");','|  }','|}']);
+const C10=B('Customer.java',['c0|class Customer {','c1|  private int cid;','c2|  private String cname;','c3|  Customer() {','c4|    cid = 1; cname = "Arun";','c5|  }','c6|  Customer(String cname) {','c7|    this();','c8|    this.cname = cname;','c9|  }','c10|  Customer(int cid, String cname) {','c11|    this(cname);','c12|  }','|}']);
+const E11=B('Employee.java',['e0|class Employee {','e1|  private int id;','e2|  private double salary;','e3|  Employee(int id, double salary) {','e4|    this.id = id;','e4b|    this.salary = salary;','e5|  }','e6|  void setSalary(double salary) {','e7|    this.salary = salary;','e8|  }','|}']);
+const M11=B('Main.java',['m0|class Main {','m1|  public static void main(String[] a) {','m2|    Employee e = new Employee(100,2500);','m3|    e.setSalary(3000);','|  }','|}']);
+const EM=B('Employee.java',['e0|class Employee {','e1|  private int id;','e2|  private String name;','e3|  Employee(int id, String name) {','e4|    this.id = id;','e5|    this.name = name;','e6|  }','|}']);
+const MA=B('Main.java',['m0|class Main {','m1|  public static void main(String[] a) {','m2|    Employee[] emp = new Employee[2];','m3|    for (int i = 0; i < 2; i++) {','m4|      emp[i] = new Employee(i, "E" + i);','m5|    }','|  }','|}']);
+const mb=fix=>B('Main.java',['m0|class Main {','m1|  public static void main(String[] a) {','m2|    Scanner sc = new Scanner(System.in);','m3|    int id = sc.nextInt();',...(fix?['m3b|    sc.nextLine();   // dummy line'] :[]),'m4|    String name = sc.nextLine();','m5|    System.out.println(id + ":" + name);','|  }','|}']);
+const BUF=fix=>[['m2','The user typed 100, pressed Enter, typed Arjun Kumar and pressed Enter. The keyboard buffer holds all of it, including every Enter (shown as ⏎).',{k:{buffer:'100⏎Arjun Kumar⏎'}}],
+['m3','nextInt() reads only the number 100. The Enter after it is NOT consumed.',{K:{buffer:'⏎Arjun Kumar⏎',id:100}}],
+...(fix?[['m3b','The dummy nextLine() swallows the leftover Enter. We ignore its value.',{K:{buffer:'Arjun Kumar⏎',id:100}}],['m4','Now nextLine() reads the real name.',{K:{buffer:'',id:100,name:'Arjun Kumar'}}],['m5','Prints 100:Arjun Kumar. Correct!',{o:'100:Arjun Kumar'}]]
+:[['m4','nextLine() reads up to the next Enter. The first thing in the buffer is the old Enter, so it returns an EMPTY string. Arjun Kumar is still waiting in the buffer.',{K:{buffer:'Arjun Kumar⏎',id:100,name:'(empty)'}},1],['m5','Prints 100: with no name. This is the buffer problem.',{o:'100:',e:1}]])];
+const EC=B('Employee.java',['e0|class Employee {','e1|  Employee(int i,String n,double s){','e2|    // stores id, name, salary','e3|  }','|}']);
+const MCSV=B('Main.java',['m0|class Main {','m1|  public static void main(String[] a) {','m2|    String data = sc.nextLine();','m3|    String[] p = data.split(",");','m4|    int id = Integer.parseInt(p[0]);','m5|    double s = Double.parseDouble(p[2]);','m6|    new Employee(id,p[1],s);','|  }','|}']);
+const PROGS=[
+{t:'Direct access to a private variable',d:'Main tries to touch balance directly and is blocked.',cols:[[BA1],[M1],[]],S:[
+['m2','new BankAccount() creates an object. The private variable balance starts at 0.',{H:{'2000':{c:'BankAccount',f:{balance:0}}},k:{sbi:'2000'}}],
+['m3','Main (outside the class) tries to set balance directly.',{}],
+['b1','balance is private: only code inside BankAccount may touch it. Direct access is blocked. This is step 1 of encapsulation.',{o:'error: balance has private access in BankAccount',e:1},1]]},
+{t:'Indirect access with setter and getter',d:'Step 2: public setBalance and getBalance give controlled access.',cols:[[BA2],[M2],[]],S:[
+['m2','new BankAccount(): the object is created, balance = 0.',{H:{'2000':{c:'BankAccount',f:{balance:0}}},k:{sbi:'2000'}}],
+['m3','Main calls the public setter instead of touching balance.',{}],
+['b2','setBalance(int x) runs inside the class, with x = 10000.',{}],
+['b3','Inside the class balance = x is allowed, so the private variable is updated.',{H:{'2000':{f:{balance:10000}}}}],
+['m4','Main asks for the value through the getter.',{}],
+['b5','getBalance() runs.',{}],['b6','return balance sends 10000 back to the caller.',{}],
+['m4','The local variable v in main receives 10000. The value came out only through the getter.',{k:{v:10000}}]]},
+{t:'Validation inside the setter (System.exit)',d:'A negative balance is rejected and the program stops.',cols:[[BA3],[M3],[]],S:[
+['m2','new BankAccount(): balance = 0.',{H:{'2000':{c:'BankAccount',f:{balance:0}}},k:{sbi:'2000'}}],
+['m3','Main tries to set a negative balance through the setter.',{}],
+['b2','setBalance(int x) with x = -100000.',{}],
+['b3','Is x >= 0? -100000 >= 0 is false.',{}],
+['b5','So the else part runs.',{}],
+['b6','A message is shown.',{o:'Invalid'}],
+['b7','System.exit(0) terminates the whole program immediately.',{}],
+['m4','This line is never reached. Without exit, control would come back here and show a misleading balance.',{},1]]},
+{t:'Shadowing problem: cid = cid',d:'Without this., the local variable hides the instance variable.',cols:[[CU(false)],[MC],[]],S:SHADOW(false)},
+{t:'The fix: this.cid = cid',d:'this is the reference to the current object, so left side is the instance variable.',cols:[[CU(true)],[MC],[]],S:SHADOW(true)},
+{t:'Constructor: new Customer(1, "Arun")',d:'The constructor sets the private variables during object creation.',cols:[[C0],[MN],[]],S:[
+['m2','new creates a brand new object (address 2000). Instance variables get default values.',{H:{'2000':{c:'Customer',f:{cid:0,cname:'null'}}}}],
+['c3','The ( ) is a constructor call. Customer(int, String) matches the two arguments 1 and "Arun".',{}],
+['c4','this.cid = cid stores 1.',{H:{'2000':{f:{cid:1}}}}],
+['c5','this.cname = cname stores Arun.',{H:{'2000':{f:{cname:'Arun'}}}}],
+['c6','The constructor ends. Control goes back to where new was written.',{}],
+['m2','The address 2000 is stored in the reference c. The object is ready.',{k:{c:'2000'}}]]},
+{t:'Missing zero-parameter constructor',d:'Writing any constructor removes the default constructor.',cols:[[C7],[M7],[]],S:[
+['m2','new Customer(5): Java looks for a constructor with one int parameter.',{H:{'2000':{c:'Customer',f:{cid:0}}}}],
+['c2','Found Customer(int cid).',{}],['c3','this.cid = cid stores 5.',{H:{'2000':{f:{cid:5}}}}],
+['m2','c1 stores the address 2000.',{k:{c1:'2000'}}],
+['m3','new Customer() has NO arguments, so it needs a zero-parameter constructor.',{}],
+['c2','Only Customer(int) exists. Because you wrote a constructor, the compiler did NOT add the default one. Compilation error: constructor Customer() is undefined.',{o:'error: constructor Customer() is undefined',e:1},1],
+['c5','Fix: write a zero-parameter constructor yourself, or delete all constructors.',{}]]},
+{t:'Constructor overloading: two objects',d:'One class, two constructors, two different objects.',cols:[[C8],[M8],[]],S:[
+['m2','First object (address 2000) with default values. No arguments, so the zero-parameter constructor is chosen.',{H:{'2000':{c:'Customer',f:{cid:0,cname:'null'}}}}],
+['c3','Customer() runs.',{}],['c4','It hard-codes cid = 1 and cname = Arun.',{H:{'2000':{f:{cid:1,cname:'Arun'}}}}],
+['m2','c1 stores 2000.',{k:{c1:'2000'}}],
+['m3','Second object (address 2100). Two arguments (2, "Bo") so Customer(int, String) is chosen.',{H:{'2100':{c:'Customer',f:{cid:0,cname:'null'}}}}],
+['c6','Customer(int cid, String cname) runs.',{}],
+['c7','this.cid = cid stores 2.',{H:{'2100':{f:{cid:2}}}}],['c8','this.cname = cname stores Bo.',{H:{'2100':{f:{cname:'Bo'}}}}],
+['m3','c2 stores 2100. Two objects, two constructors.',{k:{c2:'2100'}}]]},
+{t:'Local chaining: this() calls another constructor',d:'The two-parameter constructor calls this() and ignores its own data.',cols:[[C9],[M9],[]],S:[
+['m2','new Customer(2, "Alex"): the object is created in the heap with default values.',{H:{'2000':{c:'Customer',f:{cid:0,cname:'null'}}}}],
+['c6','Customer(int, String) is chosen.',{}],
+['c7','this() calls the zero-parameter constructor of the SAME class (local chaining).',{}],
+['c3','Customer() runs.',{}],
+['c4','cid = 1 and cname = Arun are set. The values 2 and Alex were never used.',{H:{'2000':{f:{cid:1,cname:'Arun'}}}}],
+['c8','Control returns to the line after this(). Nothing else is left, so the constructor ends.',{}],
+['m2','c stores 2000. The object holds 1 and Arun, not 2 and Alex!',{k:{c:'2000'}}]]},
+{t:'Predict the output: this(cname)',d:'Three constructors chained together: the trainer’s tricky example.',cols:[[C10],[M9],[]],S:[
+['m2','new Customer(2, "Alex"): the object is created. cid = 0, cname = null.',{H:{'2000':{c:'Customer',f:{cid:0,cname:'null'}}}}],
+['c10','Customer(int, String) is chosen.',{}],
+['c11','this(cname) passes only the NAME ("Alex") to a constructor of the same class that takes one String.',{}],
+['c6','Customer(String cname) runs.',{}],
+['c7','Its first line this() calls the zero-parameter constructor.',{}],
+['c3','Customer() runs.',{}],
+['c4','cid = 1, cname = Arun.',{H:{'2000':{f:{cid:1,cname:'Arun'}}}}],
+['c8','Back in Customer(String): this.cname = cname stores Alex.',{H:{'2000':{f:{cname:'Alex'}}}}],
+['c12','Back in the two-parameter constructor nothing is left. The id 2 was never stored.',{}],
+['m2','Result: cid = 1, cname = Alex.',{k:{c:'2000'}}]]},
+{t:'Constructor first, setter later (POJO)',d:'The constructor sets data once; the setter updates the same object.',cols:[[E11],[M11],[]],S:[
+['m2','new Employee(100, 2500): the object is created in the heap.',{H:{'2000':{c:'Employee',f:{id:0,salary:'0.0'}}}}],
+['e3','The constructor runs.',{}],['e4','id = 100 is stored.',{H:{'2000':{f:{id:100}}}}],['e4b','salary = 2500.0 is stored. The data is set for the first time.',{H:{'2000':{f:{salary:'2500.0'}}}}],
+['m2','e stores 2000.',{k:{e:'2000'}}],
+['m3','Later the salary changes. We do NOT create a new object. We call the setter.',{}],
+['e6','setSalary(3000) runs on the same object.',{}],
+['e7','The salary is updated to 3000.0. Same address 2000, new value.',{H:{'2000':{f:{salary:'3000.0'}}}}]]},
+{t:'Array of objects (HR management)',d:'Every object gets its own slot in the array, so none is lost.',cols:[[EM],[MA],[]],S:[
+['m2','new Employee[2] creates an ARRAY with 2 slots (address 5000). No employee exists yet, so each slot holds the default null.',{H:{'5000':{c:'Employee[]',f:{'0':'null','1':'null'}}},k:{emp:'5000'}}],
+['m3','The loop starts with i = 0.',{k:{i:0}}],
+['m4','new Employee(0, "E0"): a brand new object (address 2000).',{H:{'2000':{c:'Employee',f:{id:0,name:'null'}}}}],
+['e3','The constructor runs.',{}],['e4','this.id = id.',{H:{'2000':{f:{id:0}}}}],['e5','this.name = name.',{H:{'2000':{f:{name:'E0'}}}}],
+['m4','The address 2000 is stored in emp[0]. The object is kept permanently.',{H:{'5000':{f:{'0':'→ 2000'}}}}],
+['m3','i++ makes i = 1 and the loop continues.',{k:{i:1}}],
+['m4','Another new Employee(1, "E1"): a second object (address 2100).',{H:{'2100':{c:'Employee',f:{id:0,name:'null'}}}}],
+['e3','The constructor runs again.',{}],['e4','this.id = id.',{H:{'2100':{f:{id:1}}}}],['e5','this.name = name.',{H:{'2100':{f:{name:'E1'}}}}],
+['m4','The address 2100 is stored in emp[1]. Nothing was overwritten.',{H:{'5000':{f:{'1':'→ 2100'}}}}],
+['m3','i becomes 2. The condition 2 < 2 is false, so the loop ends.',{k:{i:2}}],
+['m5','Both employees live in the array: emp[0] and emp[1].',{}]]},
+{t:'Buffer problem: nextInt then nextLine',d:'Why the name comes out empty.',cols:[[],[mb(false)],[]],S:BUF(false)},
+{t:'Fixing the buffer problem',d:'One dummy nextLine() consumes the leftover Enter.',cols:[[],[mb(true)],[]],S:BUF(true)},
+{t:'Comma separated input: split and parse',d:'One line becomes id, name and salary for the constructor.',cols:[[EC],[MCSV],[]],S:[
+['m2','The user types one line: 100,Arjun Kumar,10000. It is always a String.',{k:{data:'"100,Arjun Kumar,10000"'}}],
+['m3','split(",") cuts the String at every comma and returns a String array.',{k:{p:'["100","Arjun Kumar","10000"]'}}],
+['m4','p[0] is the String "100". A String cannot be type cast to int. Use the wrapper class method Integer.parseInt.',{k:{id:100}}],
+['m5','Double.parseDouble turns the String "10000" into the double 10000.0.',{k:{s:'10000.0'}}],
+['m6','Now we have an int, a String and a double: exactly what the constructor needs.',{H:{'2000':{c:'Employee',f:{id:0,name:'null',salary:'0.0'}}}}],
+['e1','The constructor runs with 100, Arjun Kumar, 10000.0.',{H:{'2000':{f:{id:100,name:'Arjun Kumar',salary:'10000.0'}}}}],
+['m6','The object is ready in the heap (in a real program you keep it in a reference variable).',{}]]}
+];
+
+const MEM='<div class="memrow"><div class="seg"><h5>Stack Segment</h5><div id="mk"></div></div><div class="lk" id="lk"></div><div class="seg"><h5>Heap Segment</h5><div id="mh"></div></div></div><div class="cons" id="cons"></div>';
+let pi=0,si=-1,anim=null,tm=null,autoPlaying=false,prevV={},sc=1,REDUCE=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const voiceSupported=('speechSynthesis' in window)&&('SpeechSynthesisUtterance' in window);
+function stopVoice(){if(voiceSupported)window.speechSynthesis.cancel();}
+function narrateStep(text){
+ if(!autoPlaying)return;
+ if(!$('voiceOn').checked){scheduleAuto(900);return;}
+ if(!voiceSupported){$('voiceStatus').textContent='Voice is not supported in this browser. Try Chrome or Edge.';scheduleAuto(2600);return;}
+ stopVoice();const u=new SpeechSynthesisUtterance(text);u.rate=0.92;u.pitch=1;u.volume=1;
+ const voices=window.speechSynthesis.getVoices();const preferred=voices.find(v=>/^en[-_](IN|GB|US)/i.test(v.lang))||voices.find(v=>/^en/i.test(v.lang));if(preferred)u.voice=preferred;
+ $('voiceStatus').textContent='🔊 Speaking this step…';u.onend=()=>{if(autoPlaying){$('voiceStatus').textContent='Voice explanation is on during Auto play.';scheduleAuto(650);}};u.onerror=()=>{if(autoPlaying)scheduleAuto(900);};window.speechSynthesis.speak(u);
+}
+function scheduleAuto(delay){clearTimeout(tm);tm=setTimeout(()=>{if(!autoPlaying)return;if(si<ST().length-1)go(si+1,true);else stopAuto();},delay);}
+const cv=$('cv'),cvg=$('cvg'),G=$('tg2'),NS='http://www.w3.org/2000/svg';
+const ST=()=>PROGS[pi].S;
+function build(){
+ cvg.innerHTML=PROGS[pi].cols.map((bl,ci)=>'<div class="col" data-c="'+ci+'">'+bl.map(([n,L])=>'<div class="blk"><div class="ch">'+n+'</div>'+L.map(([id,t])=>{const s=t.length-t.trimStart().length;return '<div class="L"'+(id?' data-id="'+id+'"':'')+' style="padding-left:calc(24px + '+s+'ch)"><span>'+(t.trim()?hl(t.trim()):'&nbsp;')+'</span></div>';}).join('')+'</div>').join('')+(ci===2&&!PROGS[pi].nomem?MEM:'')+'</div>').join('');
+}
+const el=id=>cvg.querySelector('[data-id="'+id+'"]');
+function rel(e){const c=cv.getBoundingClientRect(),r=e.firstChild.getBoundingClientRect(),k=e.closest('.col').getBoundingClientRect();
+ return{l:(r.left-c.left)/sc,r:(r.right-c.left)/sc,y:(r.top+r.height/2-c.top)/sc,c:+e.closest('.col').dataset.c,cl:(k.left-c.left)/sc};}
+function lane(i){const c=cv.getBoundingClientRect(),a=cvg.children[i].getBoundingClientRect(),b=cvg.children[i+1].getBoundingClientRect();return ((a.right+b.left)/2-c.left)/sc;}
+function rp(p,r){const q=[p[0]];for(let i=1;i<p.length;i++){if(Math.hypot(p[i][0]-q[q.length-1][0],p[i][1]-q[q.length-1][1])>.5)q.push(p[i]);}
+ let d='M'+q[0][0]+' '+q[0][1];
+ for(let i=1;i<q.length-1;i++){const[x0,y0]=q[i-1],[x1,y1]=q[i],[x2,y2]=q[i+1],l1=Math.hypot(x1-x0,y1-y0),l2=Math.hypot(x2-x1,y2-y1),k=Math.min(r,l1/2,l2/2);
+  d+=' L'+(x1-(x1-x0)/l1*k)+' '+(y1-(y1-y0)/l1*k)+' Q'+x1+' '+y1+' '+(x1+(x2-x1)/l2*k)+' '+(y1+(y2-y1)/l2*k);}
+ const e=q[q.length-1];return d+' L'+e[0]+' '+e[1];}
+/* arrows travel only through the empty gutters between columns and the left margin of a column */
+function geo(a,b,j){
+ const A=rel(el(a)),B=rel(el(b)),jt=((j%5)-2)*7;let p;
+ if(A.c===B.c){
+  if(Math.abs(A.y-B.y)<34){const x=Math.min(A.l,B.l)-14,d=B.y>A.y?1:-1;p=[[x,A.y-d*2],[x,B.y-d*8]];}
+  else{const x=A.cl+8+jt/2;p=[[A.l-6,A.y],[x,A.y],[x,B.y],[B.l-10,B.y]];}
+ }else if(B.c>A.c){const x=lane(A.c)+jt;p=[[A.r+8,A.y],[x,A.y],[x,B.y],[B.l-10,B.y]];}
+ else{const x=lane(B.c)+jt;p=[[A.l-8,A.y],[x,A.y],[x,B.y],[B.r+10,B.y]];}
+ return rp(p,16);
+}
+function pairs(n){const o=[],S=ST();for(let j=1;j<=n;j++){if(S[j-1][0]!==S[j][0])o.push([S[j-1][0],S[j][0],S[j][3],j]);}return o;}
+function cancel(){if(anim){cancelAnimationFrame(anim.raf);anim.fin();anim=null;}}
+function paint(n,withAnim,done){
+ G.innerHTML='';$('dot').setAttribute('opacity',0);const pr=pairs(n);let ran=false;
+ pr.forEach(([a,b,ms,j],i)=>{
+  const p=document.createElementNS(NS,'path');p.setAttribute('d',geo(a,b,j));
+  const last=i===pr.length-1;p.setAttribute('class','tr'+(ms?' ms':'')+(last?' cur':''));
+  const mk='url(#'+(ms?'amr':'am')+')';G.appendChild(p);if(p.getTotalLength()<70)p.classList.add('sh');
+  if(last&&withAnim){ran=true;run(p,mk,done);}else p.setAttribute('marker-end',mk);});
+ if(!ran)done();
+}
+function run(p,mk,done){
+ const L=p.getTotalLength(),mp=$('tmp'),dot=$('dot'),t0=performance.now(),dur=Math.min(1300,600+L*1.2);
+ mp.setAttribute('d',p.getAttribute('d'));mp.style.strokeDasharray=L;mp.style.strokeDashoffset=L;
+ p.setAttribute('mask','url(#tm)');dot.setAttribute('opacity',1);
+ const fin=()=>{p.removeAttribute('mask');p.setAttribute('marker-end',mk);dot.setAttribute('opacity',0);anim=null;done();};
+ const f=now=>{const t=Math.min(1,(now-t0)/dur),e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+  mp.style.strokeDashoffset=L*(1-e);const pt=p.getPointAtLength(L*e);dot.setAttribute('cx',pt.x);dot.setAttribute('cy',pt.y);
+  if(t<1)anim.raf=requestAnimationFrame(f);else fin();};
+ anim={raf:requestAnimationFrame(f),fin};
+}
+function calc(n){const r={H:{},K:{},o:[],id:null,m:'Press Next to start. Follow the glowing dot to see where control goes.',ms:0,err:0};
+ for(let i=0;i<=n;i++){const [id,m,o,ms]=ST()[i];r.id=id;r.m=m;r.ms=ms||0;
+  if(o.h){const x=r.H['2000']=r.H['2000']||{c:'',f:{}};Object.assign(x.f,o.h);}
+  if(o.H){for(const ad in o.H){const x=r.H[ad]=r.H[ad]||{c:'',f:{}};if(o.H[ad].c)x.c=o.H[ad].c;Object.assign(x.f,o.H[ad].f||{});}}
+  if(o.K)r.K=Object.assign({},o.K);if(o.k)Object.assign(r.K,o.k);if(o.o!==undefined)r.o.push(o.o);if(o.e)r.err=1;}return r;}
+function info(n){
+ const r=calc(n);
+ cvg.querySelectorAll('.L').forEach(l=>l.classList.remove('on','vis','ms'));
+ for(let j=0;j<=n;j++)el(ST()[j][0]).classList.add('vis');
+ if(n>=0){const c=el(r.id).classList;c.add('on');if(r.ms)c.add('ms');}
+ const pop=(k,v)=>{const c=prevV[k]!==v?' pop':'';prevV[k]=v;return c;};
+ const ks=Object.entries(r.K);
+ if($('mk'))$('mk').innerHTML='<div class="frm"><b>main( )</b>'+ks.map(([a,b])=>'<span class="chip'+pop('k'+a,b)+'">'+a+' = '+b+'</span>').join('')+'</div>';
+ if($('lk'))$('lk').classList.toggle('on',ks.length>0);
+ const ha=Object.entries(r.H);
+ if($('mh'))$('mh').innerHTML=ha.length?ha.map(([ad,x])=>'<div class="adr">'+ad+(x.c?' · '+x.c:'')+'</div>'+Object.entries(x.f).map(([a,b])=>'<div class="fld"><span>'+a+'</span><i class="'+pop('h'+ad+a,b).trim()+'">'+b+'</i></div>').join('')).join(''):'<span style="color:#4b557c;font-size:13px">no object yet</span>';
+ if($('cons')){$('cons').textContent=r.o.join('\n');}if($('cons'))$('cons').className='cons'+(r.err?' er':'');
+ $('msg').textContent=r.m;$('msg').className='msg'+((r.ms||r.err)?' er':'');
+ if(autoPlaying)narrateStep(r.m);
+ $('cnt').textContent='Step '+(n+1)+' of '+ST().length;
+ $('bp').disabled=n<0;$('bn').disabled=n>=ST().length-1;
+ if(n>=ST().length-1)stopAuto();
+}
+function go(n,animate){cancel();const fwd=n>si;si=n;if(n<0)prevV={};
+ const use=animate&&fwd&&si>=1&&!REDUCE&&ST()[si][0]!==ST()[si-1][0];
+ paint(si,use,()=>info(n));}
+function stopAuto(){autoPlaying=false;if(tm){clearTimeout(tm);tm=null;}stopVoice();$('ba').textContent='▶ Auto play';if($('voiceStatus'))$('voiceStatus').textContent=voiceSupported?'Voice explanation is on during Auto play.':'Voice is not supported in this browser.';}
+function fit(){
+ const aw=Math.min(innerWidth-24,1400)-6,ah=innerHeight-24-$('mhead').offsetHeight-$('mfoot').offsetHeight-22;
+ sc=Math.max(.2,Math.min(aw/W,ah/H,1.2));cv.style.transform='scale('+sc+')';
+ const ms=$('mstage');ms.style.width=W*sc+'px';ms.style.height=H*sc+'px';
+ const rot=$('rot');rot.style.display=(innerWidth<innerHeight&&innerWidth<700)?'block':'none';rot.textContent='Tip: rotate your phone to landscape for a bigger view.';
+}
+function openM(i){pi=i;si=-1;prevV={};$('mt').textContent=PROGS[i].t;$('modal').hidden=false;document.body.style.overflow='hidden';build();fit();go(-1,false);}
+function closeM(){stopAuto();cancel();$('modal').hidden=true;document.body.style.overflow='';}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b)openM(+b.dataset.p);});
+$('mx').onclick=closeM;
+$('modal').onclick=e=>{if(e.target===$('modal'))closeM();};
+addEventListener('keydown',e=>{if($('modal').hidden)return;if(e.key==='Escape')closeM();else if(e.key==='ArrowRight')$('bn').click();else if(e.key==='ArrowLeft')$('bp').click();});
+$('bn').onclick=()=>{if(si<ST().length-1)go(si+1,true);};
+$('bp').onclick=()=>{stopAuto();if(si>=0)go(si-1,false);};
+$('br').onclick=()=>{stopAuto();go(-1,false);};
+$('ba').onclick=()=>{if(autoPlaying){stopAuto();return;}if(si>=ST().length-1)go(-1,false);autoPlaying=true;$('ba').textContent='⏸ Pause';go(si+1,true);};
+$('voiceOn').onchange=()=>{if(!$('voiceOn').checked){stopVoice();$('voiceStatus').textContent='Voice muted. Animation will continue automatically.';}else{$('voiceStatus').textContent='Voice explanation is on during Auto play.';}};
+let rt;addEventListener('resize',()=>{if($('modal').hidden)return;clearTimeout(rt);rt=setTimeout(()=>{cancel();fit();paint(si,false,()=>info(si));},120);});
+
+
+const IQ=[['Encapsulation (most asked)',[
+['What is encapsulation? How do you explain it?',['A process of providing security to the most important data members of an object.','Step 1: prevent direct access by declaring the data members <code>private</code>.','Step 2: provide controlled (indirect) access through public setters and getters.','Real-world: brain and skull, ATM cash and PIN, AC coolant and remote.']],
+['How do you achieve encapsulation in Java?',['Declare the instance variables as private (an access modifier).','Provide public setter methods to set the data and public getter methods to read it.','Add validation inside the setter, and use constructors to set the first data.']],
+['Why is encapsulation needed? Give a Java example.',['Without it anyone can write <code>sbi.balance = -100000</code>, which is an illegal value.','With a private balance and a validating setter, negative values are rejected in one place.','It gives data security, data hiding and easier maintenance.']],
+['What is an access modifier? Name them.',['A keyword that decides where a member can be accessed.','<code>private</code> (same class only), default/no keyword (same package), <code>protected</code>, <code>public</code> (everywhere).']],
+['What are setters and getters? Can we write one getter for all variables?',['A setter takes a parameter and assigns it to a private variable; a getter returns the value.','One getter for many variables is not possible: a method has only one return type and one return statement.','Many setters can be merged into one setter (or a constructor) with several parameters.']],
+['What are the four pillars of OOPS and what does OOPS stand for?',['Object Oriented Programming System.','Encapsulation, inheritance, polymorphism and abstraction.','It is called a system because it is a combination of components (class, object and the four pillars).']],
+['What is System.exit(0) used for?',['It terminates the program abruptly.','Used for example in a setter when an illegal value is given, so that the program does not continue with wrong data.']]]],
+['Constructors, this and POJO',[
+['What is a constructor?',['A specialised setter that sets the data for the private members during object creation.','Its name is the same as the class name and it has no return type.','It is called automatically by <code>new</code>; you cannot call it separately.']],
+['What is the difference between a method (setter) and a constructor?',['Name: any name vs same as class name.','Return type: compulsory vs not required.','Called: after object creation vs during object creation.','A setter can be called many times on one object; a constructor once per object.']],
+['What is a default constructor? Who provides it and when?',['A zero-parameter, empty-body constructor named after the class.','Provided by the <b>Java compiler</b> (not the JVM).','Only when the programmer has not written any constructor.']],
+['I wrote a parameterised constructor and <code>new Customer()</code> fails. Why? Is it an exception?',['Once you write any constructor the default one is not provided.','It is a <b>compilation error</b> (“constructor Customer() is undefined”), not an exception.','Fix: write a zero-parameter constructor yourself or remove all constructors.']],
+['What is constructor overloading?',['More than one constructor with the same name but different parameters (number, type or order).','The same rules as method overloading; the constructor is chosen by the arguments.']],
+['What is the shadowing problem? How do you solve it?',['When a local variable (parameter) has the same name as an instance variable, the local one hides the instance one.','<code>cid = cid;</code> then does nothing useful and the object keeps default values.','Solve with the <code>this</code> keyword: <code>this.cid = cid;</code>.']],
+['What is the this keyword?',['A dynamic reference variable given by Java for the currently executing object.','Printing <code>this</code> shows the same address as the outside reference.','Used to solve shadowing; it can be used in methods and constructors.']],
+['What is constructor chaining? What is local chaining?',['Calling one constructor from another constructor.','Local chaining: inside the same class using <code>this(...)</code>.','Between two classes it is done with <code>super(...)</code> (inheritance).']],
+['What is the difference between the this keyword and the this() call?',['<code>this</code> is a reference to the current object; <code>this()</code> calls another constructor of the same class.','<code>this</code> solves shadowing; <code>this()</code> achieves chaining.','<code>this</code> works in methods and constructors on any line; <code>this()</code> only in a constructor and only as the first line.']],
+['Predict: a constructor has <code>this(cname)</code> and the one-String constructor calls <code>this()</code> which sets 1 and Arun. What is stored?',['Trace line by line. Zero-parameter constructor sets cid = 1, cname = Arun.','The one-String constructor then sets cname = Alex.','The caller’s own lines are finished, so the id passed in is lost: result 1 and Alex.']],
+['What is a POJO class?',['Plain Old Java Object: a simple, independent class.','Private variables, zero-parameter constructor, parameterised constructor, setters and getters.','No extends or implements.']],
+['Why do we need both a constructor and setters in a POJO?',['The constructor sets the data for the first time at object creation.','Setters update the data again and again on the same object.','Calling a constructor again would create a new object every time.']],
+['Why do we also keep a zero-parameter constructor?',['To create an empty object without data and fill it later.','Because writing any constructor removes the default one.']]]],
+['Arrays of objects and input',[
+['How do you store 100 employee objects?',['Create an object array: <code>Employee[] emp = new Employee[100];</code>.','Create each object with <code>new</code> and store it at <code>emp[i]</code> in a loop.','Use a second loop to print with <code>emp[i].getX()</code>.']],
+['What does a new object array contain?',['<code>null</code> in every slot: the default value for any object.','The employee objects do not exist until you create them with <code>new</code>.']],
+['Why can one reference variable not hold all employees?',['One reference can point to only one object.','The next object makes the reference leave the old one, which becomes garbage and is deallocated.']],
+['What is the buffer problem in Scanner?',['Enter is also an input character (<code>\\n</code>).','<code>nextInt()</code> does not consume it, so the next <code>nextLine()</code> reads that leftover Enter and returns an empty string.','Fix: add a dummy <code>nextLine()</code> after the integer input.']],
+['How do you read comma separated data like <code>100,Arjun Kumar,10000</code>?',['Read the line with <code>nextLine()</code>; it is a String.','Cut it with <code>split(",")</code>, which returns a String array.','Convert with <code>Integer.parseInt</code> and <code>Double.parseDouble</code>.']],
+['Why can’t you type cast a String to int?',['Explicit type casting works only between primitive data types.','A String is an object, so use the wrapper class methods such as <code>Integer.parseInt</code>.']]]],
+['Core Java questions from the mock interview',[
+['What is method overloading and how is it done? Why is it compile time polymorphism?',['Many methods with the same name in one class and different parameters.','The compiler checks name, number of parameters, data types, then implicit casting.','The decision is taken at compile time, so it is static / early binding; polymorphism means many forms of one method name.']],
+['What is the difference between instance and local variables?',['Instance variable: declared inside the class, outside methods; stored in the object (heap).','Local variable: declared inside a method, constructor or block; stored in the stack frame and accessible only there.']],
+['Is Java 100% object oriented?',['No, because of the primitive data types.','To use objects instead, use the wrapper classes: Byte, Short, Integer, Long, Float, Double, Character, Boolean.']],
+['Is converting long to float implicit or explicit?',['Implicit, even though long (8 bytes) is bigger than float (4 bytes).','Long is an integer-category type stored in base 2; float is a real-number type stored in exponent (E) format, which can hold a larger range in less memory (with less precision).']],
+['What is the difference between an argument and a parameter?',['A parameter is the variable declared in the method to receive input data.','An argument is the actual value passed when the method is called.']],
+['How does Java achieve platform independence?',['Compilation produces bytecode, which is not tied to any operating system.','Every operating system has its own JVM, and each JVM executes the same bytecode.','So compile once, run anywhere (unlike C and C++).']]]]];
+
+let k=0;$('iq-box').innerHTML=IQ.map(([g,l],gi)=>'<h3 style="margin-top:22px">'+g+(gi===0?'<span class="tag">Top priority</span>':'')+'</h3>'+l.map(([q,pts])=>{k++;return '<div class="card q rv"><div class="qh"><span class="qn">'+k+'</span><span class="qt">'+q+'</span></div><div class="ans"><b class="l">Answer in points:</b><ul>'+pts.map(p=>'<li>'+p+'</li>').join('')+'</ul></div></div>';}).join('')).join('');
+document.querySelectorAll('pre.jc').forEach(p=>{p.innerHTML=p.textContent.split('\n').map(hl).join('\n')});
+if(matchMedia('(prefers-reduced-motion:reduce)').matches)document.querySelectorAll('animateMotion').forEach(a=>a.remove());
+const els=document.querySelectorAll('.rv');
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.06});els.forEach(e=>io.observe(e));}else els.forEach(e=>e.classList.add('in'));
+
+(()=>{
+/* Mini Java interpreter: classes, inheritance, constructors, Scanner, printf, strings, arrays, loops */
+const JI=(()=>{
+class Dbl{constructor(v){this.v=v}}
+class JErr extends Error{}
+class Exit extends Error{}
+const isD=x=>x instanceof Dbl,num=x=>isD(x)?x.v:x,err=m=>{throw new JErr(m)};
+const fmtD=v=>{if(!isFinite(v))return isNaN(v)?'NaN':v>0?'Infinity':'-Infinity';if(Number.isInteger(v)&&Math.abs(v)<1e7)return v.toFixed(1);return String(v);};
+function lex(src){const t=[],P=['==','!=','<=','>=','&&','||','++','--','+=','-=','*=','/=','%=','->'];let i=0;const n=src.length;
+ while(i<n){const c=src[i];
+  if(/\s/.test(c)){i++;continue}
+  if(src.startsWith('//',i)){while(i<n&&src[i]!='\n')i++;continue}
+  if(src.startsWith('/*',i)){const j=src.indexOf('*/',i+2);i=j<0?n:j+2;continue}
+  if(/[A-Za-z_$]/.test(c)){let j=i;while(j<n&&/[\w$]/.test(src[j]))j++;t.push({k:'id',v:src.slice(i,j)});i=j;continue}
+  if(/\d/.test(c)||c=='.'&&/\d/.test(src[i+1]||'')){let j=i;while(j<n&&/[\d.]/.test(src[j]))j++;const s=src.slice(i,j),sf=src[j]||'';if(/[lLfFdD]/.test(sf))j++;t.push({k:'num',v:parseFloat(s),d:s.includes('.')||/[fFdD]/.test(sf)});i=j;continue}
+  if(c=='"'){let j=i+1,s='';while(j<n&&src[j]!='"'){if(src[j]=='\\'){j++;const e=src[j];s+=e=='n'?'\n':e=='t'?'\t':e}else s+=src[j];j++}t.push({k:'str',v:s});i=j+1;continue}
+  if(c=="'"){let j=i+1,s=src[j];if(s=='\\'){j++;const e=src[j];s=e=='n'?'\n':e=='t'?'\t':e}t.push({k:'chr',v:s});i=src.indexOf("'",j)+1;continue}
+  const m=P.find(p=>src.startsWith(p,i));if(m){t.push({k:'op',v:m});i+=m.length;continue}
+  t.push({k:'op',v:c});i++}
+ return t}
+function run(src,inp){
+ let out='',steps=0,ip=0;const MAX=3e6,classes={};
+ try{
+ const tk=lex(src);let pi=0;
+ const pk=(o=0)=>tk[pi+o]||{k:'eof',v:''},nx=()=>tk[pi++]||{k:'eof',v:''};
+ const isO=(v,o=0)=>{const t=pk(o);return t.k=='op'&&t.v==v},isI=(v,o=0)=>{const t=pk(o);return t.k=='id'&&t.v==v};
+ const eatO=v=>{if(isO(v)){pi++;return true}return false};
+ const exO=v=>{if(!eatO(v))err("syntax error: '"+v+"' expected near '"+pk().v+"'")};
+ const exI=()=>{const t=nx();if(t.k!='id')err("syntax error: identifier expected near '"+t.v+"'");return t.v};
+ const MODS=['public','private','protected','static','final','abstract'],PRIM=['int','double','long','float','short','byte','char'];
+ const mods=()=>{const m={};while(pk().k=='id'&&MODS.includes(pk().v))m[nx().v]=1;return m};
+ const skipGen=()=>{if(isO('<')){let d=0;do{if(isO('<'))d++;if(isO('>'))d--;pi++}while(d>0&&pk().k!='eof')}};
+ const type=()=>{let t=exI();while(eatO('.'))t=exI();skipGen();while(isO('[')&&isO(']',1)){pi+=2;t+='[]'}return t};
+ const NOT=['return','new','this','super','throw','if','else','for','while','break','continue','do','case'];
+ const isDecl=()=>{const s=pi;if(pk().k!='id'||NOT.includes(pk().v))return false;try{type()}catch(e){pi=s;return false}const ok=pk().k=='id'&&(isO('=',1)||isO(';',1)||isO(',',1)||isO(':',1));pi=s;return ok};
+ const args=()=>{exO('(');const a=[];if(!isO(')')){do a.push(expr());while(eatO(','))}exO(')');return a};
+ const arrLit=()=>{exO('{');const v=[];if(!isO('}')){do{if(isO('}'))break;v.push(isO('{')?arrLit():expr())}while(eatO(','))}exO('}');return{e:'alit',v}};
+ const params=()=>{exO('(');const p=[];if(!isO(')')){do{if(isI('final'))pi++;const t=type();p.push({t,n:exI()})}while(eatO(','))}exO(')');return p};
+ const blk=()=>{exO('{');const b=[];while(!isO('}')){if(pk().k=='eof')err('syntax error: reached end of file while parsing');b.push(stmt())}pi++;return{s:'blk',b}};
+ const decl=()=>{const t=type(),it=[];do{const n=exI();let ty=t;while(isO('[')&&isO(']',1)){pi+=2;ty+='[]'}let init=null;if(eatO('='))init=isO('{')?arrLit():expr();it.push({n,t:ty,init})}while(eatO(','));return{s:'var',it}};
+ function stmt(){
+  if(isO('{'))return blk();if(eatO(';'))return{s:'blk',b:[]};
+  const t=pk();
+  if(t.k=='id')switch(t.v){
+   case 'if':{pi++;exO('(');const c=expr();exO(')');const a=stmt();let b=null;if(isI('else')){pi++;b=stmt()}return{s:'if',c,a,b}}
+   case 'while':{pi++;exO('(');const c=expr();exO(')');return{s:'while',c,b:stmt()}}
+   case 'for':{pi++;exO('(');
+    if(isDecl()){const s0=pi;const ty=type(),n=exI();if(eatO(':')){const it=expr();exO(')');return{s:'each',t:ty,n,it,b:stmt()}}pi=s0}
+    let init=null;if(!isO(';'))init=isDecl()?decl():{s:'ex',e:expr()};exO(';');
+    const c=isO(';')?null:expr();exO(';');const u=[];if(!isO(')')){do u.push(expr());while(eatO(','))}exO(')');return{s:'for',init,c,u,b:stmt()}}
+   case 'return':{pi++;let e=null;if(!isO(';'))e=expr();exO(';');return{s:'ret',e}}
+   case 'break':pi++;exO(';');return{s:'brk'};
+   case 'continue':pi++;exO(';');return{s:'cnt'};
+   case 'final':pi++;return stmt()}
+  if(isDecl()){const d=decl();exO(';');return d}
+  const e=expr();exO(';');return{s:'ex',e}}
+ function expr(){const l=tern(),t=pk();if(t.k=='op'&&['=','+=','-=','*=','/=','%='].includes(t.v)){pi++;return{e:'asg',op:t.v,l,r:expr()}}return l}
+ function tern(){const c=bin(1);if(eatO('?')){const a=expr();exO(':');return{e:'tern',c,a,b:expr()}}return c}
+ const PR={'||':1,'&&':2,'==':3,'!=':3,'<':4,'>':4,'<=':4,'>=':4,'+':5,'-':5,'*':6,'/':6,'%':6};
+ function bin(min){let l=un();for(;;){const t=pk(),p=t.k=='op'?PR[t.v]:0;if(!p||p<min)return l;pi++;l={e:'bin',op:t.v,l,r:bin(p+1)}}}
+ function un(){const t=pk();
+  if(t.k=='op'){
+   if(t.v=='-'||t.v=='+'||t.v=='!'){pi++;return{e:'un',op:t.v,x:un()}}
+   if(t.v=='++'||t.v=='--'){pi++;return{e:'inc',op:t.v,x:un(),pre:1}}
+   if(t.v=='('&&pk(1).k=='id'&&PRIM.includes(pk(1).v)&&isO(')',2)){const ty=pk(1).v;pi+=3;return{e:'cast',t:ty,x:un()}}}
+  let e=prim();
+  for(;;){
+   if(isO('.')){pi++;const n=exI();e=isO('(')?{e:'call',o:e,n,a:args()}:{e:'mem',o:e,n}}
+   else if(isO('[')){pi++;const i=expr();exO(']');e={e:'idx',o:e,i}}
+   else if(isO('++')||isO('--'))e={e:'inc',op:nx().v,x:e};
+   else return e}}
+ function prim(){const t=nx();
+  if(t.k=='num')return{e:'lit',v:t.d?new Dbl(t.v):t.v};
+  if(t.k=='str'||t.k=='chr')return{e:'lit',v:t.v};
+  if(t.k=='op'&&t.v=='('){const e=expr();exO(')');return e}
+  if(t.k=='id'){switch(t.v){
+   case 'true':return{e:'lit',v:true};case 'false':return{e:'lit',v:false};case 'null':return{e:'lit',v:null};
+   case 'this':return isO('(')?{e:'ctor',k:'this',a:args()}:{e:'this'};
+   case 'super':{if(isO('('))return{e:'ctor',k:'super',a:args()};exO('.');const n=exI();return{e:'supc',n,a:args()}}
+   case 'new':{let n=exI();while(eatO('.'))n=exI();skipGen();
+    if(isO('[')){const d=[];let dims=0;while(isO('[')){pi++;dims++;if(!isO(']'))d.push(expr());exO(']')}return{e:'newarr',t:n,d,lit:isO('{')?arrLit():null}}
+    return{e:'new',n,a:args()}}
+   default:return isO('(')?{e:'call',o:null,n:t.v,a:args()}:{e:'name',n:t.v}}}
+  err("syntax error near '"+t.v+"'")}
+ function parseClass(){const m=mods();if(!isI('class'))err("syntax error: 'class' expected near '"+pk().v+"'");pi++;const name=exI();let supN=null;if(isI('extends')){pi++;supN=type()}
+  if(isI('implements')){pi++;do type();while(eatO(','))}
+  const c={name,supN,sup:null,fields:[],methods:[],ctors:[],statics:{},m};exO('{');
+  while(!eatO('}')){if(pk().k=='eof')err('syntax error: reached end of file while parsing');
+   const mm=mods();
+   if(pk().k=='id'&&pk().v==name&&isO('(',1)){pi++;const ps=params();c.ctors.push({params:ps,body:blk().b,m:mm});continue}
+   const ty=type(),n=exI();
+   if(isO('(')){const ps=params();let body=null;if(isO('{'))body=blk().b;else exO(';');c.methods.push({n,t:ty,params:ps,body,m:mm})}
+   else{let nm=n;for(;;){let init=null;if(eatO('='))init=isO('{')?arrLit():expr();c.fields.push({n:nm,t:ty,init,m:mm});if(eatO(','))nm=exI();else break}exO(';')}}
+  classes[name]=c}
+ while(pk().k!='eof'){if(isI('import')||isI('package')){while(!eatO(';'))pi++;continue}parseClass()}
+ for(const c of Object.values(classes)){if(c.supN&&c.supN!='Object'){c.sup=classes[c.supN];if(!c.sup)err('cannot find symbol: class '+c.supN)}}
+ for(const c of Object.values(classes)){let k=c.sup,n=0;while(k){if(k===c)err('cyclic inheritance involving '+c.name);k=k.sup;if(++n>100)break}}
+ /* ---------- evaluation ---------- */
+ const Sc=p=>({m:new Map(),p}),look=(s,n)=>{for(;s;s=s.p)if(s.m.has(n))return s.m.get(n);return null};
+ const coerce=(t,v)=>{if((t=='double'||t=='float'||t=='Double')&&typeof v=='number')return new Dbl(v);if((t=='int'||t=='long'||t=='short'||t=='byte')&&isD(v))err('incompatible types: possible lossy conversion from double to '+t);if(t=='double[]'&&Array.isArray(v))return v.map(x=>coerce('double',x));return v};
+ const dflt=t=>/^(int|long|short|byte)$/.test(t)?0:/^(double|float)$/.test(t)?new Dbl(0):t=='boolean'?false:t=='char'?'\0':null;
+ const decl_=(s,n,t,v)=>s.m.set(n,{v:coerce(t,v),t});
+ const findF=(c,n)=>{for(;c;c=c.sup){const d=c.fields.find(f=>f.n==n&&!f.m.static);if(d)return{c,d}}return null};
+ const findS=(c,n)=>{for(;c;c=c.sup)if(Object.prototype.hasOwnProperty.call(c.statics,n))return{o:c.statics};return null};
+ const chk=(f,cx,n)=>{if(f.d.m.private&&f.c!==cx.c)err(n+' has private access in '+f.c.name)};
+ const sc_=(t,v)=>{const T=x=>x===null?-1:isD(x)?2:typeof x=='number'?1:typeof x=='string'?3:typeof x=='boolean'?4:Array.isArray(x)?5:6;
+  const k=T(v);if(t=='int'||t=='long'||t=='short'||t=='byte')return k==1?3:-9;if(t=='double'||t=='float')return k==2?3:k==1?1:-9;
+  if(t=='String'||t=='char')return k==3||k==-1?3:-9;if(t=='boolean')return k==4?3:-9;if(t.endsWith('[]'))return k==5||k==-1?3:-9;
+  if(k==6){for(let c=v.c,d=0;c;c=c.sup,d++)if(c.name==t)return 3-Math.min(d,2);return t=='Object'?1:-9}return k==-1?2:t=='Object'?1:-9};
+ const pick=(list,a)=>{let best=null,bs=-1;for(const x of list){if(x.params.length!=a.length)continue;let s=0;for(let i=0;i<a.length&&s>=0;i++){const q=sc_(x.params[i].t,a[i]);if(q<0)s=-1;else s+=q}if(s>bs){bs=s;best=x}}return best};
+ const findM=(c,n,a)=>{for(;c;c=c.sup){const m=pick(c.methods.filter(x=>x.n==n),a);if(m)return{m,c}}return null};
+ const str=v=>{if(v===null||v===undefined)return 'null';if(isD(v))return fmtD(v.v);if(Array.isArray(v))return '[array]';if(v.c){const M=findM(v.c,'toString',[]);if(M)return String(runM(M,v,[],{c:M.c}));return v.c.name+'@1b6d3586'}return String(v)};
+ const fmt=(f,a)=>{let i=0;return f.replace(/%([-0+, ]*)(\d*)(?:\.(\d+))?([dsfnbcxX%])/g,(m,fl,w,p,c)=>{if(c=='n')return '\n';if(c=='%')return '%';const v=a[i++];let s;
+  if(c=='d'){s=String(Math.trunc(num(v)));if(fl.includes(','))s=s.replace(/\B(?=(\d{3})+(?!\d))/g,',')}
+  else if(c=='f'){s=num(v).toFixed(p===undefined?6:+p);if(fl.includes(','))s=s.replace(/\B(?=(\d{3})+(?!\d))/g,',')}
+  else if(c=='x'||c=='X'){s=Math.trunc(v).toString(16);if(c=='X')s=s.toUpperCase()}else s=str(v);
+  if(fl.includes('+')&&(c=='d'||c=='f')&&num(v)>=0)s='+'+s;
+  if(w){const W=+w;s=fl.includes('-')?s.padEnd(W):fl.includes('0')&&c!='s'?s.padStart(W,'0'):s.padStart(W)}return s})};
+ const binop=(op,a,b)=>{
+  if(op=='+'&&(typeof a=='string'||typeof b=='string'))return str(a)+str(b);
+  if(op=='=='||op=='!='){const r=isD(a)||isD(b)?num(a)==num(b):a===b;return op=='=='?r:!r}
+  const dd=isD(a)||isD(b),x=num(a),y=num(b);let r;
+  switch(op){case '+':r=x+y;break;case '-':r=x-y;break;case '*':r=x*y;break;
+   case '/':if(!dd){if(y==0)err('ArithmeticException: / by zero');r=Math.trunc(x/y)}else r=x/y;break;
+   case '%':if(!dd&&y==0)err('ArithmeticException: / by zero');r=x%y;break;
+   case '<':return x<y;case '>':return x>y;case '<=':return x<=y;case '>=':return x>=y}
+  return dd?new Dbl(r):r};
+ const mkObj=cls=>{const o={c:cls,f:{}};for(let k=cls;k;k=k.sup)for(const f of k.fields)if(!f.m.static)o.f[f.n]=dflt(f.t);return o};
+ const initF=(c,o)=>{for(const f of c.fields)if(!f.m.static&&f.init)o.f[f.n]=coerce(f.t,ev(f.init,{c,self:o,sc:Sc(null)}))};
+ const needSuper=c=>{const p=c.sup;if(p&&p.ctors.length&&!p.ctors.some(k=>k.params.length==0))err('Implicit super constructor '+p.name+'() is undefined for default constructor. Must define an explicit constructor')};
+ function construct(c,o,a){
+  if(!c.ctors.length){if(a.length)err('constructor '+c.name+' in class '+c.name+' cannot be applied to given types; required: no arguments, found: '+a.length+' argument'+(a.length>1?'s':''));
+   needSuper(c);if(c.sup)construct(c.sup,o,[]);initF(c,o);return}
+  const ct=pick(c.ctors,a);if(!ct)err('no suitable constructor found for '+c.name+' with '+a.length+' argument'+(a.length==1?'':'s'));
+  const sc=Sc(null);ct.params.forEach((p,i)=>decl_(sc,p.n,p.t,a[i]));const cx={c,self:o,sc};
+  let body=ct.body,f=body[0];
+  if(f&&f.s=='ex'&&f.e.e=='ctor'){const ar=f.e.a.map(x=>ev(x,cx));body=body.slice(1);
+   if(f.e.k=='this')construct(c,o,ar);else{if(c.sup)construct(c.sup,o,ar);else if(ar.length)err('constructor Object in class Object cannot be applied to given types');initF(c,o)}}
+  else{if(c.sup){if(c.sup.ctors.length&&!c.sup.ctors.some(k=>k.params.length==0))err('constructor '+c.sup.name+' in class '+c.sup.name+' cannot be applied to given types');construct(c.sup,o,[])}initF(c,o)}
+  for(const s of body){const r=ex(s,cx);if(r&&r.t=='ret')break}}
+ function runM(M,self,a,cxc){const{m,c}=M;if(m.m.private&&c!==cxc.c)err(m.n+'() has private access in '+c.name);if(!m.body)err('abstract method '+m.n+'() cannot be called');
+  const sc=Sc(null);m.params.forEach((p,i)=>decl_(sc,p.n,p.t,a[i]));const cx={c,self,sc};
+  for(const s of m.body){const r=ex(s,cx);if(r&&r.t=='ret')return m.t=='void'?undefined:coerce(m.t,r.v)}return undefined}
+ function store(t,v,cx){
+  if(t.e=='name'){const r=look(cx.sc,t.n);if(r){r.v=coerce(r.t,v);return r.v}
+   if(cx.self){const f=findF(cx.self.c,t.n);if(f){chk(f,cx,t.n);return cx.self.f[t.n]=coerce(f.d.t,v)}}
+   const s=findS(cx.c,t.n);if(s)return s.o[t.n]=v;err('cannot find symbol: variable '+t.n)}
+  if(t.e=='mem'){const o=ev(t.o,cx);if(!o||!o.c)err('NullPointerException');const f=findF(o.c,t.n);if(!f)err('cannot find symbol: variable '+t.n);chk(f,cx,t.n);return o.f[t.n]=coerce(f.d.t,v)}
+  if(t.e=='idx'){const a=ev(t.o,cx),i=ev(t.i,cx);if(i<0||i>=a.length)err('ArrayIndexOutOfBoundsException: Index '+i+' out of bounds for length '+a.length);return a[i]=isD(a[i])&&typeof v=='number'?new Dbl(v):v}
+  err('unexpected type: required variable')}
+ const sysout=(n,a)=>{if(n=='println')out+=(a.length?str(a[0]):'')+'\n';else if(n=='print')out+=str(a[0]);else if(n=='printf'||n=='format')out+=fmt(a[0],a.slice(1));else err('cannot find symbol: method '+n);if(out.length>2e5)err('Output limit exceeded')};
+ const sc2=n=>{const w=()=>{while(ip<inp.length&&/\s/.test(inp[ip]))ip++};
+  switch(n){
+   case 'nextInt':case 'nextLong':{w();const m=/^-?\d+/.exec(inp.slice(ip));if(!m)err('InputMismatchException');ip+=m[0].length;return parseInt(m[0])}
+   case 'nextDouble':{w();const m=/^-?\d*\.?\d+/.exec(inp.slice(ip));if(!m)err('InputMismatchException');ip+=m[0].length;return new Dbl(parseFloat(m[0]))}
+   case 'next':{w();const m=/^\S+/.exec(inp.slice(ip));if(!m)err('NoSuchElementException');ip+=m[0].length;return m[0]}
+   case 'nextLine':{if(ip>=inp.length)err('NoSuchElementException: No line found');const j=inp.indexOf('\n',ip);let l;if(j<0){l=inp.slice(ip);ip=inp.length}else{l=inp.slice(ip,j);ip=j+1}return l.replace(/\r$/,'')}
+   case 'hasNext':return /\S/.test(inp.slice(ip));case 'hasNextLine':return ip<inp.length;case 'hasNextInt':return /^\s*-?\d+/.test(inp.slice(ip));case 'close':return undefined}
+  err('cannot find symbol: method '+n+'() in Scanner')};
+ const strM=(s,n,a)=>{switch(n){case 'length':return s.length;case 'charAt':if(a[0]<0||a[0]>=s.length)err('StringIndexOutOfBoundsException: index '+a[0]+', length '+s.length);return s[a[0]];
+  case 'equals':return s===a[0];case 'equalsIgnoreCase':return typeof a[0]=='string'&&s.toLowerCase()==a[0].toLowerCase();case 'isEmpty':return s.length==0;
+  case 'toUpperCase':return s.toUpperCase();case 'toLowerCase':return s.toLowerCase();case 'trim':return s.trim();case 'substring':return a.length>1?s.substring(a[0],a[1]):s.substring(a[0]);
+  case 'contains':return s.includes(a[0]);case 'indexOf':return s.indexOf(a[0]);case 'startsWith':return s.startsWith(a[0]);case 'endsWith':return s.endsWith(a[0]);case 'concat':return s+a[0];
+  case 'compareTo':return s<a[0]?-1:s>a[0]?1:0;case 'toString':return s;case 'split':return s.split(new RegExp(a[0]));case 'replace':return s.split(a[0]).join(a[1])}
+  err('cannot find symbol: method '+n+'() in String')};
+ function callOn(t,n,a,cx){
+  if(t===null||t===undefined)err('NullPointerException: Cannot invoke "'+n+'()" because value is null');
+  if(typeof t=='string')return strM(t,n,a);
+  if(t.sc)return sc2(n);
+  if(t.c){const M=findM(t.c,n,a);if(M)return runM(M,t,a,cx);if(n=='toString')return str(t);if(n=='equals')return t===a[0];if(n=='hashCode')return 366712642}
+  if(isD(t)||typeof t=='number'){if(n=='intValue')return Math.trunc(num(t));if(n=='doubleValue')return new Dbl(num(t));if(n=='toString')return str(t);if(n=='equals')return num(t)==num(a[0])}
+  err('cannot find symbol: method '+n+'()')}
+ function staticCall(cn,n,a,cx){const k=classes[cn];
+  if(k){const M=findM(k,n,a);if(!M)err('cannot find symbol: method '+n+'() in class '+cn);return runM(M,null,a,cx)}
+  const x=a[0],y=a[1];
+  switch(cn+'.'+n){
+   case 'Math.max':case 'Math.min':{const r=(n=='max'?Math.max:Math.min)(num(x),num(y));return isD(x)||isD(y)?new Dbl(r):r}
+   case 'Math.abs':return isD(x)?new Dbl(Math.abs(x.v)):Math.abs(x);
+   case 'Math.sqrt':return new Dbl(Math.sqrt(num(x)));case 'Math.pow':return new Dbl(Math.pow(num(x),num(y)));
+   case 'Math.round':return Math.round(num(x));case 'Math.floor':return new Dbl(Math.floor(num(x)));case 'Math.ceil':return new Dbl(Math.ceil(num(x)));
+   case 'Integer.parseInt':case 'Integer.valueOf':{const v=String(x).trim();if(!/^[-+]?\d+$/.test(v))err('NumberFormatException: For input string: "'+x+'"');return parseInt(v,10)}
+   case 'Double.parseDouble':case 'Double.valueOf':{const v=parseFloat(x);if(isNaN(v))err('NumberFormatException: For input string: "'+x+'"');return new Dbl(v)}
+   case 'String.valueOf':case 'Integer.toString':case 'Double.toString':return str(x);
+   case 'String.format':return fmt(x,a.slice(1));
+   case 'System.exit':throw new Exit();
+   case 'Character.isDigit':return /\d/.test(x);case 'Character.isLetter':return /[A-Za-z]/.test(x)}
+  err('cannot find symbol: '+cn+'.'+n)}
+ const isCls=(e,cx)=>e.e=='name'&&!look(cx.sc,e.n)&&!(cx.self&&findF(cx.self.c,e.n))&&!findS(cx.c,e.n);
+ function call(e,cx){const a=e.a.map(x=>ev(x,cx));
+  if(e.o){const o=e.o;
+   if(o.e=='mem'&&o.o.e=='name'&&o.o.n=='System'&&(o.n=='out'||o.n=='err')){if(o.n=='out')sysout(e.n,a);return undefined}
+   if(isCls(o,cx))return staticCall(o.n,e.n,a,cx);
+   return callOn(ev(o,cx),e.n,a,cx)}
+  if(cx.self){const M=findM(cx.self.c,e.n,a);if(M)return runM(M,cx.self,a,cx)}
+  const M=findM(cx.c,e.n,a);if(!M)err('cannot find symbol: method '+e.n+'()');
+  if(!M.m.m.static)err('non-static method '+e.n+'() cannot be referenced from a static context');return runM(M,null,a,cx)}
+ function mkArr(d,i,t){const n=d[i];if(n<0)err('NegativeArraySizeException');return Array.from({length:n},()=>i+1<d.length?mkArr(d,i+1,t):dflt(t))}
+ function ev(e,cx){switch(e.e){
+  case 'lit':return e.v;
+  case 'name':{const r=look(cx.sc,e.n);if(r)return r.v;
+   if(cx.self){const f=findF(cx.self.c,e.n);if(f){chk(f,cx,e.n);return cx.self.f[e.n]}}
+   const s=findS(cx.c,e.n);if(s)return s.o[e.n];err('cannot find symbol: variable '+e.n)}
+  case 'this':return cx.self;
+  case 'un':{const v=ev(e.x,cx);if(e.op=='!')return !v;if(e.op=='-')return isD(v)?new Dbl(-v.v):-v;return v}
+  case 'bin':if(e.op=='&&')return ev(e.l,cx)&&ev(e.r,cx);if(e.op=='||')return ev(e.l,cx)||ev(e.r,cx);return binop(e.op,ev(e.l,cx),ev(e.r,cx));
+  case 'tern':return ev(e.c,cx)?ev(e.a,cx):ev(e.b,cx);
+  case 'cast':{const v=ev(e.x,cx),x=typeof v=='string'?v.charCodeAt(0):num(v);switch(e.t){case 'int':case 'long':case 'short':case 'byte':return Math.trunc(x);case 'double':case 'float':return new Dbl(x);case 'char':return String.fromCharCode(x)}return v}
+  case 'asg':{if(e.op=='=')return store(e.l,ev(e.r,cx),cx);const cur=ev(e.l,cx);let v=binop(e.op[0],cur,ev(e.r,cx));if(isD(v)&&!isD(cur))v=Math.trunc(v.v);return store(e.l,v,cx)}
+  case 'inc':{const old=ev(e.x,cx),nv=binop(e.op=='++'?'+':'-',old,1);store(e.x,nv,cx);return e.pre?nv:old}
+  case 'idx':{const a=ev(e.o,cx),i=ev(e.i,cx);if(!a)err('NullPointerException');if(i<0||i>=a.length)err('ArrayIndexOutOfBoundsException: Index '+i+' out of bounds for length '+a.length);return a[i]}
+  case 'mem':{if(isCls(e.o,cx)){const cn=e.o.n;if(cn=='System'&&e.n=='in')return{in:1};if(cn=='Math'&&e.n=='PI')return new Dbl(Math.PI);if(cn=='Integer'&&e.n=='MAX_VALUE')return 2147483647;if(cn=='Integer'&&e.n=='MIN_VALUE')return -2147483648;
+    const s=classes[cn]&&findS(classes[cn],e.n);if(s)return s.o[e.n];err('cannot find symbol: '+cn+'.'+e.n)}
+   const o=ev(e.o,cx);if(Array.isArray(o)&&e.n=='length')return o.length;
+   if(o&&o.c){const f=findF(o.c,e.n);if(!f)err('cannot find symbol: variable '+e.n);chk(f,cx,e.n);return o.f[e.n]}err('NullPointerException')}
+  case 'new':{const a=e.a.map(x=>ev(x,cx));if(e.n=='Scanner')return{sc:1};if(e.n=='String')return str(a[0]??'');
+   const k=classes[e.n];if(!k)err('cannot find symbol: class '+e.n);if(k.m.abstract)err(e.n+' is abstract; cannot be instantiated');const o=mkObj(k);construct(k,o,a);return o}
+  case 'newarr':{if(e.lit)return ev(e.lit,cx);return mkArr(e.d.map(x=>ev(x,cx)),0,e.t)}
+  case 'alit':return e.v.map(x=>ev(x,cx));
+  case 'call':return call(e,cx);
+  case 'supc':{const a=e.a.map(x=>ev(x,cx));const M=cx.c.sup&&findM(cx.c.sup,e.n,a);if(!M)err('cannot find symbol: method '+e.n+'()');return runM(M,cx.self,a,cx)}
+  case 'ctor':err('call to '+e.k+' must be first statement in constructor')}}
+ function ex(s,cx){if(++steps>MAX)err('Time Limit Exceeded (possible infinite loop)');
+  switch(s.s){
+   case 'blk':{const c2={c:cx.c,self:cx.self,sc:Sc(cx.sc)};for(const x of s.b){const r=ex(x,c2);if(r)return r}return null}
+   case 'var':for(const d of s.it)decl_(cx.sc,d.n,d.t,d.init?ev(d.init,cx):dflt(d.t));return null;
+   case 'ex':ev(s.e,cx);return null;
+   case 'if':return ev(s.c,cx)?ex(s.a,cx):s.b?ex(s.b,cx):null;
+   case 'while':while(ev(s.c,cx)){const r=ex(s.b,cx);if(r){if(r.t=='brk')break;if(r.t=='ret')return r}if(++steps>MAX)err('Time Limit Exceeded (possible infinite loop)')}return null;
+   case 'for':{const c2={c:cx.c,self:cx.self,sc:Sc(cx.sc)};if(s.init)ex(s.init,c2);while(!s.c||ev(s.c,c2)){const r=ex(s.b,c2);if(r){if(r.t=='brk')break;if(r.t=='ret')return r}s.u.forEach(u=>ev(u,c2));if(++steps>MAX)err('Time Limit Exceeded (possible infinite loop)')}return null}
+   case 'each':{for(const x of ev(s.it,cx)){const c2={c:cx.c,self:cx.self,sc:Sc(cx.sc)};decl_(c2.sc,s.n,s.t,x);const r=ex(s.b,c2);if(r){if(r.t=='brk')break;if(r.t=='ret')return r}}return null}
+   case 'ret':return{t:'ret',v:s.e?ev(s.e,cx):undefined};
+   case 'brk':return{t:'brk'};case 'cnt':return{t:'cnt'}}}
+ for(const c of Object.values(classes))for(const f of c.fields)if(f.m.static)c.statics[f.n]=f.init?coerce(f.t,ev(f.init,{c,self:null,sc:Sc(null)})):dflt(f.t);
+ let main=null;for(const c of Object.values(classes)){const m=c.methods.find(x=>x.n=='main'&&x.m.static);if(m){main={m,c};break}}
+ if(!main)err('error: no main method found');
+ runM(main,null,[[]],{c:main.c});
+ return{out,err:null};
+ }catch(e){
+  if(e instanceof Exit)return{out,err:null};
+  if(e instanceof JErr)return{out,err:e.message};
+  if(e instanceof RangeError)return{out,err:'StackOverflowError'};
+  return{out,err:'internal error: '+e.message}}
+}
+return{run}})();
+
+
+const PROBS=[
+{id:1,t:'Product Review Submission and Display',lv:'Easy',
+st:'Create a class <code>Review</code> with private attributes <code>reviewId</code>, <code>productName</code>, <code>reviewerName</code> and <code>reviewText</code>. Implement public getter and setter methods to enforce encapsulation. The program takes the review details as input, stores them in a <code>Review</code> object using the setters and displays them using the getters.',
+inf:['An integer: reviewId','A string: productName (full line)','A string: reviewerName (full line)','A string: reviewText (full line)'],outf:['reviewId','productName','reviewerName','reviewText (each on its own line)'],
+dos:['Create the class <code>Review</code>.','Declare all four attributes as <b>private</b>.','Write a public getter for each attribute.','Write a public setter for each attribute (use <code>this.</code> to avoid shadowing).','The input is taken for you in <code>Main</code>. Display uses the getters.'],
+samples:[{i:'101\nWireless Headphones\nJohn Smith\nGreat sound quality and battery life.',o:'101\nWireless Headphones\nJohn Smith\nGreat sound quality and battery life.'},{i:'7\nSmart Watch\nAnita Rao\nBattery could be better.',o:'7\nSmart Watch\nAnita Rao\nBattery could be better.'}],
+cons:['reviewId must be a positive integer.','productName, reviewerName and reviewText must be non-empty strings.'],
+start:`import java.util.*;
+
+class Review {
+    private int reviewId;
+    private String productName;
+    private String reviewerName;
+    private String reviewText;
+
+    // TODO: write public setters and getters for all four attributes
+}
+
+class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        Review review = new Review();
+        review.setReviewId(sc.nextInt());
+        sc.nextLine();
+        review.setProductName(sc.nextLine());
+        review.setReviewerName(sc.nextLine());
+        review.setReviewText(sc.nextLine());
+        System.out.println(review.getReviewId());
+        System.out.println(review.getProductName());
+        System.out.println(review.getReviewerName());
+        System.out.println(review.getReviewText());
+    }
+}`,
+sol:[['    // TODO: write public setters and getters for all four attributes','    public void setReviewId(int reviewId) { this.reviewId = reviewId; }\n    public int getReviewId() { return reviewId; }\n    public void setProductName(String productName) { this.productName = productName; }\n    public String getProductName() { return productName; }\n    public void setReviewerName(String reviewerName) { this.reviewerName = reviewerName; }\n    public String getReviewerName() { return reviewerName; }\n    public void setReviewText(String reviewText) { this.reviewText = reviewText; }\n    public String getReviewText() { return reviewText; }']],
+hidden:[{i:'55\nGaming Mouse\nRiya Sen\nVery smooth and light.',o:'55\nGaming Mouse\nRiya Sen\nVery smooth and light.'},{i:'1\nLaptop Bag\nKiran\nOK',o:'1\nLaptop Bag\nKiran\nOK'},{i:'9999\nCoffee Maker\nMary Ann Lee\nBrews fast, but a bit noisy!',o:'9999\nCoffee Maker\nMary Ann Lee\nBrews fast, but a bit noisy!'}]},
+
+{id:2,t:'Bank Account with Validation',lv:'Easy',
+st:'<code>BankAccount</code> keeps a private <code>balance</code>. Nobody outside the class may change it directly. The setter must be the guard: a <b>negative</b> value is illegal, so the setter prints a message and terminates the program with <code>System.exit(0)</code>. Zero or any positive value is accepted. The main method sets the balance and prints it.',
+inf:['An integer: the balance to set'],outf:['If valid: <code>Your balance is &lt;balance&gt;</code>','If negative: <code>Negative balance is not allowed</code> (and nothing else)'],
+dos:['Make <code>balance</code> private.','Write <code>setBalance(int x)</code> with an <code>if</code> / <code>else</code> check.','In the else part print the message and call <code>System.exit(0)</code>.','Write <code>getBalance()</code> that returns the balance.'],
+samples:[{i:'5000',o:'Your balance is 5000'},{i:'-100000',o:'Negative balance is not allowed'}],
+cons:['The balance fits in an int.'],
+start:`import java.util.*;
+
+class BankAccount {
+    private int balance;
+
+    // TODO: public void setBalance(int x) with validation
+    // TODO: public int getBalance()
+}
+
+class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        BankAccount ba = new BankAccount();
+        ba.setBalance(sc.nextInt());
+        System.out.println("Your balance is " + ba.getBalance());
+    }
+}`,
+sol:[['    // TODO: public void setBalance(int x) with validation\n    // TODO: public int getBalance()','    public void setBalance(int x) {\n        if (x >= 0) {\n            balance = x;\n        } else {\n            System.out.println("Negative balance is not allowed");\n            System.exit(0);\n        }\n    }\n    public int getBalance() { return balance; }']],
+hidden:[{i:'0',o:'Your balance is 0'},{i:'1',o:'Your balance is 1'},{i:'-1',o:'Negative balance is not allowed'},{i:'2147483',o:'Your balance is 2147483'}]},
+
+{id:3,t:'Customer: Constructor and this keyword',lv:'Easy',
+st:'Create a <code>Customer</code> class with private <code>cid</code> (int), <code>cname</code> (String) and <code>cnum</code> (long). Write a <b>parameterised constructor</b> whose parameter names are the same as the variables, so you must use <code>this.</code> to avoid the shadowing problem. Add getters and display the customer.',
+inf:['An integer: customer id','A string: customer name (one word)','A long: mobile number'],outf:['ID: &lt;id&gt;','Name: &lt;name&gt;','Mobile: &lt;number&gt;'],
+dos:['Declare all three variables private.','Constructor: <code>Customer(int cid, String cname, long cnum)</code>.','Inside it use <code>this.cid = cid;</code> and so on.','Write the three getters.'],
+samples:[{i:'1\nArun\n9988776655',o:'ID: 1\nName: Arun\nMobile: 9988776655'},{i:'2\nAlex\n9123456780',o:'ID: 2\nName: Alex\nMobile: 9123456780'}],
+cons:['The mobile number has 10 digits.'],
+start:`import java.util.*;
+
+class Customer {
+    private int cid;
+    private String cname;
+    private long cnum;
+
+    // TODO: constructor (use this.) and the three getters
+}
+
+class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int id = sc.nextInt();
+        String name = sc.next();
+        long num = sc.nextLong();
+        Customer c = new Customer(id, name, num);
+        System.out.println("ID: " + c.getCid());
+        System.out.println("Name: " + c.getCname());
+        System.out.println("Mobile: " + c.getCnum());
+    }
+}`,
+sol:[['    // TODO: constructor (use this.) and the three getters','    public Customer(int cid, String cname, long cnum) {\n        this.cid = cid;\n        this.cname = cname;\n        this.cnum = cnum;\n    }\n    public int getCid() { return cid; }\n    public String getCname() { return cname; }\n    public long getCnum() { return cnum; }']],
+hidden:[{i:'10\nMeena\n9000000001',o:'ID: 10\nName: Meena\nMobile: 9000000001'},{i:'777\nRavi\n8123456789',o:'ID: 777\nName: Ravi\nMobile: 8123456789'},{i:'3\nZoya\n7000012345',o:'ID: 3\nName: Zoya\nMobile: 7000012345'}]},
+
+{id:4,t:'Default and Parameterised Constructors',lv:'Easy',
+st:'<code>Student</code> needs two constructors (constructor overloading). The zero-parameter constructor creates an empty student with name <code>Unknown</code> and marks <code>0</code>. The parameterised constructor stores the given name and marks. Because you write a constructor, the compiler will not give you the default one, so you must write the zero-parameter one yourself.',
+inf:['An integer choice: 0 = default student, 1 = student with data','If choice is 1: a string name (one word), then an integer marks'],outf:['Name: &lt;name&gt;','Marks: &lt;marks&gt;'],
+dos:['Keep <code>name</code> and <code>marks</code> private.','Write <code>Student()</code> setting <code>"Unknown"</code> and <code>0</code>.','Write <code>Student(String name, int marks)</code> using <code>this.</code>.','Add <code>getName()</code> and <code>getMarks()</code>.'],
+samples:[{i:'0',o:'Name: Unknown\nMarks: 0'},{i:'1\nAsha\n88',o:'Name: Asha\nMarks: 88'}],
+cons:['0 &lt;= marks &lt;= 100'],
+start:`import java.util.*;
+
+class Student {
+    private String name;
+    private int marks;
+
+    // TODO: zero-parameter constructor
+    // TODO: parameterised constructor
+    // TODO: getters
+}
+
+class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int choice = sc.nextInt();
+        Student s;
+        if (choice == 0) {
+            s = new Student();
+        } else {
+            String n = sc.next();
+            int m = sc.nextInt();
+            s = new Student(n, m);
+        }
+        System.out.println("Name: " + s.getName());
+        System.out.println("Marks: " + s.getMarks());
+    }
+}`,
+sol:[['    // TODO: zero-parameter constructor\n    // TODO: parameterised constructor\n    // TODO: getters','    public Student() {\n        name = "Unknown";\n        marks = 0;\n    }\n    public Student(String name, int marks) {\n        this.name = name;\n        this.marks = marks;\n    }\n    public String getName() { return name; }\n    public int getMarks() { return marks; }']],
+hidden:[{i:'1\nRavi\n0',o:'Name: Ravi\nMarks: 0'},{i:'0',o:'Name: Unknown\nMarks: 0'},{i:'1\nMeena\n100',o:'Name: Meena\nMarks: 100'}]},
+
+{id:5,t:'Rectangle: Constructor Chaining with this()',lv:'Medium',
+st:'Write a <code>Rectangle</code> class with three constructors that call each other using <code>this(...)</code> (local constructor chaining): <code>Rectangle()</code> calls <code>this(1)</code>, <code>Rectangle(int side)</code> calls <code>this(side, side)</code>, and <code>Rectangle(int length, int breadth)</code> stores the values. Add <code>area()</code>.',
+inf:['An integer: side','An integer: length','An integer: breadth'],outf:['Default area: &lt;value&gt;','Square area: &lt;value&gt;','Rectangle area: &lt;value&gt;'],
+dos:['<code>this(...)</code> must be the first line of a constructor.','Only the last constructor assigns the variables.','Use <code>this.length = length</code> to avoid shadowing.','<code>area()</code> returns length * breadth.'],
+samples:[{i:'4\n3\n5',o:'Default area: 1\nSquare area: 16\nRectangle area: 15'},{i:'10\n2\n7',o:'Default area: 1\nSquare area: 100\nRectangle area: 14'}],
+cons:['All values are non-negative integers.'],
+start:`import java.util.*;
+
+class Rectangle {
+    private int length;
+    private int breadth;
+
+    // TODO: Rectangle() { this(1); }
+    // TODO: Rectangle(int side) { this(side, side); }
+    // TODO: Rectangle(int length, int breadth)
+    // TODO: int area()
+}
+
+class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int side = sc.nextInt();
+        int l = sc.nextInt();
+        int b = sc.nextInt();
+        Rectangle r1 = new Rectangle();
+        Rectangle r2 = new Rectangle(side);
+        Rectangle r3 = new Rectangle(l, b);
+        System.out.println("Default area: " + r1.area());
+        System.out.println("Square area: " + r2.area());
+        System.out.println("Rectangle area: " + r3.area());
+    }
+}`,
+sol:[['    // TODO: Rectangle() { this(1); }\n    // TODO: Rectangle(int side) { this(side, side); }\n    // TODO: Rectangle(int length, int breadth)\n    // TODO: int area()','    Rectangle() { this(1); }\n    Rectangle(int side) { this(side, side); }\n    Rectangle(int length, int breadth) {\n        this.length = length;\n        this.breadth = breadth;\n    }\n    int area() { return length * breadth; }']],
+hidden:[{i:'1\n1\n1',o:'Default area: 1\nSquare area: 1\nRectangle area: 1'},{i:'0\n5\n5',o:'Default area: 1\nSquare area: 0\nRectangle area: 25'},{i:'12\n3\n4',o:'Default area: 1\nSquare area: 144\nRectangle area: 12'}]},
+
+{id:6,t:'Employee Salary: Constructor First, Setter Later',lv:'Medium',
+st:'An <code>Employee</code> object is created once using the constructor (id, name, salary). Later the salary changes, so the <b>setter</b> updates the same object (we do not create a new employee). Read the details and a raise amount, then show the salary before and after.',
+inf:['An integer: id','A string: name (one word)','A double: salary','A double: raise amount'],outf:['Employee: &lt;name&gt; (&lt;id&gt;)','Salary before: &lt;value&gt; (2 decimals)','Salary after: &lt;value&gt; (2 decimals)'],
+dos:['Constructor sets the data for the first time.','<code>setSalary(double salary)</code> updates it again and again.','New salary = <code>getSalary() + raise</code>, applied through the setter.','Print salaries with <code>printf("%.2f")</code>.'],
+samples:[{i:'100\nSundar\n2500\n500',o:'Employee: Sundar (100)\nSalary before: 2500.00\nSalary after: 3000.00'},{i:'7\nAsha\n45000.5\n1000',o:'Employee: Asha (7)\nSalary before: 45000.50\nSalary after: 46000.50'}],
+cons:['Salary and raise are non-negative.'],
+start:`import java.util.*;
+
+class Employee {
+    private int id;
+    private String name;
+    private double salary;
+
+    // TODO: constructor (id, name, salary)
+    // TODO: getters for id, name, salary
+    // TODO: setSalary(double salary)
+}
+
+class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int id = sc.nextInt();
+        String name = sc.next();
+        double salary = sc.nextDouble();
+        double raise = sc.nextDouble();
+        Employee e = new Employee(id, name, salary);
+        System.out.println("Employee: " + e.getName() + " (" + e.getId() + ")");
+        System.out.printf("Salary before: %.2f%n", e.getSalary());
+        e.setSalary(e.getSalary() + raise);
+        System.out.printf("Salary after: %.2f%n", e.getSalary());
+    }
+}`,
+sol:[['    // TODO: constructor (id, name, salary)\n    // TODO: getters for id, name, salary\n    // TODO: setSalary(double salary)','    public Employee(int id, String name, double salary) {\n        this.id = id;\n        this.name = name;\n        this.salary = salary;\n    }\n    public int getId() { return id; }\n    public String getName() { return name; }\n    public double getSalary() { return salary; }\n    public void setSalary(double salary) { this.salary = salary; }']],
+hidden:[{i:'1\nRavi\n0\n0',o:'Employee: Ravi (1)\nSalary before: 0.00\nSalary after: 0.00'},{i:'42\nMeena\n99999.99\n0.01',o:'Employee: Meena (42)\nSalary before: 99999.99\nSalary after: 100000.00'},{i:'8\nKiran\n1200\n300.25',o:'Employee: Kiran (8)\nSalary before: 1200.00\nSalary after: 1500.25'}]},
+
+{id:7,t:'Employee Management System (Array of Objects)',lv:'Medium',
+st:'Build a small HR system. Write a POJO class <code>Employee</code> (private id, name, salary, a zero-parameter constructor, a parameterised constructor, getters and setters). In <code>main</code> read the number of employees, create an <b>array of Employee objects</b> of that size, read each employee and store the object at <code>emp[i]</code>, then print all employees using a second loop.',
+inf:['An integer n: number of employees','n lines, each: id (int), name (one word), salary (double)'],outf:['For each employee:','<code>Employee ID: &lt;id&gt;</code>','<code>Employee Name: &lt;name&gt;</code>','<code>Employee Salary: &lt;salary&gt;</code>','followed by a line of 10 hyphens'],
+dos:['Make a POJO: private variables, two constructors, getters and setters.','Create <code>Employee[] emp = new Employee[n];</code>.','In loop 1 create a <b>new</b> object each time and store it in <code>emp[i]</code>.','In loop 2 print using <code>emp[i].getX()</code>.','Salary is printed with plain <code>println</code> (for example 25000.0).'],
+samples:[{i:'2\n1 Ravi 25000\n2 Meena 30000.5',o:'Employee ID: 1\nEmployee Name: Ravi\nEmployee Salary: 25000.0\n----------\nEmployee ID: 2\nEmployee Name: Meena\nEmployee Salary: 30000.5\n----------'},{i:'1\n100 Sundar 2500',o:'Employee ID: 100\nEmployee Name: Sundar\nEmployee Salary: 2500.0\n----------'}],
+cons:['1 &lt;= n &lt;= 100'],
+start:`import java.util.*;
+
+class Employee {
+    private int id;
+    private String name;
+    private double salary;
+
+    // TODO: make this a POJO: zero-parameter constructor,
+    // parameterised constructor, getters and setters
+}
+
+class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        // TODO: create the array, read the data in a loop and store the objects,
+        // then print every employee in a second loop
+    }
+}`,
+sol:[['    // TODO: make this a POJO: zero-parameter constructor,\n    // parameterised constructor, getters and setters','    public Employee() { }\n    public Employee(int id, String name, double salary) {\n        this.id = id;\n        this.name = name;\n        this.salary = salary;\n    }\n    public int getId() { return id; }\n    public void setId(int id) { this.id = id; }\n    public String getName() { return name; }\n    public void setName(String name) { this.name = name; }\n    public double getSalary() { return salary; }\n    public void setSalary(double salary) { this.salary = salary; }'],['        // TODO: create the array, read the data in a loop and store the objects,\n        // then print every employee in a second loop','        Employee[] emp = new Employee[n];\n        for (int i = 0; i < emp.length; i++) {\n            int id = sc.nextInt();\n            String name = sc.next();\n            double salary = sc.nextDouble();\n            emp[i] = new Employee(id, name, salary);\n        }\n        for (int i = 0; i < emp.length; i++) {\n            System.out.println("Employee ID: " + emp[i].getId());\n            System.out.println("Employee Name: " + emp[i].getName());\n            System.out.println("Employee Salary: " + emp[i].getSalary());\n            System.out.println("----------");\n        }']],
+hidden:[{i:'3\n1 A 10\n2 B 20.5\n3 C 0',o:'Employee ID: 1\nEmployee Name: A\nEmployee Salary: 10.0\n----------\nEmployee ID: 2\nEmployee Name: B\nEmployee Salary: 20.5\n----------\nEmployee ID: 3\nEmployee Name: C\nEmployee Salary: 0.0\n----------'},{i:'1\n999 Zed 123456.75',o:'Employee ID: 999\nEmployee Name: Zed\nEmployee Salary: 123456.75\n----------'},{i:'2\n5 Li 1\n6 Om 2',o:'Employee ID: 5\nEmployee Name: Li\nEmployee Salary: 1.0\n----------\nEmployee ID: 6\nEmployee Name: Om\nEmployee Salary: 2.0\n----------'}]},
+
+{id:8,t:'Employee Data as Comma Separated Input',lv:'Medium',
+st:'Each employee comes as <b>one line</b> of comma separated values: <code>id,name,salary</code>. The name may contain spaces. Read the line with <code>nextLine()</code>, split it with <code>split(",")</code>, convert the parts with <code>Integer.parseInt</code> and <code>Double.parseDouble</code> (a String cannot be type cast to int), build the objects, print them and show the total salary. Beware the buffer problem after <code>nextInt()</code>.',
+inf:['An integer n','n lines, each: id,name,salary'],outf:['For each employee: <code>&lt;id&gt; - &lt;name&gt; - &lt;salary&gt;</code>','Last line: <code>Total salary: &lt;total&gt;</code> (2 decimals)'],
+dos:['After reading n with <code>nextInt()</code>, call <code>sc.nextLine()</code> once to consume the leftover Enter.','<code>String[] p = line.split(",");</code>','Convert: <code>Integer.parseInt(p[0])</code>, <code>Double.parseDouble(p[2])</code>.','Create each Employee with the parameterised constructor and keep it in an array.','Print the salary with plain <code>println</code> concatenation (for example 25000.0).'],
+samples:[{i:'2\n1,Ravi,25000\n2,Meena Rao,30000.5',o:'1 - Ravi - 25000.0\n2 - Meena Rao - 30000.5\nTotal salary: 55000.50'},{i:'1\n100,Arjun Kumar,10000',o:'100 - Arjun Kumar - 10000.0\nTotal salary: 10000.00'}],
+cons:['The name never contains a comma.'],
+start:`import java.util.*;
+
+class Employee {
+    private int id;
+    private String name;
+    private double salary;
+
+    public Employee(int id, String name, double salary) {
+        this.id = id;
+        this.name = name;
+        this.salary = salary;
+    }
+    public int getId() { return id; }
+    public String getName() { return name; }
+    public double getSalary() { return salary; }
+}
+
+class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        // TODO: fix the buffer problem, read n lines, split, parse, store in an array,
+        // print each employee and then the total salary
+    }
+}`,
+sol:[['        // TODO: fix the buffer problem, read n lines, split, parse, store in an array,\n        // print each employee and then the total salary','        sc.nextLine();\n        Employee[] emp = new Employee[n];\n        for (int i = 0; i < n; i++) {\n            String[] p = sc.nextLine().split(",");\n            emp[i] = new Employee(Integer.parseInt(p[0].trim()), p[1].trim(), Double.parseDouble(p[2].trim()));\n        }\n        double total = 0;\n        for (int i = 0; i < n; i++) {\n            System.out.println(emp[i].getId() + " - " + emp[i].getName() + " - " + emp[i].getSalary());\n            total += emp[i].getSalary();\n        }\n        System.out.printf("Total salary: %.2f%n", total);']],
+hidden:[{i:'3\n1,A,10\n2,B C,20.5\n3,D,0',o:'1 - A - 10.0\n2 - B C - 20.5\n3 - D - 0.0\nTotal salary: 30.50'},{i:'1\n7,Zed,1234.5',o:'7 - Zed - 1234.5\nTotal salary: 1234.50'},{i:'2\n10,Li Na,100\n20,Om,200.25',o:'10 - Li Na - 100.0\n20 - Om - 200.25\nTotal salary: 300.25'}]},
+
+{id:9,t:'Product Stock with Validated Setters',lv:'Medium',
+st:'<code>Product</code> keeps a private <code>price</code> and <code>quantity</code>. Both setters protect the data: a negative price prints <code>Invalid price</code> and a negative quantity prints <code>Invalid quantity</code>; the old value is kept in both cases. After the updates print the total value (price * quantity).',
+inf:['A double: initial price','An integer: initial quantity','A double: new price','An integer: new quantity'],outf:['Optional messages: <code>Invalid price</code> and/or <code>Invalid quantity</code>','<code>Total value: &lt;value&gt;</code> (2 decimals)'],
+dos:['Keep both variables private.','<code>setPrice</code> and <code>setQuantity</code> check the value before assigning.','Print the message when the value is negative; do not change the field then.','<code>totalValue()</code> returns price * quantity.'],
+samples:[{i:'100\n5\n120\n10',o:'Total value: 1200.00'},{i:'100\n5\n-20\n8',o:'Invalid price\nTotal value: 800.00'}],
+cons:['The initial values are valid (non-negative).'],
+start:`import java.util.*;
+
+class Product {
+    private double price;
+    private int quantity;
+
+    Product(double price, int quantity) {
+        this.price = price;
+        this.quantity = quantity;
+    }
+
+    // TODO: setPrice, setQuantity (with validation) and totalValue()
+}
+
+class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        double p0 = sc.nextDouble();
+        int q0 = sc.nextInt();
+        double p1 = sc.nextDouble();
+        int q1 = sc.nextInt();
+        Product pr = new Product(p0, q0);
+        pr.setPrice(p1);
+        pr.setQuantity(q1);
+        System.out.printf("Total value: %.2f%n", pr.totalValue());
+    }
+}`,
+sol:[['    // TODO: setPrice, setQuantity (with validation) and totalValue()','    public void setPrice(double price) {\n        if (price < 0) System.out.println("Invalid price");\n        else this.price = price;\n    }\n    public void setQuantity(int quantity) {\n        if (quantity < 0) System.out.println("Invalid quantity");\n        else this.quantity = quantity;\n    }\n    public double totalValue() { return price * quantity; }']],
+hidden:[{i:'50.5\n2\n50.5\n-1',o:'Invalid quantity\nTotal value: 101.00'},{i:'10\n1\n-1\n-1',o:'Invalid price\nInvalid quantity\nTotal value: 10.00'},{i:'0\n0\n9.99\n3',o:'Total value: 29.97'}]},
+
+{id:10,t:'ATM Machine: Controlled Access',lv:'Hard',
+st:'Model an ATM like the trainer’s example. The cash and the PIN are the most important data, so make <code>balance</code> and <code>pin</code> private and give only controlled access: <code>deposit(amount)</code> prints <code>Invalid amount</code> if the amount is not positive; <code>withdraw(pin, amount)</code> prints <code>Wrong PIN</code> for a wrong pin, otherwise <code>Insufficient balance</code> if the amount is too large, otherwise reduces the balance and prints <code>Collect cash: &lt;amount&gt;</code>; <code>showBalance()</code> prints the balance. Commands are read in <code>main</code>.',
+inf:['An integer: the PIN','A double: opening balance','An integer n: number of commands','n commands: <code>deposit &lt;amount&gt;</code>, <code>withdraw &lt;pin&gt; &lt;amount&gt;</code> or <code>balance</code>'],outf:['<code>Collect cash: &lt;amount&gt;</code> (2 decimals) after a successful withdrawal','<code>Balance: &lt;value&gt;</code> (2 decimals)','or one of the error messages above'],
+dos:['Private <code>balance</code> and <code>pin</code>; constructor <code>ATM(int pin, double balance)</code>.','Check the PIN first, then the balance, in <code>withdraw</code>.','A successful deposit prints nothing.','Use <code>printf("%.2f")</code> for money.'],
+samples:[{i:'1234\n1000\n3\ndeposit 500\nwithdraw 1234 200\nbalance',o:'Collect cash: 200.00\nBalance: 1300.00'},{i:'4321\n100\n3\nwithdraw 1111 50\nwithdraw 4321 500\ndeposit -5',o:'Wrong PIN\nInsufficient balance\nInvalid amount'}],
+cons:['1 &lt;= n &lt;= 50'],
+start:`import java.util.*;
+
+class ATM {
+    private int pin;
+    private double balance;
+
+    ATM(int pin, double balance) {
+        this.pin = pin;
+        this.balance = balance;
+    }
+
+    // TODO: deposit(double amount), withdraw(int enteredPin, double amount), showBalance()
+}
+
+class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int pin = sc.nextInt();
+        double bal = sc.nextDouble();
+        ATM atm = new ATM(pin, bal);
+        int n = sc.nextInt();
+        for (int i = 0; i < n; i++) {
+            String cmd = sc.next();
+            if (cmd.equals("deposit")) {
+                atm.deposit(sc.nextDouble());
+            } else if (cmd.equals("withdraw")) {
+                int p = sc.nextInt();
+                double amt = sc.nextDouble();
+                atm.withdraw(p, amt);
+            } else if (cmd.equals("balance")) {
+                atm.showBalance();
+            }
+        }
+    }
+}`,
+sol:[['    // TODO: deposit(double amount), withdraw(int enteredPin, double amount), showBalance()','    void deposit(double amount) {\n        if (amount <= 0) System.out.println("Invalid amount");\n        else balance += amount;\n    }\n    void withdraw(int enteredPin, double amount) {\n        if (enteredPin != pin) System.out.println("Wrong PIN");\n        else if (amount > balance) System.out.println("Insufficient balance");\n        else {\n            balance -= amount;\n            System.out.printf("Collect cash: %.2f%n", amount);\n        }\n    }\n    void showBalance() { System.out.printf("Balance: %.2f%n", balance); }']],
+hidden:[{i:'1111\n500\n4\nwithdraw 1111 500\nbalance\nwithdraw 1111 1\nbalance',o:'Collect cash: 500.00\nBalance: 0.00\nInsufficient balance\nBalance: 0.00'},{i:'9\n10.5\n3\ndeposit 0\ndeposit 4.5\nbalance',o:'Invalid amount\nBalance: 15.00'},{i:'2020\n300\n3\nwithdraw 2021 10\nwithdraw 2020 300.5\nwithdraw 2020 99.99',o:'Wrong PIN\nInsufficient balance\nCollect cash: 99.99'}]}
+];
+const solOf=p=>{let c=p.start;for(const [a,b] of p.sol){if(!c.includes(a))throw new Error('sol anchor missing in '+p.id+': '+a.slice(0,40));c=c.replace(a,b)}return c};
+
+
+/* ===== lab UI ===== */
+const g=id=>document.getElementById(id),esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const norm=s=>s.split('\n').map(x=>x.replace(/\s+$/,'')).join('\n').trim();
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const done=new Set(PROBS.filter(p=>store.get('jlab_ok_'+p.id)).map(p=>p.id));
+let cur=null;
+function grid(){g('pgrid').innerHTML=PROBS.map(p=>'<div class="pc'+(done.has(p.id)?' ok':'')+'"><div class="pn">'+p.id+'</div><div class="pm"><b>'+p.t+'</b><span class="lv '+p.lv+'">'+p.lv+'</span>'+(done.has(p.id)?'<span class="lv Done">✓ Solved</span>':'')+'</div><button type="button" data-lab="'+p.id+'">Solve ▶</button></div>').join('')}
+function desc(p){const L=a=>'<ul>'+a.map(x=>'<li>'+x+'</li>').join('')+'</ul>';
+ return '<h2 class="pt">'+p.t+'</h2><p>'+p.st+'</p><h4>Input Format</h4>'+L(p.inf)+'<h4>Output Format</h4>'+L(p.outf)+
+ '<div class="dobox"><div class="dohd">✓ Do’s</div><ol>'+p.dos.map(x=>'<li>'+x+'</li>').join('')+'</ol></div>'+
+ p.samples.map((s,i)=>'<h4>Sample Case '+(i+1)+'</h4><b>Input:</b><pre class="io">'+esc(s.i)+'</pre><b>Output:</b><pre class="io">'+esc(s.o)+'</pre>').join('')+
+ '<h4>Constraints</h4>'+L(p.cons)+'<p class="note">Press <b>Run</b> to test the sample cases. Press <b>Submit</b> to also run '+p.hidden.length+' hidden test cases.</p>'}
+function gut(){const n=g('ed').value.split('\n').length;g('gut').textContent=Array.from({length:n},(_,i)=>i+1).join('\n')}
+function openP(id){cur=PROBS.find(p=>p.id==id);g('it').textContent=cur.id+'. '+cur.t;g('ilv').textContent=cur.lv;g('ilv').className='lv '+cur.lv;
+ g('idesc').innerHTML=desc(cur);g('idesc').scrollTop=0;g('ed').value=store.get('jlab_code_'+cur.id)||cur.start;g('ires').innerHTML='<div class="hint">Results appear here. Try <b>Run</b>.</div>';
+ g('cin').value=cur.samples[0].i;g('ide').hidden=false;document.body.style.overflow='hidden';gut();g('ed').focus()}
+function closeP(){g('ide').hidden=true;document.body.style.overflow='';grid()}
+function exec(code,input){const r=JI.run(code,input+'\n');return{out:r.out,err:r.err}}
+function card(t,k,r,show){const ok=!r.err&&norm(r.out)===norm(t.o);
+ let h='<div class="rc '+(ok?'p':'f')+'"><div class="rh"><b>'+k+'</b><span class="st">'+(ok?'✓ Passed':r.err?'✗ Error':'✗ Wrong Answer')+'</span></div>';
+ if(show)h+='<div class="rl">Input</div><pre class="io">'+esc(t.i)+'</pre><div class="rl">Expected output</div><pre class="io">'+esc(t.o)+'</pre><div class="rl">Your output</div><pre class="io">'+esc(r.out)+'</pre>';
+ if(r.err)h+='<div class="rl er">'+(show?'':'')+'Error: '+esc(r.err)+'</div>';return{ok,h:h+'</div>'}}
+function runAll(sub){const code=g('ed').value;store.set('jlab_code_'+cur.id,code);let pass=0,total=0,html='';
+ cur.samples.forEach((t,i)=>{const c=card(t,'Sample Case '+(i+1),exec(code,t.i),true);total++;if(c.ok)pass++;html+=c.h});
+ if(sub)cur.hidden.forEach((t,i)=>{const c=card(t,'Hidden Test Case '+(i+1),exec(code,t.i),false);total++;if(c.ok)pass++;html+=c.h});
+ const all=pass==total;let sum='<div class="sum '+(all?'p':'f')+'">'+(all?(sub?'🎉 Accepted! All '+total+' test cases passed.':'✓ All '+total+' sample cases passed. Press Submit to run hidden tests.'):(sub?'Not accepted: ':'')+pass+'/'+total+' test cases passed.')+'</div>';
+ if(sub&&all){done.add(cur.id);store.set('jlab_ok_'+cur.id,'1')}
+ g('ires').innerHTML=sum+html;g('ires').scrollTop=0}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-lab]');if(b)openP(b.dataset.lab)});
+g('ix').onclick=closeP;g('irun').onclick=()=>runAll(false);g('isub').onclick=()=>runAll(true);
+g('irst').onclick=()=>{if(confirm&&false)return;g('ed').value=cur.start;store.set('jlab_code_'+cur.id,'');gut()};
+g('isol').onclick=()=>{g('ed').value=solOf(cur);gut();g('ires').innerHTML='<div class="hint">Reference solution loaded into the editor. Press Run to see it pass. Press Reset for the starter code.</div>'};
+g('icus').onclick=()=>{const r=exec(g('ed').value,g('cin').value);g('ires').innerHTML='<div class="rc '+(r.err?'f':'p')+'"><div class="rh"><b>Custom run</b></div><div class="rl">Output</div><pre class="io">'+esc(r.out)+'</pre>'+(r.err?'<div class="rl er">Error: '+esc(r.err)+'</div>':'')+'</div>'};
+g('ed').addEventListener('input',()=>{gut();store.set('jlab_code_'+(cur&&cur.id),g('ed').value)});
+g('ed').addEventListener('scroll',()=>{g('gut').scrollTop=g('ed').scrollTop});
+g('ed').addEventListener('keydown',e=>{if(e.key=='Tab'){e.preventDefault();const t=e.target,s=t.selectionStart;t.value=t.value.slice(0,s)+'    '+t.value.slice(t.selectionEnd);t.selectionStart=t.selectionEnd=s+4;gut()}
+ else if((e.ctrlKey||e.metaKey)&&e.key=='Enter'){e.preventDefault();runAll(false)}});
+addEventListener('keydown',e=>{if(!g('ide').hidden&&e.key=='Escape')closeP()});
+grid();
+
+})();
+</script>
+</body>
+</html>
