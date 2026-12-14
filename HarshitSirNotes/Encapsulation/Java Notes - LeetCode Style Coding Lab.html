@@ -103,44 +103,193 @@ button:disabled{opacity:.4;cursor:default;transform:none}
 .msg.er{border-color:#f87171;background:#2f1218}
 .voicebar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;color:var(--mut);font-size:13px}.voicebar label{display:flex;align-items:center;gap:7px}.voicebar input{accent-color:var(--b)}.voicehint{color:#5eead4}
 .rot{display:none;color:var(--mut);font-size:13px}
-/* lab */
+/* LeetCode-inspired coding workspace */
 .pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px;margin-top:12px}
 .pc{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:12px;background:#0a0f1f;padding:10px 12px}
 .pc.ok{border-color:#4ade8088}
 .pn{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:linear-gradient(135deg,var(--a),var(--c))}
 .pm{flex:1;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;font-size:14.5px}
-.lv{font-size:11.5px;font-weight:700;border-radius:999px;padding:1px 9px;border:1px solid}
+.lv{font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 9px;border:1px solid}
 .lv.Easy{color:#4ade80;border-color:#4ade8088}.lv.Medium{color:#fbbf24;border-color:#fbbf2488}.lv.Hard{color:#f87171;border-color:#f8717188}.lv.Done{color:#5eead4;border-color:#5eead488}
-.ide{z-index:60;padding:0}
-.idebox{width:100%;height:100%;display:flex;flex-direction:column;background:#0b0f1a}
-.idehead{display:flex;align-items:center;gap:10px;padding:8px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
-.idehead b{font-size:16px}.sp{flex:1}
-.idebody{flex:1;min-height:0;display:grid;grid-template-columns:minmax(300px,5fr) 6fr}
-.idel{overflow:auto;padding:14px 18px;border-right:1px solid var(--line);font-size:15px}
-.idel h4{margin:16px 0 4px;font-size:16px}.idel .pt{font-size:20px;margin:0 0 8px;padding:0;border:0}
-.idel ul,.idel ol{margin:4px 0 4px;padding-left:22px}.idel code{font-size:13px}
-.dobox{border:1px solid #4ade8066;border-radius:10px;margin:14px 0;background:#0f2a1b44}
-.dohd{padding:8px 12px;font-weight:700;color:#4ade80;border-bottom:1px solid #4ade8044}
-.dobox ol{padding:8px 12px 8px 32px;margin:0}.dobox li{margin:5px 0}
-pre.io{margin:4px 0 8px;padding:8px 12px;background:#161b27;border:1px solid #232b40;border-radius:8px;font:13px/1.55 Consolas,Menlo,monospace;color:#d7def7;white-space:pre-wrap;overflow-x:auto}
-.ider{display:flex;flex-direction:column;min-height:0;min-width:0}
-.edtop{display:flex;align-items:center;gap:12px;padding:6px 12px;color:var(--mut);font-size:13px;border-bottom:1px solid var(--line)}
-.edtop button{margin-left:auto}
-.edwrap{display:flex;flex:1 1 55%;min-height:200px;background:#05070d}
-.gut{margin:0;padding:12px 8px;min-width:42px;text-align:right;color:#4b557c;font:13.5px/21px Consolas,Menlo,monospace;overflow:hidden;user-select:none;background:#080b14}
-#ed{flex:1;border:0;outline:0;resize:none;background:transparent;color:#d7def7;padding:12px;font:13.5px/21px Consolas,Menlo,monospace;white-space:pre;overflow:auto;tab-size:4}
-.ibar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 12px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#0d1220}
-.ibar .gr{background:linear-gradient(135deg,#16a34a,#22c55e)}.ibar .or{background:linear-gradient(135deg,#f97316,#fb923c)}
-.ibar textarea{flex:1;min-width:140px;height:34px;resize:none;background:#05070d;color:#d7def7;border:1px solid var(--line);border-radius:8px;padding:6px 8px;font:12.5px Consolas,monospace}
-.ires{flex:1 1 40%;min-height:140px;overflow:auto;padding:10px 12px}
-.hint{color:var(--mut);font-size:14px}
-.sum{padding:10px 12px;border-radius:10px;font-weight:700;margin-bottom:8px}
-.sum.p{background:#0f2a1b;color:#4ade80;border:1px solid #4ade8077}.sum.f{background:#2f1218;color:#fca5a5;border:1px solid #f8717188}
-.rc{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:8px 0;background:#0a0f1f}
-.rc.p{border-left:4px solid #4ade80}.rc.f{border-left:4px solid #f87171}
-.rh{display:flex;justify-content:space-between;gap:8px}.rc.p .st{color:#4ade80}.rc.f .st{color:#f87171}
-.rl{font-size:12px;color:var(--mut);margin-top:6px}.rl.er{color:#fca5a5;font:13px Consolas,monospace;white-space:pre-wrap}
-@media (max-width:860px){.idebody{grid-template-columns:1fr;grid-template-rows:minmax(0,4fr) minmax(0,6fr)}.idel{border-right:0;border-bottom:1px solid var(--line)}}
+.ide{z-index:60;padding:0;background:#111;align-items:stretch;justify-content:stretch}
+#ide.modal{padding:0;background:#101010}
+#ide .idebox{width:100%;height:100dvh;max-width:none;max-height:none;border:0;border-radius:0;background:#101010;color:#eff0f2;display:flex;flex-direction:column;overflow:hidden;box-shadow:none;animation:none}
+#ide .idehead{height:58px;min-height:58px;display:flex;align-items:center;gap:10px;padding:7px 16px;border-bottom:1px solid #2c2c2c;background:#111;flex-wrap:nowrap}
+#ide .idehead button{background:transparent;color:#d7d7d7;border:1px solid #363636;border-radius:9px;padding:7px 12px;font-size:13px;white-space:nowrap}
+#ide .idehead button:hover{background:#242424;transform:none}
+#ide .idehead #ix{font-size:18px;padding:5px 9px;border:0}
+#ide .problem-title{font-size:16px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#ide .problem-level{font-size:11px;color:#54d6a0;background:#12372a;border:1px solid #235940;border-radius:20px;padding:3px 10px;white-space:nowrap}
+#ide .head-spacer{flex:1}
+#ide #ibook{font-size:18px;padding:5px 9px}
+#ide #ibook.saved{color:#f4c15d;border-color:#80672f;background:#292315}
+#ide #iprev,#ide #inext{font-weight:600}
+.ide-mobile-tabs{display:none}
+#ide .idebody{flex:1;min-height:0;display:grid;grid-template-columns:minmax(280px,35%) 6px minmax(0,1fr);overflow:hidden;background:#101010}
+#ide .idel{min-width:0;min-height:0;overflow:auto;padding:0;border:0;border-right:0;background:#111;font-size:15px}
+.left-tabs{height:49px;display:flex;align-items:stretch;gap:0;border-bottom:1px solid #2c2c2c;background:#151515;position:sticky;top:0;z-index:2}
+.left-tabs button{background:transparent;border:0;border-radius:0;color:#aeb0b5;padding:0 16px;font-size:13px;font-weight:600;border-bottom:2px solid transparent}
+.left-tabs button:hover{background:#202020;transform:none}
+.left-tabs button.active{color:#f3a044;border-bottom-color:#f3a044;background:#191919}
+.left-tab-content{padding:20px 20px 32px;max-width:780px}
+#ide .idel h4{margin:22px 0 8px;font-size:16px;color:#f2f2f2}
+#ide .idel .pt{font-size:21px;line-height:1.35;margin:0 0 14px;padding:0;border:0;color:#f3f3f3}
+#ide .idel p{line-height:1.58}
+#ide .idel ul,#ide .idel ol{margin:7px 0 8px;padding-left:23px}
+#ide .idel li{padding:2px 0;line-height:1.55}
+#ide .idel code{font-size:13px;background:#22252a;color:#e4e4e4;padding:1px 4px;border-radius:4px}
+#ide .idel .note{color:#a7a7a7}
+#ide .dobox{border:1px solid #315d4c;border-radius:9px;margin:18px 0;background:#12241d}
+#ide .dohd{padding:8px 12px;font-weight:700;color:#62d6a1;border-bottom:1px solid #315d4c}
+#ide .dobox ol{padding:8px 14px 10px 34px;margin:0}
+#ide .dobox li{margin:4px 0}
+#ide pre.io{margin:5px 0 10px;padding:10px 12px;background:#17191d;border:1px solid #303238;border-radius:7px;font:13px/1.55 Consolas,Menlo,monospace;color:#e0e2e5;white-space:pre-wrap;overflow-x:auto}
+#ide .starter-note{margin:18px 0;padding:11px 13px;border:1px solid #3a4d6a;border-left:3px solid #6ba7ed;border-radius:8px;background:#151d2a;color:#c9d9ed;font-size:13px;line-height:1.5}
+#ide .starter-note b{color:#e3efff}
+.splitter{position:relative;z-index:3;background:#262626;touch-action:none;user-select:none}
+.splitter:hover,.splitter.dragging{background:#3b82f6}
+.splitter.v{cursor:col-resize;width:6px}
+.splitter.h{cursor:row-resize;height:6px}
+.splitter:after{content:"";position:absolute;background:#777;opacity:.75;border-radius:5px}
+.splitter.v:after{width:2px;height:32px;left:2px;top:calc(50% - 16px)}
+.splitter.h:after{height:2px;width:34px;left:calc(50% - 17px);top:2px}
+#ide .ider{display:grid;grid-template-rows:minmax(190px,58%) 6px minmax(160px,1fr);min-width:0;min-height:0;overflow:hidden;background:#101010}
+#ide .editorpane{display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden;background:#111;position:relative}
+#ide .editor-instructions[hidden]{display:none!important}
+#ide .editor-instructions{position:absolute;z-index:35;right:14px;top:55px;width:min(390px,calc(100% - 28px));max-height:min(72vh,560px);overflow:auto;background:#202124;border:1px solid #454a52;border-radius:12px;box-shadow:0 18px 48px #000b;color:#e8eaed;text-align:left}
+#ide .editor-instructions-head{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 15px;background:#202124;border-bottom:1px solid #383d45}
+#ide .editor-instructions-head strong{display:block;font-size:14px;color:#f5f6f7}
+#ide .editor-instructions-head span{display:block;margin-top:3px;color:#aab1bb;font-size:11px}
+#ide .editor-instructions-head button{width:30px;height:30px;flex:none;padding:0!important;border:1px solid #454a52!important;border-radius:7px!important;background:#292d33!important;color:#dfe3e8!important;font-size:20px!important;line-height:1}
+#ide .editor-instructions-content{padding:4px 15px 14px}
+#ide .editor-instructions-content section{padding:10px 0;border-bottom:1px solid #353a42}
+#ide .editor-instructions-content section:last-child{border-bottom:0}
+#ide .editor-instructions-content h4{margin:0 0 6px;color:#f0a14a;font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+#ide .editor-instructions-content p{margin:0;color:#c5cbd3;font-size:12px;line-height:1.55}
+#ide .editor-instructions-content code{padding:1px 4px;border-radius:4px;background:#343941;color:#e5c7ff;font:11px Consolas,monospace}
+#ide .editor-shortcuts{display:grid;gap:7px}
+#ide .editor-shortcuts span{display:flex;align-items:center;flex-wrap:wrap;gap:5px}
+#ide .editor-shortcuts kbd{display:inline-block;padding:3px 6px;border:1px solid #545b66;border-bottom-width:2px;border-radius:5px;background:#2d323a;color:#f3f5f7;font:10px Consolas,monospace}
+#ide .editor-shortcuts small{margin-left:4px;color:#c2c8d0;font-size:11px}
+#ide .editor-practice-note{margin-top:5px;padding:10px!important;border:1px solid #3d526a!important;border-radius:8px;background:#182330}
+#ide .editor-practice-note h4{color:#8fc4ff}
+#ide .edtop{height:49px;min-height:49px;display:flex;align-items:center;gap:12px;padding:0 14px;color:#d5d5d5;font-size:13px;border-bottom:1px solid #2d2d2d;background:#171717}
+#ide .langlabel{display:flex;align-items:center;gap:9px;font-weight:600}
+#ide .langlabel .chev{color:#999}
+#ide .edtop .editor-tools{margin-left:auto;display:flex;align-items:center;gap:6px}
+#ide .edtop button{background:#202020;color:#d4d4d4;border:1px solid #333;border-radius:8px;padding:6px 10px;font-size:12px}
+#ide .edtop button:hover{background:#2b2b2b;transform:none}
+#ide .edwrap{display:flex;flex:1;min-height:100px;background:#1b1b1b;overflow:hidden}
+#ide .editor-stack{position:relative;flex:1;min-width:0;min-height:0;overflow:hidden}
+#ide .highlight{position:absolute;inset:0;margin:0;padding:15px 16px;background:#1b1b1b;color:#d7d7d7;font:13.5px/22px Consolas,Menlo,monospace;white-space:pre;overflow:hidden;pointer-events:none;tab-size:4}
+#ide .highlight code{display:block;white-space:pre;font:inherit;background:transparent;color:inherit;padding:0;border-radius:0}
+#ide .highlight .k{color:#c792ea;font-weight:500}
+#ide .highlight .s{color:#c3e88d}
+#ide .highlight .n{color:#f78c6c}
+#ide .highlight .cm{color:#65737e;font-style:italic}
+#ide .highlight .error-line{display:block;background:rgba(220,70,70,.13);border-left:2px solid #ed7777;margin-left:-16px;padding-left:14px}
+#ide .gut .error-number{color:#ff8585;font-weight:800}
+#ide .gut{margin:0;padding:15px 10px 15px 8px;min-width:48px;text-align:right;color:#737373;font:13.5px/22px Consolas,Menlo,monospace;overflow:hidden;user-select:none;background:#1b1b1b;border-right:1px solid #262626}
+#ide #ed{position:absolute;inset:0;width:100%;height:100%;min-width:0;min-height:100%;border:0;outline:0;resize:none;background:transparent;color:transparent;-webkit-text-fill-color:transparent;padding:15px 16px;font:13.5px/22px Consolas,Menlo,monospace;white-space:pre;overflow:auto;tab-size:4;caret-color:#f5f5f5}
+#ide #ed::selection{background:transparent;color:transparent;-webkit-text-fill-color:transparent}
+#ide .highlight .sel{background:#315b83;color:#fff!important;-webkit-text-fill-color:#fff!important;border-radius:2px;box-shadow:0 0 0 1px #6e9bc588}
+#ide .editor-status{font-size:10.5px;color:#8b98a8;white-space:nowrap;margin-right:auto;max-width:190px;overflow:hidden;text-overflow:ellipsis}
+#ide .ed-suggest{position:absolute;z-index:12;width:min(292px,calc(100% - 12px));max-height:232px;overflow:auto;padding:5px;background:#20252d;border:1px solid #526174;border-radius:9px;box-shadow:0 14px 34px #000b;color:#e8edf4;font:12px/1.35 Consolas,Menlo,monospace;overscroll-behavior:contain}
+#ide .ed-suggest[hidden]{display:none}
+#ide .ed-suggest .suggest-head{padding:5px 8px 7px;color:#91a1b4;font:10px/1.2 "Segoe UI",system-ui,sans-serif;letter-spacing:.07em;text-transform:uppercase;border-bottom:1px solid #343d49;margin-bottom:4px}
+#ide .ed-suggest .suggest-item{display:flex;align-items:center;gap:10px;width:100%;min-height:27px;padding:5px 8px;border:0;border-radius:5px;background:transparent;color:#e5eaf1;text-align:left;font:12px/1.3 Consolas,Menlo,monospace;cursor:pointer;white-space:nowrap}
+#ide .ed-suggest .suggest-item:hover,#ide .ed-suggest .suggest-item.active{background:#294663;color:#fff;outline:1px solid #4e7eaa}
+#ide .ed-suggest .suggest-name{flex:1;overflow:hidden;text-overflow:ellipsis}
+#ide .ed-suggest .suggest-kind{color:#93a4b8;font:10px/1.2 "Segoe UI",system-ui,sans-serif;background:#303b49;padding:2px 5px;border-radius:4px}
+#ide .ed-suggest .suggest-item.active .suggest-kind{color:#d6e9ff;background:#3b638a}
+#ide .ed-suggest .suggest-empty{padding:9px;color:#9aa8b8;font:11px "Segoe UI",system-ui,sans-serif}
+#ide .runbar{height:51px;min-height:51px;display:flex;align-items:center;justify-content:flex-end;gap:9px;padding:7px 14px;border-top:1px solid #2c2c2c;background:#151515}
+#ide .runbar button{min-width:104px;border-radius:9px;padding:9px 20px;font-weight:700;font-size:13px;box-shadow:none}
+#ide .runbar .gr{background:#16a36a;color:white}
+#ide .runbar .or{background:#f18b35;color:#151515}
+#ide .runbar button:hover{filter:brightness(1.08);transform:none}
+#ide .testpane{display:flex;flex-direction:column;min-height:0;min-width:0;overflow:hidden;background:#111}
+#ide .testtabs{height:48px;min-height:48px;display:flex;align-items:stretch;gap:0;padding:0 12px;border-bottom:1px solid #2c2c2c;background:#171717}
+#ide .testtabs button{background:transparent;border:0;border-radius:0;padding:0 14px;color:#aeb0b5;font-size:13px;border-bottom:2px solid transparent}
+#ide .testtabs button:hover{transform:none;background:#202020}
+#ide .testtabs button.active{color:#f3a044;border-bottom-color:#f3a044}
+#ide .testtabs .test-spacer{flex:1}
+#ide .testtabs .tab-caption{align-self:center;color:#777;font-size:11px;margin-right:9px}
+#ide .testbody{flex:1;min-height:0;overflow:auto;padding:12px 14px}
+#ide .custom-input-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;color:#d8d8d8;font-size:13px}
+#ide #cin{display:block;width:100%;height:calc(100% - 42px);min-height:100px;resize:vertical;background:#171717;color:#dedede;border:1px solid #333;border-radius:8px;padding:10px 12px;font:13px/1.55 Consolas,Menlo,monospace;outline:none}
+#ide #cin:focus{border-color:#4779b8}
+#ide #icus{background:#292929;border:1px solid #444;border-radius:8px;color:#eee;padding:6px 12px;font-size:12px}
+#ide .ires{height:100%;overflow:auto;padding:0}
+#ide .hint{color:#777;font-size:14px;text-align:center;padding:42px 16px}
+#ide .sum{padding:10px 12px;border-radius:8px;font-weight:700;margin-bottom:8px;font-size:13px}
+#ide .sum.p{background:#10291f;color:#64d6a2;border:1px solid #285d47}
+#ide .sum.f{background:#301919;color:#f49a9a;border:1px solid #663636}
+#ide .rc{border:1px solid #303238;border-radius:8px;padding:9px 12px;margin:8px 0;background:#17191d}
+#ide .rc.p{border-left:3px solid #31b57a}
+#ide .rc.f{border-left:3px solid #df6666}
+#ide .rh{display:flex;justify-content:space-between;gap:8px;font-size:13px}
+#ide .rc.p .st{color:#62d6a1}#ide .rc.f .st{color:#f08a8a}
+#ide .rl{font-size:11px;color:#999;margin-top:7px}
+#ide .rl.er{color:#fca5a5;font:13px Consolas,monospace;white-space:pre-wrap}
+#ide .diagnostic{margin-top:10px;border:1px solid #5a3434;border-radius:8px;overflow:hidden;background:#151313}
+#ide .diagnostic .diag-head{display:flex;align-items:center;gap:8px;padding:8px 11px;background:#251717;color:#ff9b9b;font-size:12px;font-weight:800;letter-spacing:.03em;text-transform:uppercase}
+#ide .diagnostic.compile .diag-head{background:#282116;color:#f5c477}
+#ide .diagnostic.tle .diag-head{background:#272317;color:#f5d477}
+#ide .diagnostic pre{margin:0;padding:11px 12px;color:#e7caca;font:12px/1.6 Consolas,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+#ide .diagnostic.compile pre{color:#f0dfbd}
+#ide .diagnostic .diag-hint{padding:0 12px 10px;color:#aaa;font-size:11px;line-height:1.45}
+#ide .submission-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #292929;font-size:13px}
+#ide .submission-row .accepted{color:#62d6a1}#ide .submission-row .rejected{color:#f08a8a}
+#ide .local-notes{width:100%;min-height:180px;background:#171717;color:#ddd;border:1px solid #333;border-radius:8px;padding:10px;font:14px/1.5 "Segoe UI",system-ui,sans-serif;resize:vertical}
+#ide .save-note{margin-top:9px;background:#292929;border:1px solid #444;border-radius:8px;color:#eee;padding:7px 12px;font-size:12px}
+#ide .ide-footer-hint{color:#777;font-size:11px;margin-right:auto}
+@media(max-width:900px){
+ #ide .idehead{height:54px;min-height:54px;padding:6px 9px;gap:7px}
+ #ide .idehead #ix{font-size:16px;padding:4px 6px}
+ #ide .problem-title{font-size:14px}
+ #ide .problem-level{font-size:10px;padding:2px 7px}
+ #ide #iprev,#ide #inext{display:none}
+ #ide #ibook{font-size:16px;padding:4px 7px}
+ .ide-mobile-tabs{height:48px;min-height:48px;display:flex;align-items:stretch;justify-content:space-around;background:#171717;border-bottom:1px solid #303030}
+ .ide-mobile-tabs button{flex:1;background:transparent;border:0;border-radius:0;color:#aeb0b5;padding:0 5px;font-size:13px;border-bottom:2px solid transparent}
+ .ide-mobile-tabs button.active{color:#f3a044;border-bottom-color:#f3a044}
+ #ide .idebody{display:block;position:relative;overflow:hidden}
+ #ide .splitter{display:none}
+ #ide .idel{height:100%;width:100%;border:0}
+ #ide .ider{height:100%;width:100%;display:flex;flex-direction:column;overflow:hidden}
+ #ide .editorpane{height:100%;flex:1}
+ #ide .testpane{height:100%;flex:1}
+ #ide .idebox[data-mobile-view="desc"] .ider{display:none}
+ #ide .idebox[data-mobile-view="desc"] .idel{display:block}
+ #ide .idebox[data-mobile-view="code"] .idel,
+ #ide .idebox[data-mobile-view="test"] .idel{display:none}
+ #ide .idebox[data-mobile-view="code"] .testpane{display:none}
+ #ide .idebox[data-mobile-view="test"] .editorpane{display:none}
+ #ide .left-tab-content{padding:16px 15px 28px}
+ #ide .edtop{height:45px;min-height:45px;padding:0 10px}
+ #ide .edtop .editor-tools button{padding:5px 7px}
+ #ide .editor-status{display:none}
+ #ide .edwrap{min-height:0}
+ #ide .gut{min-width:38px;padding:12px 7px 12px 4px;font-size:12px}
+ #ide #ed{padding:12px 10px;font-size:12.5px;line-height:21px}
+ #ide .highlight{padding:12px 10px;font-size:12.5px;line-height:21px}
+ #ide .runbar{height:55px;min-height:55px;padding:7px 10px;justify-content:stretch}
+ #ide .runbar button{flex:1;min-width:0}
+ #ide .testtabs{height:44px;min-height:44px;padding:0 8px}
+ #ide .testbody{padding:10px}
+ #ide #cin{height:calc(100% - 42px)}
+ #ide .ires{padding:0}
+}
+@media(max-width:420px){
+ #ide .problem-title{max-width:48vw}
+ #ide .problem-level{display:none}
+ #ide .idehead{gap:4px}
+ #ide .left-tabs button{padding:0 11px;font-size:12px}
+ #ide .edtop .editor-tools button.font-btn{display:none}
+ #ide .runbar button{padding:9px 10px;font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){#ide *{scroll-behavior:auto!important;transition:none!important}}
 /* qa */
 .q{border-left:4px solid var(--a)}
 .qh{display:flex;gap:10px;align-items:flex-start;margin-bottom:12px}
@@ -384,8 +533,8 @@ for (int i = 0; i &lt; emp.length; i++) {            // loop 2: output
 <div id="iq-box"></div>
 
 <h2 id="lab">12. Coding practice lab: 10 problems with a built-in Java runner</h2>
-<div class="card rv"><p>Write Java code, press <b>Run</b> to test the sample cases automatically, then <b>Submit</b> to check the hidden test cases. Your code is saved in this browser. The problems follow the order of these notes.</p>
-<p class="note"><b>Note:</b> the runner is a small Java interpreter built into this page (classes, constructors, <code>this</code>, <code>Scanner</code>, <code>printf</code>, strings, arrays, loops). It is not the full <code>javac</code>, so rare Java features may not work. Expected outputs were verified with real Java 21.</p>
+<div class="card rv"><p>Open a problem to get a LeetCode-style coding workspace. Only the <code>Main</code> class and <code>main()</code> method scaffold are provided; write the required classes, methods and logic yourself. Press <b>Run</b> for sample tests and <b>Submit</b> for hidden tests. Your code is saved in this browser.</p>
+<p class="note"><b>Note:</b> the built-in Java learning runner supports the features used in these exercises, including classes, constructors, <code>this</code>, <code>Scanner</code>, <code>printf</code>, strings, arrays and loops. It is not a full <code>javac</code> compiler.</p>
 <div class="pgrid" id="pgrid"></div></div>
 </div>
 
@@ -405,13 +554,121 @@ for (int i = 0; i &lt; emp.length; i++) {            // loop 2: output
 <div class="msg" id="msg"></div><div class="rot" id="rot"></div>
 </div></div></div>
 <div class="modal ide" id="ide" hidden role="dialog" aria-modal="true" aria-label="Coding problem">
-<div class="idebox">
-<div class="idehead"><button type="button" class="xb" id="ix">← Back</button><b id="it"></b><span class="lv" id="ilv"></span><span class="sp"></span><button type="button" class="xb" id="isol">Show solution</button></div>
-<div class="idebody"><div class="idel" id="idesc"></div>
-<div class="ider"><div class="edtop"><span>&lt;/&gt; Code</span><span>Java</span><button type="button" class="xb" id="irst">⟲ Reset code</button></div>
-<div class="edwrap"><pre class="gut" id="gut">1</pre><textarea id="ed" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" aria-label="Java code editor"></textarea></div>
-<div class="ibar"><button type="button" class="gr" id="irun">▶ Run</button><button type="button" class="or" id="isub">Submit</button><textarea id="cin" aria-label="Custom input" placeholder="Custom input"></textarea><button type="button" class="xb" id="icus">Run custom</button></div>
-<div class="ires" id="ires"></div></div></div></div></div>
+<div class="idebox" id="idebox" data-mobile-view="desc" data-test-tab="results">
+  <div class="idehead">
+    <button type="button" id="ix" aria-label="Back to problem list">←</button>
+    <span class="problem-title" id="it"></span>
+    <span class="problem-level" id="ilv">EASY</span>
+    <span class="head-spacer"></span>
+    <button type="button" id="ibook" title="Bookmark problem" aria-label="Bookmark problem" aria-pressed="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 4.75A1.75 1.75 0 0 1 8.25 3h7.5a1.75 1.75 0 0 1 1.75 1.75V21L12 17.2 6.5 21z"/></svg></button>
+    <button type="button" id="iprev">‹ Prev</button>
+    <button type="button" id="inext">Next ›</button>
+  </div>
+  <div class="ide-mobile-tabs" id="mobileTabs" aria-label="Workspace sections">
+    <button type="button" data-mobile-view="desc" class="active">Description</button>
+    <button type="button" data-mobile-view="code">Code</button>
+    <button type="button" data-mobile-view="test">Testcase</button>
+  </div>
+  <div class="idebody" id="idebody">
+    <section class="idel" id="leftpane">
+      <div class="left-tabs" role="tablist" aria-label="Problem tabs">
+        <button type="button" class="active" data-left-tab="description">▤ Description</button>
+        <button type="button" data-left-tab="submissions">◷ Submissions</button>
+        <button type="button" data-left-tab="notes">▤ Notes</button>
+      </div>
+      <div class="left-tab-content" id="idesc"></div>
+      <div class="left-tab-content" id="leftAux" hidden></div>
+    </section>
+    <div class="splitter v" id="splitV" role="separator" aria-orientation="vertical" aria-label="Resize description and editor panels" tabindex="0"></div>
+    <section class="ider" id="rightpane">
+      <section class="editorpane" id="editorPane">
+        <div class="edtop">
+          <span class="langlabel"><span style="color:#f0a14a">‹›</span> Java <span class="chev">⌄</span></span>
+          <div class="editor-tools">
+            <span class="editor-status" id="editorStatus" aria-live="polite">Autocomplete ready · clipboard disabled</span>
+            <button type="button" id="editorHelp" aria-controls="editorInstructions" aria-expanded="false">Instructions</button>
+            <button type="button" id="resetEditor" title="Reset editor" aria-label="Reset editor">↻</button>
+          </div>
+        </div>
+        <aside class="editor-instructions" id="editorInstructions" role="dialog" aria-label="Editor instructions" hidden>
+          <div class="editor-instructions-head">
+            <div><strong>Editor instructions</strong><span>Quick guide for this coding lab</span></div>
+            <button type="button" id="closeEditorInstructions" aria-label="Close instructions">×</button>
+          </div>
+          <div class="editor-instructions-content">
+            <section>
+              <h4>Write your solution</h4>
+              <p>The <code>Main</code> class and <code>main()</code> method are provided. Write your solution inside <code>main()</code>. Add helper classes below <code>Main</code> when the problem requires them. Keep <code>Main</code> as the only public class.</p>
+            </section>
+            <section>
+              <h4>Editor shortcuts</h4>
+              <div class="editor-shortcuts">
+                <span><kbd>Tab</kbd><small>Indent 4 spaces</small></span>
+                <span><kbd>Enter</kbd><small>New line with indentation</small></span>
+                <span><kbd>{ } ( ) [ ]</kbd><small>Matching brackets are inserted</small></span>
+                <span><kbd>Ctrl</kbd> + <kbd>Space</kbd><small>Show suggestions from words already in your code</small></span>
+                <span><kbd>↑</kbd> <kbd>↓</kbd> <kbd>Tab</kbd><small>Navigate and accept a suggestion</small></span>
+                <span><kbd>Ctrl</kbd> + <kbd>Enter</kbd><small>Run your code</small></span>
+              </div>
+            </section>
+            <section>
+              <h4>VS Code-style editing shortcuts</h4>
+              <div class="editor-shortcuts">
+                <span><kbd>Ctrl</kbd> + <kbd>/</kbd><small>Toggle line comments</small></span>
+                <span><kbd>Alt</kbd> + <kbd>↑</kbd> / <kbd>↓</kbd><small>Move the current line or selected lines</small></span>
+                <span><kbd>Shift</kbd> + <kbd>Alt</kbd> + <kbd>↑</kbd> / <kbd>↓</kbd><small>Duplicate the current line or selected lines</small></span>
+                <span><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>K</kbd><small>Delete the current line or selected lines</small></span>
+                <span><kbd>Ctrl</kbd> + <kbd>]</kbd> / <kbd>[</kbd><small>Indent / outdent current lines</small></span>
+                <span><kbd>Home</kbd> / <kbd>End</kbd><small>Move to the start / end of the current line</small></span>
+                <span><kbd>Ctrl</kbd> + <kbd>Z</kbd> / <kbd>Y</kbd><small>Undo / redo</small></span>
+                <span><kbd>Ctrl</kbd> + <kbd>Home</kbd> / <kbd>End</kbd><small>Move to the start / end of the code</small></span>
+                <span><kbd>Ctrl</kbd> + <kbd>←</kbd> / <kbd>→</kbd><small>Move one word at a time</small></span>
+              </div>
+              <p style="margin-top:8px">On Mac, use <code>⌘</code> instead of <code>Ctrl</code> for the commands above where supported.</p>
+            </section>
+            <section>
+              <h4>Run and submit</h4>
+              <p><b>Run</b> checks the sample test cases and displays output or errors. <b>Submit</b> checks both sample and hidden test cases. Use <b>Custom Input</b> to try your own input.</p>
+            </section>
+            <section class="editor-practice-note">
+              <h4>Practice mode</h4>
+              <p>Copy, cut, paste, and drag-and-drop code are disabled so you can practise typing. Autocomplete only suggests identifiers already present in your current code.</p>
+            </section>
+          </div>
+        </aside>
+        <div class="edwrap">
+          <pre class="gut" id="gut">1</pre>
+          <div class="editor-stack">
+            <pre class="highlight" id="highlight" aria-hidden="true"><code></code></pre>
+            <textarea id="ed" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off" aria-label="Java code editor" aria-autocomplete="list" aria-controls="edSuggest"></textarea>
+            <div id="edSuggest" class="ed-suggest" role="listbox" aria-label="Java code suggestions" hidden></div>
+          </div>
+        </div>
+        <div class="runbar">
+          <span class="ide-footer-hint">Ctrl + Enter to run</span>
+          <button type="button" class="gr" id="irun">▶ Run</button>
+          <button type="button" class="or" id="isub">Submit</button>
+        </div>
+      </section>
+      <div class="splitter h" id="splitH" role="separator" aria-orientation="horizontal" aria-label="Resize editor and results panels" tabindex="0"></div>
+      <section class="testpane" id="testPane">
+        <div class="testtabs" role="tablist" aria-label="Test panel tabs">
+          <button type="button" data-test-tab="custom">▷ Custom Input</button>
+          <button type="button" class="active" data-test-tab="results">› Results</button>
+          <span class="test-spacer"></span><span class="tab-caption">Java</span>
+        </div>
+        <div class="testbody" id="customTab" hidden>
+          <div class="custom-input-head"><label for="cin">Custom input</label><button type="button" id="icus">Run custom</button></div>
+          <textarea id="cin" aria-label="Custom input" placeholder="Enter input here. Put each value on a new line."></textarea>
+        </div>
+        <div class="testbody" id="resultsTab">
+          <div class="ires" id="ires"><div class="hint">Run your code to see the output and test case results here.</div></div>
+        </div>
+      </section>
+    </section>
+  </div>
+</div>
+</div>
 <script>
 const KW=/("[^"]*")|\b(public|class|static|void|int|double|float|String|new|extends|this|super|return)\b|\b(\d+(?:\.\d+)?)\b/g;
 function hl(t){let e=t.replace(/&/g,'&amp;').replace(/</g,'&lt;');let c='';const i=e.indexOf('//');if(i>-1){c='<span class="cm">'+e.slice(i)+'</span>';e=e.slice(0,i);}
@@ -705,7 +962,7 @@ if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.fo
 /* Mini Java interpreter: classes, inheritance, constructors, Scanner, printf, strings, arrays, loops */
 const JI=(()=>{
 class Dbl{constructor(v){this.v=v}}
-class JErr extends Error{}
+class JErr extends Error{constructor(message,line=1){super(message);this.name='JErr';this.line=line}}
 class Exit extends Error{}
 const isD=x=>x instanceof Dbl,num=x=>isD(x)?x.v:x,err=m=>{throw new JErr(m)};
 const fmtD=v=>{if(!isFinite(v))return isNaN(v)?'NaN':v>0?'Infinity':'-Infinity';if(Number.isInteger(v)&&Math.abs(v)<1e7)return v.toFixed(1);return String(v);};
@@ -714,22 +971,25 @@ function lex(src){const t=[],P=['==','!=','<=','>=','&&','||','++','--','+=','-=
   if(/\s/.test(c)){i++;continue}
   if(src.startsWith('//',i)){while(i<n&&src[i]!='\n')i++;continue}
   if(src.startsWith('/*',i)){const j=src.indexOf('*/',i+2);i=j<0?n:j+2;continue}
-  if(/[A-Za-z_$]/.test(c)){let j=i;while(j<n&&/[\w$]/.test(src[j]))j++;t.push({k:'id',v:src.slice(i,j)});i=j;continue}
-  if(/\d/.test(c)||c=='.'&&/\d/.test(src[i+1]||'')){let j=i;while(j<n&&/[\d.]/.test(src[j]))j++;const s=src.slice(i,j),sf=src[j]||'';if(/[lLfFdD]/.test(sf))j++;t.push({k:'num',v:parseFloat(s),d:s.includes('.')||/[fFdD]/.test(sf)});i=j;continue}
-  if(c=='"'){let j=i+1,s='';while(j<n&&src[j]!='"'){if(src[j]=='\\'){j++;const e=src[j];s+=e=='n'?'\n':e=='t'?'\t':e}else s+=src[j];j++}t.push({k:'str',v:s});i=j+1;continue}
-  if(c=="'"){let j=i+1,s=src[j];if(s=='\\'){j++;const e=src[j];s=e=='n'?'\n':e=='t'?'\t':e}t.push({k:'chr',v:s});i=src.indexOf("'",j)+1;continue}
-  const m=P.find(p=>src.startsWith(p,i));if(m){t.push({k:'op',v:m});i+=m.length;continue}
-  t.push({k:'op',v:c});i++}
+  if(/[A-Za-z_$]/.test(c)){let j=i;while(j<n&&/[\w$]/.test(src[j]))j++;t.push({k:'id',v:src.slice(i,j),at:i});i=j;continue}
+  if(/\d/.test(c)||c=='.'&&/\d/.test(src[i+1]||'')){let j=i;while(j<n&&/[\d.]/.test(src[j]))j++;const s=src.slice(i,j),sf=src[j]||'';if(/[lLfFdD]/.test(sf))j++;t.push({k:'num',v:parseFloat(s),d:s.includes('.')||/[fFdD]/.test(sf),at:i});i=j;continue}
+  if(c=='"'){let j=i+1,s='';while(j<n&&src[j]!='"'){if(src[j]=='\\'){j++;const e=src[j];s+=e=='n'?'\n':e=='t'?'\t':e}else s+=src[j];j++}t.push({k:'str',v:s,at:i});i=j+1;continue}
+  if(c=="'"){let j=i+1,s=src[j];if(s=='\\'){j++;const e=src[j];s=e=='n'?'\n':e=='t'?'\t':e}t.push({k:'chr',v:s,at:i});i=src.indexOf("'",j)+1;continue}
+  const m=P.find(p=>src.startsWith(p,i));if(m){t.push({k:'op',v:m,at:i});i+=m.length;continue}
+  t.push({k:'op',v:c,at:i});i++}
  return t}
 function run(src,inp){
- let out='',steps=0,ip=0;const MAX=3e6,classes={};
+ let out='',steps=0,ip=0,activeLine=1;const MAX=3e6,classes={};
  try{
  const tk=lex(src);let pi=0;
- const pk=(o=0)=>tk[pi+o]||{k:'eof',v:''},nx=()=>tk[pi++]||{k:'eof',v:''};
+ const lineFor=pos=>src.slice(0,Math.max(0,pos)).split('\n').length;
+ const pk=(o=0)=>tk[pi+o]||{k:'eof',v:'',at:src.length},nx=()=>tk[pi++]||{k:'eof',v:'',at:src.length};
+ const markToken=()=>{const t=pk();if(t.at!=null)activeLine=lineFor(t.at)};
+ const err=m=>{throw new JErr(m,activeLine)};
  const isO=(v,o=0)=>{const t=pk(o);return t.k=='op'&&t.v==v},isI=(v,o=0)=>{const t=pk(o);return t.k=='id'&&t.v==v};
  const eatO=v=>{if(isO(v)){pi++;return true}return false};
- const exO=v=>{if(!eatO(v))err("syntax error: '"+v+"' expected near '"+pk().v+"'")};
- const exI=()=>{const t=nx();if(t.k!='id')err("syntax error: identifier expected near '"+t.v+"'");return t.v};
+ const exO=v=>{if(!eatO(v)){markToken();const prev=pk(-1);if(v===';'&&prev.at!=null)activeLine=lineFor(prev.at);err("syntax error: '"+v+"' expected near '"+pk().v+"'")}};
+ const exI=()=>{const t=nx();if(t.k!='id'){if(t.at!=null)activeLine=lineFor(t.at);err("syntax error: identifier expected near '"+t.v+"'")}return t.v};
  const MODS=['public','private','protected','static','final','abstract'],PRIM=['int','double','long','float','short','byte','char'];
  const mods=()=>{const m={};while(pk().k=='id'&&MODS.includes(pk().v))m[nx().v]=1;return m};
  const skipGen=()=>{if(isO('<')){let d=0;do{if(isO('<'))d++;if(isO('>'))d--;pi++}while(d>0&&pk().k!='eof')}};
@@ -739,9 +999,10 @@ function run(src,inp){
  const args=()=>{exO('(');const a=[];if(!isO(')')){do a.push(expr());while(eatO(','))}exO(')');return a};
  const arrLit=()=>{exO('{');const v=[];if(!isO('}')){do{if(isO('}'))break;v.push(isO('{')?arrLit():expr())}while(eatO(','))}exO('}');return{e:'alit',v}};
  const params=()=>{exO('(');const p=[];if(!isO(')')){do{if(isI('final'))pi++;const t=type();p.push({t,n:exI()})}while(eatO(','))}exO(')');return p};
- const blk=()=>{exO('{');const b=[];while(!isO('}')){if(pk().k=='eof')err('syntax error: reached end of file while parsing');b.push(stmt())}pi++;return{s:'blk',b}};
+ const blk=()=>{exO('{');const b=[];while(!isO('}')){if(pk().k=='eof'){markToken();err('syntax error: reached end of file while parsing')}b.push(stmt())}pi++;return{s:'blk',b}};
  const decl=()=>{const t=type(),it=[];do{const n=exI();let ty=t;while(isO('[')&&isO(']',1)){pi+=2;ty+='[]'}let init=null;if(eatO('='))init=isO('{')?arrLit():expr();it.push({n,t:ty,init})}while(eatO(','));return{s:'var',it}};
- function stmt(){
+ function stmt(){const t=pk(),line=t.at!=null?lineFor(t.at):activeLine;activeLine=line;const node=stmtCore();if(node&&!node.line)node.line=line;return node}
+ function stmtCore(){
   if(isO('{'))return blk();if(eatO(';'))return{s:'blk',b:[]};
   const t=pk();
   if(t.k=='id')switch(t.v){
@@ -784,11 +1045,11 @@ function run(src,inp){
     if(isO('[')){const d=[];let dims=0;while(isO('[')){pi++;dims++;if(!isO(']'))d.push(expr());exO(']')}return{e:'newarr',t:n,d,lit:isO('{')?arrLit():null}}
     return{e:'new',n,a:args()}}
    default:return isO('(')?{e:'call',o:null,n:t.v,a:args()}:{e:'name',n:t.v}}}
-  err("syntax error near '"+t.v+"'")}
- function parseClass(){const m=mods();if(!isI('class'))err("syntax error: 'class' expected near '"+pk().v+"'");pi++;const name=exI();let supN=null;if(isI('extends')){pi++;supN=type()}
+  if(t.at!=null)activeLine=lineFor(t.at);err("syntax error near '"+t.v+"'")}
+ function parseClass(){const m=mods();if(!isI('class')){markToken();err("syntax error: 'class' expected near '"+pk().v+"'")};pi++;const name=exI();let supN=null;if(isI('extends')){pi++;supN=type()}
   if(isI('implements')){pi++;do type();while(eatO(','))}
   const c={name,supN,sup:null,fields:[],methods:[],ctors:[],statics:{},m};exO('{');
-  while(!eatO('}')){if(pk().k=='eof')err('syntax error: reached end of file while parsing');
+  while(!eatO('}')){if(pk().k=='eof'){markToken();err('syntax error: reached end of file while parsing')};
    const mm=mods();
    if(pk().k=='id'&&pk().v==name&&isO('(',1)){pi++;const ps=params();c.ctors.push({params:ps,body:blk().b,m:mm});continue}
    const ty=type(),n=exI();
@@ -854,8 +1115,8 @@ function run(src,inp){
  const sysout=(n,a)=>{if(n=='println')out+=(a.length?str(a[0]):'')+'\n';else if(n=='print')out+=str(a[0]);else if(n=='printf'||n=='format')out+=fmt(a[0],a.slice(1));else err('cannot find symbol: method '+n);if(out.length>2e5)err('Output limit exceeded')};
  const sc2=n=>{const w=()=>{while(ip<inp.length&&/\s/.test(inp[ip]))ip++};
   switch(n){
-   case 'nextInt':case 'nextLong':{w();const m=/^-?\d+/.exec(inp.slice(ip));if(!m)err('InputMismatchException');ip+=m[0].length;return parseInt(m[0])}
-   case 'nextDouble':{w();const m=/^-?\d*\.?\d+/.exec(inp.slice(ip));if(!m)err('InputMismatchException');ip+=m[0].length;return new Dbl(parseFloat(m[0]))}
+   case 'nextInt':case 'nextLong':{w();const m=/^[+-]?\d+/.exec(inp.slice(ip));if(!m){if(ip>=inp.length)err('NoSuchElementException');err('InputMismatchException')}ip+=m[0].length;return parseInt(m[0])}
+   case 'nextDouble':{w();const m=/^[+-]?\d*\.?\d+/.exec(inp.slice(ip));if(!m){if(ip>=inp.length)err('NoSuchElementException');err('InputMismatchException')}ip+=m[0].length;return new Dbl(parseFloat(m[0]))}
    case 'next':{w();const m=/^\S+/.exec(inp.slice(ip));if(!m)err('NoSuchElementException');ip+=m[0].length;return m[0]}
    case 'nextLine':{if(ip>=inp.length)err('NoSuchElementException: No line found');const j=inp.indexOf('\n',ip);let l;if(j<0){l=inp.slice(ip);ip=inp.length}else{l=inp.slice(ip,j);ip=j+1}return l.replace(/\r$/,'')}
    case 'hasNext':return /\S/.test(inp.slice(ip));case 'hasNextLine':return ip<inp.length;case 'hasNextInt':return /^\s*-?\d+/.test(inp.slice(ip));case 'close':return undefined}
@@ -922,7 +1183,7 @@ function run(src,inp){
   case 'call':return call(e,cx);
   case 'supc':{const a=e.a.map(x=>ev(x,cx));const M=cx.c.sup&&findM(cx.c.sup,e.n,a);if(!M)err('cannot find symbol: method '+e.n+'()');return runM(M,cx.self,a,cx)}
   case 'ctor':err('call to '+e.k+' must be first statement in constructor')}}
- function ex(s,cx){if(++steps>MAX)err('Time Limit Exceeded (possible infinite loop)');
+ function ex(s,cx){if(s&&s.line)activeLine=s.line;if(++steps>MAX)err('Time Limit Exceeded (possible infinite loop)');
   switch(s.s){
    case 'blk':{const c2={c:cx.c,self:cx.self,sc:Sc(cx.sc)};for(const x of s.b){const r=ex(x,c2);if(r)return r}return null}
    case 'var':for(const d of s.it)decl_(cx.sc,d.n,d.t,d.init?ev(d.init,cx):dflt(d.t));return null;
@@ -940,9 +1201,14 @@ function run(src,inp){
  return{out,err:null};
  }catch(e){
   if(e instanceof Exit)return{out,err:null};
-  if(e instanceof JErr)return{out,err:e.message};
-  if(e instanceof RangeError)return{out,err:'StackOverflowError'};
-  return{out,err:'internal error: '+e.message}}
+  if(e instanceof JErr){
+   const message=e.message||'Unknown error';
+   const runtime=/ArithmeticException|NullPointerException|ArrayIndexOutOfBoundsException|StringIndexOutOfBoundsException|InputMismatchException|NoSuchElementException|NumberFormatException|NegativeArraySizeException|StackOverflowError/.test(message);
+   const tle=/Time Limit Exceeded/.test(message);
+   return{out,err:message,line:e.line||activeLine,kind:tle?'tle':runtime?'runtime':'compile'};
+  }
+  if(e instanceof RangeError)return{out,err:'StackOverflowError',line:activeLine,kind:'runtime'};
+  return{out,err:'internal error: '+e.message,line:activeLine,kind:'internal'}}
 }
 return{run}})();
 
@@ -951,33 +1217,16 @@ const PROBS=[
 {id:1,t:'Product Review Submission and Display',lv:'Easy',
 st:'Create a class <code>Review</code> with private attributes <code>reviewId</code>, <code>productName</code>, <code>reviewerName</code> and <code>reviewText</code>. Implement public getter and setter methods to enforce encapsulation. The program takes the review details as input, stores them in a <code>Review</code> object using the setters and displays them using the getters.',
 inf:['An integer: reviewId','A string: productName (full line)','A string: reviewerName (full line)','A string: reviewText (full line)'],outf:['reviewId','productName','reviewerName','reviewText (each on its own line)'],
-dos:['Create the class <code>Review</code>.','Declare all four attributes as <b>private</b>.','Write a public getter for each attribute.','Write a public setter for each attribute (use <code>this.</code> to avoid shadowing).','The input is taken for you in <code>Main</code>. Display uses the getters.'],
+dos:['Create the class <code>Review</code>.','Declare all four attributes as <b>private</b>.','Write a public getter for each attribute.','Write a public setter for each attribute (use <code>this.</code> to avoid shadowing).','Read the input in <code>main()</code>, call the setters, and display the values using the getters.'],
 samples:[{i:'101\nWireless Headphones\nJohn Smith\nGreat sound quality and battery life.',o:'101\nWireless Headphones\nJohn Smith\nGreat sound quality and battery life.'},{i:'7\nSmart Watch\nAnita Rao\nBattery could be better.',o:'7\nSmart Watch\nAnita Rao\nBattery could be better.'}],
 cons:['reviewId must be a positive integer.','productName, reviewerName and reviewText must be non-empty strings.'],
 start:`import java.util.*;
 
-class Review {
-    private int reviewId;
-    private String productName;
-    private String reviewerName;
-    private String reviewText;
-
-    // TODO: write public setters and getters for all four attributes
-}
-
-class Main {
+public class Main {
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        Review review = new Review();
-        review.setReviewId(sc.nextInt());
-        sc.nextLine();
-        review.setProductName(sc.nextLine());
-        review.setReviewerName(sc.nextLine());
-        review.setReviewText(sc.nextLine());
-        System.out.println(review.getReviewId());
-        System.out.println(review.getProductName());
-        System.out.println(review.getReviewerName());
-        System.out.println(review.getReviewText());
+        Scanner scanner = new Scanner(System.in);
+
+        // Write your code here
     }
 }`,
 sol:[['    // TODO: write public setters and getters for all four attributes','    public void setReviewId(int reviewId) { this.reviewId = reviewId; }\n    public int getReviewId() { return reviewId; }\n    public void setProductName(String productName) { this.productName = productName; }\n    public String getProductName() { return productName; }\n    public void setReviewerName(String reviewerName) { this.reviewerName = reviewerName; }\n    public String getReviewerName() { return reviewerName; }\n    public void setReviewText(String reviewText) { this.reviewText = reviewText; }\n    public String getReviewText() { return reviewText; }']],
@@ -991,19 +1240,11 @@ samples:[{i:'5000',o:'Your balance is 5000'},{i:'-100000',o:'Negative balance is
 cons:['The balance fits in an int.'],
 start:`import java.util.*;
 
-class BankAccount {
-    private int balance;
-
-    // TODO: public void setBalance(int x) with validation
-    // TODO: public int getBalance()
-}
-
-class Main {
+public class Main {
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        BankAccount ba = new BankAccount();
-        ba.setBalance(sc.nextInt());
-        System.out.println("Your balance is " + ba.getBalance());
+        Scanner scanner = new Scanner(System.in);
+
+        // Write your code here
     }
 }`,
 sol:[['    // TODO: public void setBalance(int x) with validation\n    // TODO: public int getBalance()','    public void setBalance(int x) {\n        if (x >= 0) {\n            balance = x;\n        } else {\n            System.out.println("Negative balance is not allowed");\n            System.exit(0);\n        }\n    }\n    public int getBalance() { return balance; }']],
@@ -1017,24 +1258,11 @@ samples:[{i:'1\nArun\n9988776655',o:'ID: 1\nName: Arun\nMobile: 9988776655'},{i:
 cons:['The mobile number has 10 digits.'],
 start:`import java.util.*;
 
-class Customer {
-    private int cid;
-    private String cname;
-    private long cnum;
-
-    // TODO: constructor (use this.) and the three getters
-}
-
-class Main {
+public class Main {
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        int id = sc.nextInt();
-        String name = sc.next();
-        long num = sc.nextLong();
-        Customer c = new Customer(id, name, num);
-        System.out.println("ID: " + c.getCid());
-        System.out.println("Name: " + c.getCname());
-        System.out.println("Mobile: " + c.getCnum());
+        Scanner scanner = new Scanner(System.in);
+
+        // Write your code here
     }
 }`,
 sol:[['    // TODO: constructor (use this.) and the three getters','    public Customer(int cid, String cname, long cnum) {\n        this.cid = cid;\n        this.cname = cname;\n        this.cnum = cnum;\n    }\n    public int getCid() { return cid; }\n    public String getCname() { return cname; }\n    public long getCnum() { return cnum; }']],
@@ -1048,29 +1276,11 @@ samples:[{i:'0',o:'Name: Unknown\nMarks: 0'},{i:'1\nAsha\n88',o:'Name: Asha\nMar
 cons:['0 &lt;= marks &lt;= 100'],
 start:`import java.util.*;
 
-class Student {
-    private String name;
-    private int marks;
-
-    // TODO: zero-parameter constructor
-    // TODO: parameterised constructor
-    // TODO: getters
-}
-
-class Main {
+public class Main {
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        int choice = sc.nextInt();
-        Student s;
-        if (choice == 0) {
-            s = new Student();
-        } else {
-            String n = sc.next();
-            int m = sc.nextInt();
-            s = new Student(n, m);
-        }
-        System.out.println("Name: " + s.getName());
-        System.out.println("Marks: " + s.getMarks());
+        Scanner scanner = new Scanner(System.in);
+
+        // Write your code here
     }
 }`,
 sol:[['    // TODO: zero-parameter constructor\n    // TODO: parameterised constructor\n    // TODO: getters','    public Student() {\n        name = "Unknown";\n        marks = 0;\n    }\n    public Student(String name, int marks) {\n        this.name = name;\n        this.marks = marks;\n    }\n    public String getName() { return name; }\n    public int getMarks() { return marks; }']],
@@ -1084,28 +1294,11 @@ samples:[{i:'4\n3\n5',o:'Default area: 1\nSquare area: 16\nRectangle area: 15'},
 cons:['All values are non-negative integers.'],
 start:`import java.util.*;
 
-class Rectangle {
-    private int length;
-    private int breadth;
-
-    // TODO: Rectangle() { this(1); }
-    // TODO: Rectangle(int side) { this(side, side); }
-    // TODO: Rectangle(int length, int breadth)
-    // TODO: int area()
-}
-
-class Main {
+public class Main {
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        int side = sc.nextInt();
-        int l = sc.nextInt();
-        int b = sc.nextInt();
-        Rectangle r1 = new Rectangle();
-        Rectangle r2 = new Rectangle(side);
-        Rectangle r3 = new Rectangle(l, b);
-        System.out.println("Default area: " + r1.area());
-        System.out.println("Square area: " + r2.area());
-        System.out.println("Rectangle area: " + r3.area());
+        Scanner scanner = new Scanner(System.in);
+
+        // Write your code here
     }
 }`,
 sol:[['    // TODO: Rectangle() { this(1); }\n    // TODO: Rectangle(int side) { this(side, side); }\n    // TODO: Rectangle(int length, int breadth)\n    // TODO: int area()','    Rectangle() { this(1); }\n    Rectangle(int side) { this(side, side); }\n    Rectangle(int length, int breadth) {\n        this.length = length;\n        this.breadth = breadth;\n    }\n    int area() { return length * breadth; }']],
@@ -1119,28 +1312,11 @@ samples:[{i:'100\nSundar\n2500\n500',o:'Employee: Sundar (100)\nSalary before: 2
 cons:['Salary and raise are non-negative.'],
 start:`import java.util.*;
 
-class Employee {
-    private int id;
-    private String name;
-    private double salary;
-
-    // TODO: constructor (id, name, salary)
-    // TODO: getters for id, name, salary
-    // TODO: setSalary(double salary)
-}
-
-class Main {
+public class Main {
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        int id = sc.nextInt();
-        String name = sc.next();
-        double salary = sc.nextDouble();
-        double raise = sc.nextDouble();
-        Employee e = new Employee(id, name, salary);
-        System.out.println("Employee: " + e.getName() + " (" + e.getId() + ")");
-        System.out.printf("Salary before: %.2f%n", e.getSalary());
-        e.setSalary(e.getSalary() + raise);
-        System.out.printf("Salary after: %.2f%n", e.getSalary());
+        Scanner scanner = new Scanner(System.in);
+
+        // Write your code here
     }
 }`,
 sol:[['    // TODO: constructor (id, name, salary)\n    // TODO: getters for id, name, salary\n    // TODO: setSalary(double salary)','    public Employee(int id, String name, double salary) {\n        this.id = id;\n        this.name = name;\n        this.salary = salary;\n    }\n    public int getId() { return id; }\n    public String getName() { return name; }\n    public double getSalary() { return salary; }\n    public void setSalary(double salary) { this.salary = salary; }']],
@@ -1154,21 +1330,11 @@ samples:[{i:'2\n1 Ravi 25000\n2 Meena 30000.5',o:'Employee ID: 1\nEmployee Name:
 cons:['1 &lt;= n &lt;= 100'],
 start:`import java.util.*;
 
-class Employee {
-    private int id;
-    private String name;
-    private double salary;
-
-    // TODO: make this a POJO: zero-parameter constructor,
-    // parameterised constructor, getters and setters
-}
-
-class Main {
+public class Main {
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        int n = sc.nextInt();
-        // TODO: create the array, read the data in a loop and store the objects,
-        // then print every employee in a second loop
+        Scanner scanner = new Scanner(System.in);
+
+        // Write your code here
     }
 }`,
 sol:[['    // TODO: make this a POJO: zero-parameter constructor,\n    // parameterised constructor, getters and setters','    public Employee() { }\n    public Employee(int id, String name, double salary) {\n        this.id = id;\n        this.name = name;\n        this.salary = salary;\n    }\n    public int getId() { return id; }\n    public void setId(int id) { this.id = id; }\n    public String getName() { return name; }\n    public void setName(String name) { this.name = name; }\n    public double getSalary() { return salary; }\n    public void setSalary(double salary) { this.salary = salary; }'],['        // TODO: create the array, read the data in a loop and store the objects,\n        // then print every employee in a second loop','        Employee[] emp = new Employee[n];\n        for (int i = 0; i < emp.length; i++) {\n            int id = sc.nextInt();\n            String name = sc.next();\n            double salary = sc.nextDouble();\n            emp[i] = new Employee(id, name, salary);\n        }\n        for (int i = 0; i < emp.length; i++) {\n            System.out.println("Employee ID: " + emp[i].getId());\n            System.out.println("Employee Name: " + emp[i].getName());\n            System.out.println("Employee Salary: " + emp[i].getSalary());\n            System.out.println("----------");\n        }']],
@@ -1182,27 +1348,11 @@ samples:[{i:'2\n1,Ravi,25000\n2,Meena Rao,30000.5',o:'1 - Ravi - 25000.0\n2 - Me
 cons:['The name never contains a comma.'],
 start:`import java.util.*;
 
-class Employee {
-    private int id;
-    private String name;
-    private double salary;
-
-    public Employee(int id, String name, double salary) {
-        this.id = id;
-        this.name = name;
-        this.salary = salary;
-    }
-    public int getId() { return id; }
-    public String getName() { return name; }
-    public double getSalary() { return salary; }
-}
-
-class Main {
+public class Main {
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        int n = sc.nextInt();
-        // TODO: fix the buffer problem, read n lines, split, parse, store in an array,
-        // print each employee and then the total salary
+        Scanner scanner = new Scanner(System.in);
+
+        // Write your code here
     }
 }`,
 sol:[['        // TODO: fix the buffer problem, read n lines, split, parse, store in an array,\n        // print each employee and then the total salary','        sc.nextLine();\n        Employee[] emp = new Employee[n];\n        for (int i = 0; i < n; i++) {\n            String[] p = sc.nextLine().split(",");\n            emp[i] = new Employee(Integer.parseInt(p[0].trim()), p[1].trim(), Double.parseDouble(p[2].trim()));\n        }\n        double total = 0;\n        for (int i = 0; i < n; i++) {\n            System.out.println(emp[i].getId() + " - " + emp[i].getName() + " - " + emp[i].getSalary());\n            total += emp[i].getSalary();\n        }\n        System.out.printf("Total salary: %.2f%n", total);']],
@@ -1216,29 +1366,11 @@ samples:[{i:'100\n5\n120\n10',o:'Total value: 1200.00'},{i:'100\n5\n-20\n8',o:'I
 cons:['The initial values are valid (non-negative).'],
 start:`import java.util.*;
 
-class Product {
-    private double price;
-    private int quantity;
-
-    Product(double price, int quantity) {
-        this.price = price;
-        this.quantity = quantity;
-    }
-
-    // TODO: setPrice, setQuantity (with validation) and totalValue()
-}
-
-class Main {
+public class Main {
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        double p0 = sc.nextDouble();
-        int q0 = sc.nextInt();
-        double p1 = sc.nextDouble();
-        int q1 = sc.nextInt();
-        Product pr = new Product(p0, q0);
-        pr.setPrice(p1);
-        pr.setQuantity(q1);
-        System.out.printf("Total value: %.2f%n", pr.totalValue());
+        Scanner scanner = new Scanner(System.in);
+
+        // Write your code here
     }
 }`,
 sol:[['    // TODO: setPrice, setQuantity (with validation) and totalValue()','    public void setPrice(double price) {\n        if (price < 0) System.out.println("Invalid price");\n        else this.price = price;\n    }\n    public void setQuantity(int quantity) {\n        if (quantity < 0) System.out.println("Invalid quantity");\n        else this.quantity = quantity;\n    }\n    public double totalValue() { return price * quantity; }']],
@@ -1252,83 +1384,355 @@ samples:[{i:'1234\n1000\n3\ndeposit 500\nwithdraw 1234 200\nbalance',o:'Collect 
 cons:['1 &lt;= n &lt;= 50'],
 start:`import java.util.*;
 
-class ATM {
-    private int pin;
-    private double balance;
-
-    ATM(int pin, double balance) {
-        this.pin = pin;
-        this.balance = balance;
-    }
-
-    // TODO: deposit(double amount), withdraw(int enteredPin, double amount), showBalance()
-}
-
-class Main {
+public class Main {
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        int pin = sc.nextInt();
-        double bal = sc.nextDouble();
-        ATM atm = new ATM(pin, bal);
-        int n = sc.nextInt();
-        for (int i = 0; i < n; i++) {
-            String cmd = sc.next();
-            if (cmd.equals("deposit")) {
-                atm.deposit(sc.nextDouble());
-            } else if (cmd.equals("withdraw")) {
-                int p = sc.nextInt();
-                double amt = sc.nextDouble();
-                atm.withdraw(p, amt);
-            } else if (cmd.equals("balance")) {
-                atm.showBalance();
-            }
-        }
+        Scanner scanner = new Scanner(System.in);
+
+        // Write your code here
     }
 }`,
 sol:[['    // TODO: deposit(double amount), withdraw(int enteredPin, double amount), showBalance()','    void deposit(double amount) {\n        if (amount <= 0) System.out.println("Invalid amount");\n        else balance += amount;\n    }\n    void withdraw(int enteredPin, double amount) {\n        if (enteredPin != pin) System.out.println("Wrong PIN");\n        else if (amount > balance) System.out.println("Insufficient balance");\n        else {\n            balance -= amount;\n            System.out.printf("Collect cash: %.2f%n", amount);\n        }\n    }\n    void showBalance() { System.out.printf("Balance: %.2f%n", balance); }']],
 hidden:[{i:'1111\n500\n4\nwithdraw 1111 500\nbalance\nwithdraw 1111 1\nbalance',o:'Collect cash: 500.00\nBalance: 0.00\nInsufficient balance\nBalance: 0.00'},{i:'9\n10.5\n3\ndeposit 0\ndeposit 4.5\nbalance',o:'Invalid amount\nBalance: 15.00'},{i:'2020\n300\n3\nwithdraw 2021 10\nwithdraw 2020 300.5\nwithdraw 2020 99.99',o:'Wrong PIN\nInsufficient balance\nCollect cash: 99.99'}]}
 ];
-const solOf=p=>{let c=p.start;for(const [a,b] of p.sol){if(!c.includes(a))throw new Error('sol anchor missing in '+p.id+': '+a.slice(0,40));c=c.replace(a,b)}return c};
-
-
-/* ===== lab UI ===== */
+/* ===== LeetCode-style coding lab UI ===== */
 const g=id=>document.getElementById(id),esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 const norm=s=>s.split('\n').map(x=>x.replace(/\s+$/,'')).join('\n').trim();
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 const done=new Set(PROBS.filter(p=>store.get('jlab_ok_'+p.id)).map(p=>p.id));
-let cur=null;
+let cur=null, editorErrorLine=null;
 function grid(){g('pgrid').innerHTML=PROBS.map(p=>'<div class="pc'+(done.has(p.id)?' ok':'')+'"><div class="pn">'+p.id+'</div><div class="pm"><b>'+p.t+'</b><span class="lv '+p.lv+'">'+p.lv+'</span>'+(done.has(p.id)?'<span class="lv Done">✓ Solved</span>':'')+'</div><button type="button" data-lab="'+p.id+'">Solve ▶</button></div>').join('')}
 function desc(p){const L=a=>'<ul>'+a.map(x=>'<li>'+x+'</li>').join('')+'</ul>';
- return '<h2 class="pt">'+p.t+'</h2><p>'+p.st+'</p><h4>Input Format</h4>'+L(p.inf)+'<h4>Output Format</h4>'+L(p.outf)+
+ return '<h2 class="pt">'+p.t+'</h2><p>'+p.st+'</p><div class="starter-note"><b>Starter code:</b> Only the <code>Main</code> class and <code>main()</code> method are provided. Create all other required classes and methods, and write the input, processing and output logic yourself.</div><h4>Input Format</h4>'+L(p.inf)+'<h4>Output Format</h4>'+L(p.outf)+
  '<div class="dobox"><div class="dohd">✓ Do’s</div><ol>'+p.dos.map(x=>'<li>'+x+'</li>').join('')+'</ol></div>'+
  p.samples.map((s,i)=>'<h4>Sample Case '+(i+1)+'</h4><b>Input:</b><pre class="io">'+esc(s.i)+'</pre><b>Output:</b><pre class="io">'+esc(s.o)+'</pre>').join('')+
- '<h4>Constraints</h4>'+L(p.cons)+'<p class="note">Press <b>Run</b> to test the sample cases. Press <b>Submit</b> to also run '+p.hidden.length+' hidden test cases.</p>'}
-function gut(){const n=g('ed').value.split('\n').length;g('gut').textContent=Array.from({length:n},(_,i)=>i+1).join('\n')}
-function openP(id){cur=PROBS.find(p=>p.id==id);g('it').textContent=cur.id+'. '+cur.t;g('ilv').textContent=cur.lv;g('ilv').className='lv '+cur.lv;
- g('idesc').innerHTML=desc(cur);g('idesc').scrollTop=0;g('ed').value=store.get('jlab_code_'+cur.id)||cur.start;g('ires').innerHTML='<div class="hint">Results appear here. Try <b>Run</b>.</div>';
- g('cin').value=cur.samples[0].i;g('ide').hidden=false;document.body.style.overflow='hidden';gut();g('ed').focus()}
-function closeP(){g('ide').hidden=true;document.body.style.overflow='';grid()}
-function exec(code,input){const r=JI.run(code,input+'\n');return{out:r.out,err:r.err}}
+ '<h4>Constraints</h4>'+L(p.cons)+'<p class="note">Use <b>Run</b> to test the sample cases. Use <b>Submit</b> to check hidden test cases.</p>'}
+function gut(){const n=g('ed').value.split('\n').length;g('gut').innerHTML=Array.from({length:n},(_,i)=>editorErrorLine===i+1?'<span class=\"error-number\">'+(i+1)+'</span>':String(i+1)).join('\n')}
+function highlightEditor(){
+ const source=g('ed').value,selStart=g('ed').selectionStart,selEnd=g('ed').selectionEnd;
+ const tokenRe=/\/\/.*$|\/\*[\s\S]*?\*\/|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\b(?:public|private|protected|class|static|void|int|long|double|float|boolean|char|short|byte|String|new|return|this|super|if|else|for|while|do|break|continue|final|import|package|extends|implements|try|catch|throw|throws|true|false|null|Scanner|System|out|println|print|main|Math|Arrays|ArrayList|List|Map|Set|HashMap)\b|\b\d+(?:\.\d+)?\b/g;
+ const escHtml=x=>x.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+ function renderPart(raw,cls,abs){
+  const pieces=[];const a=Math.max(0,Math.min(raw.length,selStart-abs)),b=Math.max(0,Math.min(raw.length,selEnd-abs));
+  const add=(txt,selected)=>{if(!txt)return;let h=escHtml(txt);if(selected)h='<span class="sel">'+h+'</span>';pieces.push(h)};
+  if(selStart!==selEnd&&a<b){add(raw.slice(0,a),false);add(raw.slice(a,b),true);add(raw.slice(b),false)}else add(raw,false);
+  const html=pieces.join('');return cls?'<span class="'+cls+'">'+html+'</span>':html;
+ }
+ let offset=0;
+ const html=source.split('\n').map((line,index)=>{
+  let out='',last=0,m;tokenRe.lastIndex=0;
+  while((m=tokenRe.exec(line))){out+=renderPart(line.slice(last,m.index),null,offset+last);const token=m[0];let cls='k';if(token.startsWith('//')||token.startsWith('/*'))cls='cm';else if(token.startsWith('"')||token.startsWith("'"))cls='s';else if(/^\d/.test(token))cls='n';out+=renderPart(token,cls,offset+m.index);last=m.index+token.length;}
+  out+=renderPart(line.slice(last),null,offset+last);
+  if(editorErrorLine===index+1)out='<span class="error-line">'+out+'</span>';
+  offset+=line.length+1;return out;
+ }).join('\n');
+ g('highlight').innerHTML='<code>'+html+'\n</code>';
+ syncEditorScroll();
+}
+function syncEditorScroll(){const e=g('ed'),h=g('highlight'),c=h.querySelector('code');h.scrollTop=0;h.scrollLeft=0;if(c)c.style.transform='translate('+(-e.scrollLeft)+'px,'+(-e.scrollTop)+'px)';g('gut').scrollTop=e.scrollTop;}
+function setMobileView(view){g('idebox').dataset.mobileView=view;document.querySelectorAll('[data-mobile-view]').forEach(b=>{if(b.tagName==='BUTTON')b.classList.toggle('active',b.dataset.mobileView===view)})}
+function setTestTab(tab){g('idebox').dataset.testTab=tab;g('customTab').hidden=tab!=='custom';g('resultsTab').hidden=tab!=='results';document.querySelectorAll('[data-test-tab]').forEach(b=>b.classList.toggle('active',b.dataset.testTab===tab))}
+function setLeftTab(tab){document.querySelectorAll('[data-left-tab]').forEach(b=>b.classList.toggle('active',b.dataset.leftTab===tab));g('idesc').hidden=tab!=='description';g('leftAux').hidden=tab==='description';
+ if(tab==='submissions'){
+  let hist=[];try{hist=JSON.parse(store.get('jlab_submissions')||'[]')}catch(e){}
+  const rows=hist.filter(x=>x.id===cur.id).slice(0,15);
+  g('leftAux').innerHTML='<h2 class="pt">Submissions</h2><p class="note">Your recent attempts for this problem, stored only in this browser.</p>'+(rows.length?rows.map(x=>'<div class="submission-row"><span class="'+(x.accepted?'accepted':'rejected')+'">'+(x.accepted?'✓ Accepted':'✕ Not Accepted')+'</span><span>'+x.passed+'/'+x.total+' test cases</span><span>'+esc(x.when)+'</span></div>').join(''):'<p class="note">No submissions yet. Submit your code to see the result here.</p>');
+ }else if(tab==='notes'){
+  const saved=store.get('jlab_note_'+cur.id)||'';
+  g('leftAux').innerHTML='<h2 class="pt">Personal notes</h2><p class="note">Write your own approach or reminders. These notes stay in this browser.</p><textarea class="local-notes" id="localNote" placeholder="Write your approach here...">'+esc(saved)+'</textarea><button type="button" class="save-note" id="saveNote">Save notes</button><span id="noteSaved" class="note" style="margin-left:10px"></span>';
+  g('saveNote').onclick=()=>{store.set('jlab_note_'+cur.id,g('localNote').value);g('noteSaved').textContent='Saved';};
+ }
+}
+function syncHeader(){const idx=PROBS.findIndex(p=>p.id===cur.id);g('iprev').disabled=idx<=0;g('inext').disabled=idx>=PROBS.length-1;const saved=store.get('jlab_bookmark_'+cur.id)==='1';g('ibook').classList.toggle('saved',saved);g('ibook').setAttribute('aria-pressed',String(saved));g('ibook').title=saved?'Remove bookmark':'Bookmark problem'}
+function openP(id){cur=PROBS.find(p=>p.id==id);if(!cur)return;setEditorInstructions(false);closeSuggestions();updateEditorStatus('Autocomplete: words already used in this code · clipboard off');editorErrorLine=null;g('it').textContent=cur.t;g('ilv').textContent=cur.lv.toUpperCase();g('idesc').innerHTML=desc(cur);g('idesc').scrollTop=0;g('ed').value=store.get('jlab_code_'+cur.id)||cur.start;g('ires').innerHTML='<div class="hint">Run your code to see the output and test case results here.</div>';
+ g('cin').value=cur.samples[0].i;highlightEditor();setMobileView('desc');setTestTab('results');setLeftTab('description');syncHeader();g('ide').hidden=false;document.body.style.overflow='hidden';gut();if(window.matchMedia('(min-width: 901px)').matches)g('ed').focus()}
+function closeP(){setEditorInstructions(false);g('ide').hidden=true;document.body.style.overflow='';grid()}
+function exec(code,input){const r=JI.run(code,input+'\n');return{out:r.out,err:r.err,line:r.line,kind:r.kind}}
+function diagnostic(r){
+ if(!r.err)return '';
+ const msg=String(r.err),line=r.line||null;
+ if(r.kind==='tle')return '<div class="diagnostic tle"><div class="diag-head">Time Limit Exceeded</div><pre>Time Limit Exceeded</pre><div class="diag-hint">Your program did not finish within the runner limit. Check while/for loop conditions and make sure each loop can eventually stop.</div></div>';
+ if(r.kind==='runtime'){
+  let m=msg.match(/^(?:java\.lang\.)?([A-Za-z]+(?:Exception|Error))(?::\s*(.*))?$/);
+  let type=m?m[1]:'RuntimeException',detail=m&&m[2]?m[2]:msg;
+  const packageName=['InputMismatchException','NoSuchElementException'].includes(type)?'java.util.':'java.lang.';
+  let trace='Exception in thread "main" '+packageName+type+': '+detail;
+  if(line)trace+='\n\tat Main.main(Main.java:'+line+')';
+  return '<div class="diagnostic"><div class="diag-head">Runtime Error · '+esc(type)+'</div><pre>'+esc(trace)+'</pre><div class="diag-hint">This error happened while your program was executing. Check the highlighted line and the values used in that operation.</div></div>';
+ }
+ if(r.kind==='compile'){
+  let detail=msg.replace(/^syntax error:\s*/i,'').replace(/^error:\s*/i,'');
+  if(/reached end of file while parsing/i.test(detail))detail='reached end of file while parsing';
+  const loc='Main.java'+(line?':'+line:'')+': error: ';
+  return '<div class="diagnostic compile"><div class="diag-head">Compilation Error</div><pre>'+esc(loc+detail)+'</pre><div class="diag-hint">The code could not be compiled. Check the spelling of identifiers, braces, parentheses, semicolons, data types and constructor declarations.</div></div>';
+ }
+ return '<div class="diagnostic"><div class="diag-head">Runner Error</div><pre>'+esc(msg)+(line?'\n at Main.java:'+line:'')+'</pre><div class="diag-hint">The built-in learning runner could not process this program. It supports the Java features used in these exercises, but it is not a full javac compiler.</div></div>';
+}
 function card(t,k,r,show){const ok=!r.err&&norm(r.out)===norm(t.o);
- let h='<div class="rc '+(ok?'p':'f')+'"><div class="rh"><b>'+k+'</b><span class="st">'+(ok?'✓ Passed':r.err?'✗ Error':'✗ Wrong Answer')+'</span></div>';
+ let status=ok?'✓ Passed':r.kind==='tle'?'Time Limit Exceeded':r.kind==='runtime'?'Runtime Error':r.kind==='compile'?'Compile Error':r.err?'✗ Error':'✗ Wrong Answer';
+ let h='<div class="rc '+(ok?'p':'f')+'"><div class="rh"><b>'+k+'</b><span class="st">'+status+'</span></div>';
  if(show)h+='<div class="rl">Input</div><pre class="io">'+esc(t.i)+'</pre><div class="rl">Expected output</div><pre class="io">'+esc(t.o)+'</pre><div class="rl">Your output</div><pre class="io">'+esc(r.out)+'</pre>';
- if(r.err)h+='<div class="rl er">'+(show?'':'')+'Error: '+esc(r.err)+'</div>';return{ok,h:h+'</div>'}}
-function runAll(sub){const code=g('ed').value;store.set('jlab_code_'+cur.id,code);let pass=0,total=0,html='';
- cur.samples.forEach((t,i)=>{const c=card(t,'Sample Case '+(i+1),exec(code,t.i),true);total++;if(c.ok)pass++;html+=c.h});
- if(sub)cur.hidden.forEach((t,i)=>{const c=card(t,'Hidden Test Case '+(i+1),exec(code,t.i),false);total++;if(c.ok)pass++;html+=c.h});
- const all=pass==total;let sum='<div class="sum '+(all?'p':'f')+'">'+(all?(sub?'🎉 Accepted! All '+total+' test cases passed.':'✓ All '+total+' sample cases passed. Press Submit to run hidden tests.'):(sub?'Not accepted: ':'')+pass+'/'+total+' test cases passed.')+'</div>';
- if(sub&&all){done.add(cur.id);store.set('jlab_ok_'+cur.id,'1')}
- g('ires').innerHTML=sum+html;g('ires').scrollTop=0}
+ if(r.err)h+=diagnostic(r);return{ok,h:h+'</div>'}}
+function saveSubmission(passed,total){let hist=[];try{hist=JSON.parse(store.get('jlab_submissions')||'[]')}catch(e){};hist.unshift({id:cur.id,accepted:passed===total,passed,total,when:new Date().toLocaleString()});store.set('jlab_submissions',JSON.stringify(hist.slice(0,100)))}
+function runAll(sub){const code=g('ed').value;store.set('jlab_code_'+cur.id,code);let pass=0,total=0,html='',firstErrorLine=null,firstError=null;
+ const addCase=(t,label,show)=>{const r=exec(code,t.i);if(!firstError&&r.err)firstError=r;if(!firstErrorLine&&r.err&&r.line)firstErrorLine=r.line;const c=card(t,label,r,show);total++;if(c.ok)pass++;html+=c.h};
+ cur.samples.forEach((t,i)=>addCase(t,'Sample Case '+(i+1),true));
+ if(sub)cur.hidden.forEach((t,i)=>addCase(t,'Hidden Test Case '+(i+1),false));
+ editorErrorLine=firstErrorLine;gut();highlightEditor();
+ const all=pass===total;let summary=all?(sub?'🎉 Accepted! All '+total+' test cases passed.':'✓ All '+total+' sample cases passed. Press Submit to run hidden tests.'):firstError?(firstError.kind==='runtime'?'Runtime Error. The program stopped while executing. See the exception and stack trace below.':firstError.kind==='compile'?'Compilation Error. Fix the Java syntax or declaration error shown below.':firstError.kind==='tle'?'Time Limit Exceeded. Check whether your loop can finish.':'Runner Error. See the diagnostic details below.'):'Wrong Answer. '+pass+'/'+total+' test cases passed.';
+ let sum='<div class="sum '+(all?'p':'f')+'">'+summary+(all?'':' <span style="opacity:.8">('+pass+'/'+total+' passed)</span>')+'</div>';
+ if(sub){saveSubmission(pass,total);if(all){done.add(cur.id);store.set('jlab_ok_'+cur.id,'1');}}
+ g('ires').innerHTML=sum+html;g('ires').scrollTop=0;setTestTab('results');setMobileView('test');if(sub)setLeftTab('submissions');}
+function runCustom(){const r=exec(g('ed').value,g('cin').value);editorErrorLine=r.err?(r.line||null):null;gut();highlightEditor();g('ires').innerHTML='<div class="rc '+(r.err?'f':'p')+'"><div class="rh"><b>Custom run</b><span class="st">'+(r.err?(r.kind==='runtime'?'Runtime Error':r.kind==='compile'?'Compile Error':r.kind==='tle'?'Time Limit Exceeded':'✕ Error'):'✓ Finished')+'</span></div><div class="rl">Output</div><pre class="io">'+esc(r.out)+'</pre>'+(r.err?diagnostic(r):'')+'</div>';setTestTab('results');setMobileView('test')}
+function resetCode(){closeSuggestions();editorErrorLine=null;g('ed').value=cur.start;store.set('jlab_code_'+cur.id,'');gut();highlightEditor();g('ires').innerHTML='<div class="hint">Starter code restored. Write your solution and run it again.</div>'}
+
 document.addEventListener('click',e=>{const b=e.target.closest('[data-lab]');if(b)openP(b.dataset.lab)});
-g('ix').onclick=closeP;g('irun').onclick=()=>runAll(false);g('isub').onclick=()=>runAll(true);
-g('irst').onclick=()=>{if(confirm&&false)return;g('ed').value=cur.start;store.set('jlab_code_'+cur.id,'');gut()};
-g('isol').onclick=()=>{g('ed').value=solOf(cur);gut();g('ires').innerHTML='<div class="hint">Reference solution loaded into the editor. Press Run to see it pass. Press Reset for the starter code.</div>'};
-g('icus').onclick=()=>{const r=exec(g('ed').value,g('cin').value);g('ires').innerHTML='<div class="rc '+(r.err?'f':'p')+'"><div class="rh"><b>Custom run</b></div><div class="rl">Output</div><pre class="io">'+esc(r.out)+'</pre>'+(r.err?'<div class="rl er">Error: '+esc(r.err)+'</div>':'')+'</div>'};
-g('ed').addEventListener('input',()=>{gut();store.set('jlab_code_'+(cur&&cur.id),g('ed').value)});
-g('ed').addEventListener('scroll',()=>{g('gut').scrollTop=g('ed').scrollTop});
-g('ed').addEventListener('keydown',e=>{if(e.key=='Tab'){e.preventDefault();const t=e.target,s=t.selectionStart;t.value=t.value.slice(0,s)+'    '+t.value.slice(t.selectionEnd);t.selectionStart=t.selectionEnd=s+4;gut()}
- else if((e.ctrlKey||e.metaKey)&&e.key=='Enter'){e.preventDefault();runAll(false)}});
-addEventListener('keydown',e=>{if(!g('ide').hidden&&e.key=='Escape')closeP()});
+g('ix').onclick=closeP;g('irun').onclick=()=>runAll(false);g('isub').onclick=()=>runAll(true);g('resetEditor').onclick=resetCode;
+function setEditorInstructions(open){
+ const panel=g('editorInstructions'),button=g('editorHelp');
+ panel.hidden=!open;
+ button.setAttribute('aria-expanded',String(open));
+ if(open)g('closeEditorInstructions').focus();
+}
+g('editorHelp').onclick=()=>setEditorInstructions(g('editorInstructions').hidden);
+g('closeEditorInstructions').onclick=()=>{setEditorInstructions(false);g('editorHelp').focus()};
+document.addEventListener('pointerdown',e=>{
+ const panel=g('editorInstructions'),button=g('editorHelp');
+ if(!panel.hidden&&!panel.contains(e.target)&&!button.contains(e.target))setEditorInstructions(false);
+});
+g('ibook').onclick=()=>{const k='jlab_bookmark_'+cur.id;store.set(k,store.get(k)==='1'?'0':'1');syncHeader()};
+g('iprev').onclick=()=>{const i=PROBS.findIndex(p=>p.id===cur.id);if(i>0)openP(PROBS[i-1].id)};
+g('inext').onclick=()=>{const i=PROBS.findIndex(p=>p.id===cur.id);if(i<PROBS.length-1)openP(PROBS[i+1].id)};
+document.querySelectorAll('[data-mobile-view]').forEach(b=>{if(b.tagName==='BUTTON')b.addEventListener('click',()=>{setMobileView(b.dataset.mobileView);if(b.dataset.mobileView==='test'&&!g('ires').innerHTML.trim())setTestTab('custom')})});
+document.querySelectorAll('[data-left-tab]').forEach(b=>b.addEventListener('click',()=>setLeftTab(b.dataset.leftTab)));
+document.querySelectorAll('[data-test-tab]').forEach(b=>b.addEventListener('click',()=>setTestTab(b.dataset.testTab)));
+g('icus').onclick=runCustom;
+function refreshEditor(){editorErrorLine=null;gut();highlightEditor();if(cur)store.set('jlab_code_'+cur.id,g('ed').value);updateSuggestions()}
+let suggestionItems=[],suggestionIndex=0,suggestionTokenStart=-1,suggestionTokenEnd=-1,suggestionPrefix='',suggestionForced=false;
+function updateEditorStatus(msg){const el=g('editorStatus');if(el)el.textContent=msg}
+function closeSuggestions(){const box=g('edSuggest');if(!box)return;box.hidden=true;box.innerHTML='';suggestionItems=[];suggestionIndex=0;suggestionTokenStart=-1;suggestionTokenEnd=-1;suggestionForced=false;g('ed').setAttribute('aria-expanded','false');g('ed').removeAttribute('aria-activedescendant')}
+function codeIdentifiers(src){const clean=src.replace(/\/\*[\s\S]*?\*\/|\/\/[^\n]*|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'/g,' ');return [...new Set((clean.match(/[A-Za-z_$][\w$]*/g)||[]))]}
+function getSuggestions(prefix,src){
+ // Deliberately learn completions only from identifiers already typed in this
+ // problem's editor. No preset Java keyword, class, method or library catalog.
+ const p=prefix.toLowerCase();
+ return codeIdentifiers(src)
+  .filter(name=>name.toLowerCase().startsWith(p)&&name.toLowerCase()!==p)
+  .slice(0,10)
+  .map(name=>({name,kind:'in code'}));
+}
+function positionSuggestionBox(start){
+ const t=g('ed'),box=g('edSuggest'),cs=getComputedStyle(t),lineStart=t.value.lastIndexOf('\n',start-1)+1,lineText=t.value.slice(lineStart,start),lineNo=t.value.slice(0,start).split('\n').length-1;
+ const canvas=positionSuggestionBox.canvas||(positionSuggestionBox.canvas=document.createElement('canvas')),ctx=canvas.getContext('2d');ctx.font=cs.font;
+ const padL=parseFloat(cs.paddingLeft)||10,padT=parseFloat(cs.paddingTop)||12,lineH=parseFloat(cs.lineHeight)||22;
+ let x=padL+ctx.measureText(lineText).width-t.scrollLeft;
+ const maxLeft=Math.max(4,box.parentElement.clientWidth-(box.offsetWidth||292)-4);
+ x=Math.max(4,Math.min(x,maxLeft));
+ let y=padT+lineNo*lineH-t.scrollTop+lineH+3;
+ box.style.left=x+'px';box.style.top=Math.max(4,y)+'px';
+ const h=box.offsetHeight||180;if(y+h>box.parentElement.clientHeight-4)y=Math.max(4,padT+lineNo*lineH-t.scrollTop-h-3);
+ box.style.top=y+'px';
+}
+function renderSuggestions(items,start,prefix,forced=false,tokenEnd=start+prefix.length){
+ const box=g('edSuggest');suggestionItems=items;suggestionIndex=0;suggestionTokenStart=start;suggestionTokenEnd=tokenEnd;suggestionPrefix=prefix;suggestionForced=forced;
+ if(!items.length){closeSuggestions();return}
+ box.innerHTML='<div class="suggest-head">Used in this code <span style="float:right;text-transform:none;letter-spacing:0">↑ ↓ navigate · Tab accept</span></div>'+items.map((x,i)=>'<button type="button" id="ed-suggestion-'+i+'" class="suggest-item'+(i===0?' active':'')+'" role="option" aria-selected="'+(i===0?'true':'false')+'" data-suggest-index="'+i+'"><span class="suggest-name">'+esc(x.name)+'</span><span class="suggest-kind">'+esc(x.kind)+'</span></button>').join('');
+ box.hidden=false;g('ed').setAttribute('aria-expanded','true');g('ed').setAttribute('aria-activedescendant','ed-suggestion-0');positionSuggestionBox(g('ed').selectionStart);
+ box.querySelectorAll('[data-suggest-index]').forEach(row=>{
+  row.addEventListener('mouseenter',()=>setSuggestionIndex(Number(row.dataset.suggestIndex)));
+  row.addEventListener('mousedown',e=>{e.preventDefault();acceptSuggestion(Number(row.dataset.suggestIndex))});
+ });
+ updateEditorStatus('↑ ↓ navigate · PgUp / PgDn jump · Tab / Enter accept');
+}
+function setSuggestionIndex(i){
+ if(!suggestionItems.length)return;
+ suggestionIndex=(i+suggestionItems.length)%suggestionItems.length;
+ const box=g('edSuggest');
+ box.querySelectorAll('.suggest-item').forEach((row,n)=>{
+  const active=n===suggestionIndex;
+  row.classList.toggle('active',active);
+  row.setAttribute('aria-selected',String(active));
+ });
+ const active=box.querySelector('.suggest-item.active');
+ if(active){
+  const rowTop=active.offsetTop-box.scrollTop, rowBottom=rowTop+active.offsetHeight;
+  if(rowTop<0)box.scrollTop=active.offsetTop;
+  else if(rowBottom>box.clientHeight)box.scrollTop=active.offsetTop+active.offsetHeight-box.clientHeight;
+ }
+ g('ed').setAttribute('aria-activedescendant',active?'ed-suggestion-'+suggestionIndex:'');
+}
+function acceptSuggestion(i=suggestionIndex){const item=suggestionItems[i];if(!item)return;const t=g('ed'),start=suggestionTokenStart,end=Math.max(start,suggestionTokenEnd);if(start<0)return;const value=item.name;t.setRangeText(value,start,end,'end');closeSuggestions();t.focus();refreshEditor();updateEditorStatus('Inserted '+value);}
+function updateSuggestions(force=false){
+ const t=g('ed');if(document.activeElement!==t){if(!force)closeSuggestions();return}
+ const start=t.selectionStart,end=t.selectionEnd,src=t.value;
+ if(start!==end){closeSuggestions();return}
+ if(editorLexicalState(src,start)!=='normal'){closeSuggestions();updateEditorStatus('Autocomplete: words already used in this code · clipboard off');return}
+ const before=src.slice(0,start),m=before.match(/[A-Za-z_$][\w$]*$/);
+ if(!m){
+  if(force){const items=getSuggestions('',src);renderSuggestions(items,start,'',true,start);return}
+  closeSuggestions();updateEditorStatus('Autocomplete: words already used in this code · clipboard off');return;
+ }
+ const prefix=m[0],tokenStart=start-prefix.length,rest=src.slice(start).match(/^[A-Za-z_$][\w$]*/),tokenEnd=start+(rest?rest[0].length:0);
+ const items=getSuggestions(prefix,src);
+ if(!items.length){closeSuggestions();updateEditorStatus('Autocomplete: words already used in this code · clipboard off');return}
+ renderSuggestions(items,tokenStart,prefix,force,tokenEnd);
+}
+function replaceEditorRange(text,start,end,caret){const t=g('ed');t.setRangeText(text,start,end,'select');const pos=caret==null?start+text.length:caret;t.setSelectionRange(pos,pos);refreshEditor()}
+function editorLineBounds(src,start,end){
+ const first=start<=0?0:src.lastIndexOf('\n',start-1)+1;
+ const probe=end>start&&src[end-1]==='\n'?end-1:end;
+ const lastStart=probe<=0?0:src.lastIndexOf('\n',probe-1)+1;
+ const nl=src.indexOf('\n',lastStart);
+ return {start:first,end:nl<0?src.length:nl+1};
+}
+function applyEditorDocument(next,selectionStart,selectionEnd=selectionStart){
+ const t=g('ed'),max=next.length;
+ closeSuggestions();
+ t.setRangeText(next,0,t.value.length,'end');
+ const a=Math.max(0,Math.min(max,selectionStart)),b=Math.max(a,Math.min(max,selectionEnd));
+ t.setSelectionRange(a,b);refreshEditor();t.focus();
+}
+function selectedLineBlock(src,start,end){const r=editorLineBounds(src,start,end);return {...r,block:src.slice(r.start,r.end),relativeStart:start-r.start,relativeEnd:end-r.start};}
+function editorCommentLines(){
+ const t=g('ed'),src=t.value,r=selectedLineBlock(src,t.selectionStart,t.selectionEnd);
+ let lines=r.block.split('\n'),trailing=lines.at(-1)==='';if(trailing)lines.pop();
+ const meaningful=lines.filter(line=>line.trim());
+ const remove=meaningful.length>0&&meaningful.every(line=>/^\s*\/\//.test(line));
+ lines=lines.map(line=>{if(!line.trim())return line;if(remove)return line.replace(/^(\s*)\/\/ ?/,'$1');return line.replace(/^(\s*)/,'$1// ')});
+ const nextBlock=lines.join('\n')+(trailing?'\n':'');
+ applyEditorDocument(src.slice(0,r.start)+nextBlock+src.slice(r.end),r.start,r.start+nextBlock.length);
+ updateEditorStatus(remove?'Line comment removed':'Line comment added');
+}
+function editorMoveLines(direction,duplicate=false){
+ const t=g('ed'),src=t.value,r=selectedLineBlock(src,t.selectionStart,t.selectionEnd);
+ const block=r.block;if(!block)return;
+ let next=src,newStart=r.start,dupStart=-1;
+ if(duplicate){
+  if(direction<0){const insert=block.endsWith('\n')?block:block+'\n';next=src.slice(0,r.start)+insert+src.slice(r.start);dupStart=r.start;}
+  else{const insert=block.endsWith('\n')?block:'\n'+block;dupStart=r.end+(block.endsWith('\n')?0:1);next=src.slice(0,r.end)+insert+src.slice(r.end);}
+  const a=dupStart+Math.max(0,r.relativeStart),b=dupStart+Math.max(0,r.relativeEnd);
+  applyEditorDocument(next,a,b);updateEditorStatus('Line duplicated');return;
+ }
+ if(direction<0){
+  if(r.start===0)return;
+  const prevStart=src.lastIndexOf('\n',r.start-2)+1,prev=src.slice(prevStart,r.start);
+  const currentTail=block.endsWith('\n'),currentText=currentTail?block.slice(0,-1):block,prevText=prev.endsWith('\n')?prev.slice(0,-1):prev;
+  const combined=currentText+'\n'+prevText+(currentTail?'\n':'');
+  next=src.slice(0,prevStart)+combined+src.slice(r.end);newStart=prevStart;
+ }else{
+  if(r.end>=src.length)return;
+  const nl=src.indexOf('\n',r.end),nextEnd=nl<0?src.length:nl+1,nextBlock=src.slice(r.end,nextEnd);
+  const nextTail=nextBlock.endsWith('\n'),nextText=nextTail?nextBlock.slice(0,-1):nextBlock,currentText=block.endsWith('\n')?block.slice(0,-1):block;
+  const combined=nextText+'\n'+currentText+(nextTail?'\n':'');
+  next=src.slice(0,r.start)+combined+src.slice(nextEnd);newStart=r.start+nextText.length+1;
+ }
+ const a=newStart+Math.max(0,r.relativeStart),b=newStart+Math.max(0,r.relativeEnd);
+ applyEditorDocument(next,a,b);updateEditorStatus('Line moved');
+}
+function editorDeleteLines(){
+ const t=g('ed'),src=t.value,r=selectedLineBlock(src,t.selectionStart,t.selectionEnd);
+ let from=r.start,to=r.end;if(to===src.length&&from>0)from--;
+ const next=src.slice(0,from)+src.slice(to);applyEditorDocument(next,from);updateEditorStatus('Line deleted');
+}
+function editorIndentLines(direction){
+ const t=g('ed'),src=t.value,r=selectedLineBlock(src,t.selectionStart,t.selectionEnd);
+ let lines=r.block.split('\n'),trailing=lines.at(-1)==='';if(trailing)lines.pop();
+ const mapped=lines.map(line=>direction>0?'    '+line:line.startsWith('\t')?line.slice(1):line.replace(/^ {1,4}/,''));
+ const nextBlock=mapped.join('\n')+(trailing?'\n':'');
+ const offsetShift=rel=>{
+  const before=r.block.slice(0,Math.max(0,rel));
+  const affected=Math.min(lines.length,1+(before.match(/\n/g)||[]).length);
+  if(direction>0)return affected*4;
+  return lines.slice(0,affected).reduce((n,line)=>n+(line.startsWith('\t')?1:(line.match(/^ {1,4}/)||[''])[0].length),0);
+ };
+ const a=r.start+Math.max(0,r.relativeStart)+offsetShift(r.relativeStart),b=r.start+Math.max(0,r.relativeEnd)+offsetShift(r.relativeEnd);
+ applyEditorDocument(src.slice(0,r.start)+nextBlock+src.slice(r.end),a,b);
+ updateEditorStatus(direction>0?'Lines indented':'Lines outdented');
+}
+function handleVsCodeShortcut(e,src,start,end){
+ const mod=e.ctrlKey||e.metaKey,key=e.key.toLowerCase();
+ if(mod&&!e.altKey&&!e.shiftKey&&(key==='/'||e.code==='Slash')){e.preventDefault();e.stopPropagation();editorCommentLines();return true}
+ if(e.altKey&&!mod&&(e.key==='ArrowUp'||e.key==='ArrowDown')){e.preventDefault();e.stopPropagation();editorMoveLines(e.key==='ArrowUp'?-1:1,e.shiftKey);return true}
+ if(mod&&e.shiftKey&&!e.altKey&&key==='k'){e.preventDefault();e.stopPropagation();editorDeleteLines();return true}
+ if(mod&&!e.shiftKey&&!e.altKey&&(e.key===']'||e.key==='[')){e.preventDefault();e.stopPropagation();editorIndentLines(e.key===']'?1:-1);return true}
+ return false;
+}
+function editorLexicalState(src,pos){let state='normal',escape=false;for(let i=0;i<pos;i++){const c=src[i],n=src[i+1];if(state==='line'){if(c==='\n')state='normal';continue}if(state==='block'){if(c==='*'&&n==='/'){state='normal';i++}continue}if(state==='string'||state==='char'){if(escape){escape=false;continue}if(c==='\\'){escape=true;continue}if((state==='string'&&c==='"')||(state==='char'&&c==="'"))state='normal';continue}if(c==='/'&&n==='/'){state='line';i++;continue}if(c==='/'&&n==='*'){state='block';i++;continue}if(c==='"')state='string';else if(c==="'")state='char'}return state}
+function editorIndent(src,pos){const ls=src.lastIndexOf('\n',pos-1)+1;const line=src.slice(ls,pos);return (line.match(/^\s*/) || [''])[0]}
+g('ed').addEventListener('input',refreshEditor);
+g('ed').addEventListener('scroll',syncEditorScroll);
+g('ed').addEventListener('keydown',e=>{
+ const t=e.target,src=t.value,start=t.selectionStart,end=t.selectionEnd,selected=start!==end,box=g('edSuggest'),hasSuggestions=!box.hidden&&suggestionItems.length>0;
+ if(handleVsCodeShortcut(e,src,start,end))return;
+ if((e.ctrlKey||e.metaKey)&&['c','x','v'].includes(e.key.toLowerCase())||e.shiftKey&&e.key==='Insert'||e.ctrlKey&&e.key==='Insert'){e.preventDefault();updateEditorStatus('Copy / paste blocked');return}
+ if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();closeSuggestions();runAll(false);return}
+ if((e.ctrlKey||e.metaKey)&&e.code==='Space'){e.preventDefault();updateSuggestions(true);return}
+ if(hasSuggestions&&(e.key==='ArrowDown'||e.key==='ArrowUp')){e.preventDefault();e.stopPropagation();setSuggestionIndex(suggestionIndex+(e.key==='ArrowDown'?1:-1));return}
+ if(hasSuggestions&&(e.key==='PageDown'||e.key==='PageUp')){e.preventDefault();e.stopPropagation();setSuggestionIndex(suggestionIndex+(e.key==='PageDown'?5:-5));return}
+ if(hasSuggestions&&e.key==='Home'){e.preventDefault();e.stopPropagation();setSuggestionIndex(0);return}
+ if(hasSuggestions&&e.key==='End'){e.preventDefault();e.stopPropagation();setSuggestionIndex(suggestionItems.length-1);return}
+ if(hasSuggestions&&(e.key==='Tab'||e.key==='Enter')){e.preventDefault();e.stopPropagation();acceptSuggestion();return}
+ if(hasSuggestions&&e.key==='Escape'){e.preventDefault();e.stopPropagation();closeSuggestions();updateEditorStatus('Autocomplete dismissed');return}
+ if(e.key==='Tab'){e.preventDefault();replaceEditorRange('    ',start,end,start+4);return}
+ if(e.key==='Backspace'&&start===end){const pairs={'{':'}','(':')','[':']','"':'"',"'":"'"};const before=src[start-1],after=src[start];if(pairs[before]===after){e.preventDefault();replaceEditorRange('',start-1,start+1,start-1);return}}
+ if(e.key==='Enter'){
+  e.preventDefault();const indent=editorIndent(src,start),before=src[start-1]||'',after=src[end]||'';
+  if(start===end&&before==='{'&&after==='}'){
+   const text='\n'+indent+'    \n'+indent;replaceEditorRange(text,start,end,start+1+indent.length+4);return;
+  }
+  let extra='';if(before==='{'||before==='['||before==='(')extra='    ';
+  if(after==='}'||after===']'||after===')'){
+   const text='\n'+indent+extra+'\n'+indent;replaceEditorRange(text,start,end,start+1+indent.length+extra.length);return;
+  }
+  replaceEditorRange('\n'+indent+extra,start,end,start+1+indent.length+extra.length);return;
+ }
+ const state=editorLexicalState(src,start),openers={'{':'}','(':')','[':']','"':'"',"'":"'"};
+ if(openers[e.key]&&state==='normal'){
+  if(e.key==='"'||e.key==="'"){
+   if(selected){e.preventDefault();const picked=src.slice(start,end);replaceEditorRange(e.key+picked+e.key,start,end,start+1+picked.length);return}
+   if(src[start]===e.key){e.preventDefault();t.setSelectionRange(start+1,start+1);return}
+   e.preventDefault();replaceEditorRange(e.key+e.key,start,end,start+1);return;
+  }
+  if(selected){e.preventDefault();const picked=src.slice(start,end);replaceEditorRange(e.key+picked+openers[e.key],start,end,start+1+picked.length);return}
+  e.preventDefault();replaceEditorRange(e.key+openers[e.key],start,end,start+1);return;
+ }
+ if(((e.key==='}'||e.key===')'||e.key===']')&&state==='normal'&&src[start]===e.key)||((e.key==='"'&&state==='string'&&src[start]==='"')||(e.key==="'"&&state==='char'&&src[start]==="'"))){e.preventDefault();t.setSelectionRange(start+1,start+1)}
+});
+/* Fallback for mobile keyboards that dispatch beforeinput without a usable keydown. */
+g('ed').addEventListener('beforeinput',e=>{
+ if(['insertFromPaste','insertFromDrop','deleteByCut'].includes(e.inputType)){e.preventDefault();updateEditorStatus('Copy / paste blocked');return}
+ if(e.inputType!=='insertText'||!e.data||e.data.length!==1)return;
+ const t=e.target,src=t.value,start=t.selectionStart,end=t.selectionEnd,selected=start!==end,key=e.data,state=editorLexicalState(src,start);
+ const pairs={'{':'}','(':')','[':']','"':'"',"'":"'"};
+ if(pairs[key]&&state==='normal'){
+  e.preventDefault();const picked=selected?src.slice(start,end):'';replaceEditorRange(key+picked+pairs[key],start,end,start+1+picked.length);return;
+ }
+ if(((key==='}'||key===')'||key===']')&&state==='normal'&&src[start]===key)||((key==='"'&&state==='string'&&src[start]==='"')||(key==="'"&&state==='char'&&src[start]==="'"))){
+  e.preventDefault();t.setSelectionRange(start+1,start+1);
+ }
+});
+/* Keep the visible syntax layer and suggestions in sync with caret movement.
+   Do not rebuild the list on ArrowUp/ArrowDown keyup: doing so reset the active
+   row to item 1 immediately after each keydown and made lower suggestions unreachable. */
+g('ed').addEventListener('keyup',e=>{
+ highlightEditor();
+ if(!g('edSuggest').hidden && ['ArrowUp','ArrowDown','PageUp','PageDown','Home','End','Enter','Tab','Escape'].includes(e.key))return;
+ updateSuggestions();
+});
+['click','mouseup','select'].forEach(type=>g('ed').addEventListener(type,()=>{highlightEditor();updateSuggestions()}));
+/* This is a typing-practice editor: clipboard transfer is intentionally disabled. */
+['copy','cut','paste'].forEach(type=>g('ed').addEventListener(type,e=>{e.preventDefault();updateEditorStatus('Copy / paste blocked')}));
+g('ed').addEventListener('contextmenu',e=>{e.preventDefault();updateEditorStatus('Clipboard actions blocked')});
+g('ed').addEventListener('dragover',e=>e.preventDefault());
+g('ed').addEventListener('drop',e=>{e.preventDefault();updateEditorStatus('Code drop blocked')});
+
+/* Drag handles: resize the description/editor split and the editor/results split. */
+function attachSplitter(el,axis){let active=false;el.addEventListener('pointerdown',e=>{if(!window.matchMedia('(min-width: 901px)').matches)return;active=true;el.classList.add('dragging');el.setPointerCapture?.(e.pointerId);e.preventDefault();});el.addEventListener('pointermove',e=>{if(!active)return;const body=g('idebody'),right=g('rightpane');if(axis==='x'){const r=body.getBoundingClientRect();const x=Math.max(280,Math.min(r.width-390,e.clientX-r.left));body.style.gridTemplateColumns=x+'px 6px minmax(0,1fr)';}else{const r=right.getBoundingClientRect();const y=Math.max(190,Math.min(r.height-170,e.clientY-r.top));right.style.gridTemplateRows=y+'px 6px minmax(160px,1fr)';}});const stop=()=>{active=false;el.classList.remove('dragging')};el.addEventListener('pointerup',stop);el.addEventListener('pointercancel',stop);el.addEventListener('keydown',e=>{const step=e.shiftKey?50:20;if(axis==='x'&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){const cols=getComputedStyle(g('idebody')).gridTemplateColumns.split(' ');let w=parseFloat(cols[0])||g('idebody').clientWidth*.35;w+=e.key==='ArrowRight'?step:-step;w=Math.max(280,Math.min(g('idebody').clientWidth-390,w));g('idebody').style.gridTemplateColumns=w+'px 6px minmax(0,1fr)';e.preventDefault()}else if(axis==='y'&&(e.key==='ArrowUp'||e.key==='ArrowDown')){const rows=getComputedStyle(g('rightpane')).gridTemplateRows.split(' ');let h=parseFloat(rows[0])||g('rightpane').clientHeight*.58;h+=e.key==='ArrowDown'?step:-step;h=Math.max(190,Math.min(g('rightpane').clientHeight-170,h));g('rightpane').style.gridTemplateRows=h+'px 6px minmax(160px,1fr)';e.preventDefault()}});}
+attachSplitter(g('splitV'),'x');attachSplitter(g('splitH'),'y');
+addEventListener('keydown',e=>{
+ if(g('ide').hidden||e.key!=='Escape')return;
+ if(!g('editorInstructions').hidden){setEditorInstructions(false);g('editorHelp').focus();return;}
+ closeP();
+});
 grid();
 
 })();
