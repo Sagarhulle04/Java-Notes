@@ -102,6 +102,10 @@ button:disabled{opacity:.4;cursor:default;transform:none}
 .msg{padding:8px 12px;border-radius:10px;border-left:4px solid var(--b);background:#0b2a35;height:72px;overflow:hidden;font-size:15px;line-height:1.45}
 .msg.er{border-color:#f87171;background:#2f1218}
 .rot{display:none;color:var(--mut);font-size:13px}
+.ctl select{background:var(--panel);color:var(--txt);border:1px solid var(--line);border-radius:999px;padding:6px 10px;font:13px "Segoe UI",sans-serif}
+.msg.sp:before{content:"🔊 ";animation:sp 1s ease-in-out infinite}
+@keyframes sp{50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){.msg.sp:before{animation:none}}
 /* lab */
 .pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px;margin-top:12px}
 .pc{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:12px;background:#0a0f1f;padding:10px 12px}
@@ -284,7 +288,7 @@ pre.io{margin:4px 0 8px;padding:8px 12px;background:#161b27;border:1px solid #23
 <g id="tg2"></g><circle id="dot" r="6" cx="0" cy="0" opacity="0"/></svg></div></div>
 <div class="mfoot" id="mfoot">
 <div class="legend"><span><i class="d"></i>current position</span><span><i></i>path already taken</span><span><i class="r"></i>not found here, go to parent</span></div>
-<div class="ctl"><button id="bp" type="button">◀ Prev</button><button id="bn" type="button">Next ▶</button><button id="ba" type="button">▶ Auto play</button><button id="br" type="button" class="rs">⟲ Reset</button><span class="cnt" id="cnt"></span></div>
+<div class="ctl"><button id="bp" type="button">◀ Prev</button><button id="bn" type="button">Next ▶</button><button id="ba" type="button">▶ Auto play with voice</button><button id="br" type="button" class="rs">⟲ Reset</button><button id="bv" type="button" class="xb">🔊 Voice on</button><select id="bs" aria-label="Voice speed"><option value="0.85">Slow voice</option><option value="1" selected>Normal voice</option><option value="1.2">Fast voice</option></select><span class="cnt" id="cnt"></span></div>
 <div class="msg" id="msg"></div><div class="rot" id="rot"></div>
 </div></div></div>
 <div class="modal ide" id="ide" hidden role="dialog" aria-modal="true" aria-label="Coding problem">
@@ -505,12 +509,11 @@ function info(n){
  $('msg').textContent=r.m;$('msg').className='msg'+((r.ms||r.err)?' er':'');
  $('cnt').textContent='Step '+(n+1)+' of '+ST().length;
  $('bp').disabled=n<0;$('bn').disabled=n>=ST().length-1;
- if(n>=ST().length-1)stopAuto();
+
 }
-function go(n,animate){cancel();const fwd=n>si;si=n;if(n<0)prevV={};
+function go(n,animate,cb){cancel();const fwd=n>si;si=n;if(n<0)prevV={};
  const use=animate&&fwd&&si>=1&&!REDUCE&&ST()[si][0]!==ST()[si-1][0];
- paint(si,use,()=>info(n));}
-function stopAuto(){if(tm){clearInterval(tm);tm=null;}$('ba').textContent='▶ Auto play';}
+ paint(si,use,()=>{info(n);if(cb)cb()});}
 function fit(){
  const aw=Math.min(innerWidth-24,1400)-6,ah=innerHeight-24-$('mhead').offsetHeight-$('mfoot').offsetHeight-22;
  sc=Math.max(.2,Math.min(aw/W,ah/H,1.2));cv.style.transform='scale('+sc+')';
@@ -524,11 +527,34 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b)
 $('mx').onclick=closeM;
 $('modal').onclick=e=>{if(e.target===$('modal'))closeM();};
 addEventListener('keydown',e=>{if($('modal').hidden)return;if(e.key==='Escape')closeM();else if(e.key==='ArrowRight')$('bn').click();else if(e.key==='ArrowLeft')$('bp').click();});
-$('bn').onclick=()=>{if(si<ST().length-1)go(si+1,true);};
-$('bp').onclick=()=>{stopAuto();if(si>=0)go(si-1,false);};
-$('br').onclick=()=>{stopAuto();go(-1,false);};
-$('ba').onclick=()=>{if(tm){stopAuto();return;}if(si>=ST().length-1)go(-1,false);$('ba').textContent='⏸ Pause';go(si+1,true);
- tm=setInterval(()=>{if(si<ST().length-1)go(si+1,true);else stopAuto();},2100);};
+/* ===== voice narration ===== */
+const SS=window.speechSynthesis,CANSPEAK=!!SS&&typeof SpeechSynthesisUtterance!='undefined';
+let voiceOn=true,rate=1,playing=false,aTm=null,VC=null,curU=null;
+try{if(localStorage.getItem('anim_voice')==='0')voiceOn=false;}catch(e){}
+function pickVoice(){const v=SS.getVoices();VC=v.find(x=>/en[-_]IN/i.test(x.lang))||v.find(x=>/en[-_]GB/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null}
+if(CANSPEAK){pickVoice();SS.onvoiceschanged=pickVoice}
+const clean=t=>t.replace(/⏎/g,' enter ').replace(/→/g,' points to ').replace(/>=/g,' is greater than or equal to ').replace(/<=/g,' is less than or equal to ').replace(/([A-Za-z_])\.([A-Za-z_])/g,'$1 dot $2').replace(/\+\+/g,' plus plus ').replace(/\s=\s/g,' equals ').replace(/[(){};"`\[\]]/g,' ').replace(/\s+/g,' ');
+function speak(text,cb){
+ if(!CANSPEAK||!voiceOn){if(cb)cb(false);return}
+ SS.cancel();const u=new SpeechSynthesisUtterance(clean(text));curU=u;u.rate=rate;if(VC){u.voice=VC;u.lang=VC.lang}
+ let fin=false;const f=()=>{if(fin)return;fin=true;$('msg').classList.remove('sp');if(cb)cb(true)};
+ u.onend=f;u.onerror=f;$('msg').classList.add('sp');SS.speak(u);
+ setTimeout(f,Math.max(5000,text.length*120/rate+3000))}
+function narr(n){const s=ST()[n];const pre=n===0?'First, ':s[3]?'Notice this. ':['Now, ','Next, ','Then, ','After that, '][n%4];return pre+s[1]}
+function intro(){const p=PROGS[pi];return 'Let us trace this program step by step. '+p.t+'. '+p.d+' Every program starts from the main method. Watch the glowing dot: it shows which line Java is running. The boxes on the right show the stack and the heap memory.'}
+function stopAuto(){playing=false;clearTimeout(aTm);if(CANSPEAK)SS.cancel();$('msg').classList.remove('sp');$('ba').textContent='▶ Auto play with voice'}
+function playStep(){
+ if(!playing)return;const last=ST().length-1;
+ if(si>=last){speak('That is the complete flow of the program. Press Reset to watch it again, or use Previous and Next to go step by step.',()=>{aTm=setTimeout(stopAuto,300)});return}
+ go(si+1,true,()=>{if(!playing)return;speak(narr(si),()=>{if(!playing)return;aTm=setTimeout(playStep,voiceOn&&CANSPEAK?600:Math.max(1700,ST()[si][1].length*45))})})}
+$('bn').onclick=()=>{stopAuto();if(si<ST().length-1)go(si+1,true,()=>speak(narr(si)))};
+$('bp').onclick=()=>{stopAuto();if(si>=0)go(si-1,false,()=>{if(si>=0)speak(narr(si))})};
+$('br').onclick=()=>{stopAuto();go(-1,false)};
+$('ba').onclick=()=>{if(playing){stopAuto();return}if(si>=ST().length-1)go(-1,false);playing=true;$('ba').textContent='⏸ Pause';
+ if(si<0)speak(intro(),()=>{if(playing)aTm=setTimeout(playStep,500)});else playStep()};
+const bv=$('bv'),bs=$('bs');
+if(!CANSPEAK){bv.style.display='none';bs.style.display='none'}
+else{bv.textContent=voiceOn?'🔊 Voice on':'🔇 Voice off';bv.onclick=()=>{voiceOn=!voiceOn;bv.textContent=voiceOn?'🔊 Voice on':'🔇 Voice off';if(!voiceOn)SS.cancel();try{localStorage.setItem('anim_voice',voiceOn?'1':'0')}catch(e){}};bs.onchange=()=>{rate=+bs.value}}
 let rt;addEventListener('resize',()=>{if($('modal').hidden)return;clearTimeout(rt);rt=setTimeout(()=>{cancel();fit();paint(si,false,()=>info(si));},120);});
 
 /* interview questions */
