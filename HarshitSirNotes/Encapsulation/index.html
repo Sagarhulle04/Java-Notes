@@ -231,6 +231,7 @@ button:disabled{opacity:.4;cursor:default;transform:none}
 #ide .rh{display:flex;justify-content:space-between;gap:8px;font-size:13px}
 #ide .rc.p .st{color:#62d6a1}#ide .rc.f .st{color:#f08a8a}
 #ide .rl{font-size:11px;color:#999;margin-top:7px}
+#ide .console-output{color:#a7f3c0;background:#101713;border-color:#284334}#ide .console-empty{color:#8b929c;font-style:italic}
 #ide .rl.er{color:#fca5a5;font:13px Consolas,monospace;white-space:pre-wrap}
 #ide .diagnostic{margin-top:10px;border:1px solid #5a3434;border-radius:8px;overflow:hidden;background:#151313}
 #ide .diagnostic .diag-head{display:flex;align-items:center;gap:8px;padding:8px 11px;background:#251717;color:#ff9b9b;font-size:12px;font-weight:800;letter-spacing:.03em;text-transform:uppercase}
@@ -534,7 +535,7 @@ for (int i = 0; i &lt; emp.length; i++) {            // loop 2: output
 
 <h2 id="lab">12. Coding practice lab: 10 problems with a built-in Java runner</h2>
 <div class="card rv"><p>Open a problem to get a LeetCode-style coding workspace. Only the <code>Main</code> class and <code>main()</code> method scaffold are provided; write the required classes, methods and logic yourself. Press <b>Run</b> for sample tests and <b>Submit</b> for hidden tests. Your code is saved in this browser.</p>
-<p class="note"><b>Note:</b> the built-in Java learning runner supports the features used in these exercises, including classes, constructors, <code>this</code>, <code>Scanner</code>, <code>printf</code>, strings, arrays and loops. It is not a full <code>javac</code> compiler.</p>
+<p class="note"><b>Real Java execution:</b> Run and Submit compile and execute your code using <b>Judge0 CE + OpenJDK 17</b>. <code>System.out.println()</code> output, real compiler diagnostics and runtime exceptions appear in the Results panel. An internet connection is required; code and test input are sent to the configured Judge0 execution service. For production use, configure your own self-hosted Judge0 endpoint.</p>
 <div class="pgrid" id="pgrid"></div></div>
 </div>
 
@@ -585,7 +586,7 @@ for (int i = 0; i &lt; emp.length; i++) {            // loop 2: output
         <div class="edtop">
           <span class="langlabel"><span style="color:#f0a14a">‹›</span> Java <span class="chev">⌄</span></span>
           <div class="editor-tools">
-            <span class="editor-status" id="editorStatus" aria-live="polite">Autocomplete ready · clipboard disabled</span>
+            <span class="editor-status" id="editorStatus" aria-live="polite">Type to get Java suggestions · Ctrl+Space for all matches</span>
             <button type="button" id="editorHelp" aria-controls="editorInstructions" aria-expanded="false">Instructions</button>
             <button type="button" id="resetEditor" title="Reset editor" aria-label="Reset editor">↻</button>
           </div>
@@ -632,7 +633,7 @@ for (int i = 0; i &lt; emp.length; i++) {            // loop 2: output
             </section>
             <section class="editor-practice-note">
               <h4>Practice mode</h4>
-              <p>Copy, cut, paste, and drag-and-drop code are disabled so you can practise typing. Autocomplete only suggests identifiers already present in your current code.</p>
+              <p>Copy, cut, paste, and drag-and-drop code are disabled so you can practise typing. Suggestions appear while you type Java keywords, common JDK names and identifiers already used in your code. Moving the cursor alone does not open suggestions. Ctrl + Z undoes; Ctrl + Y or Ctrl + Shift + Z redoes.</p>
             </section>
           </div>
         </aside>
@@ -959,259 +960,95 @@ const els=document.querySelectorAll('.rv');
 if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.06});els.forEach(e=>io.observe(e));}else els.forEach(e=>e.classList.add('in'));
 
 (()=>{
-/* Mini Java interpreter: classes, inheritance, constructors, Scanner, printf, strings, arrays, loops */
-const JI=(()=>{
-class Dbl{constructor(v){this.v=v}}
-class JErr extends Error{constructor(message,line=1){super(message);this.name='JErr';this.line=line}}
-class Exit extends Error{}
-const isD=x=>x instanceof Dbl,num=x=>isD(x)?x.v:x,err=m=>{throw new JErr(m)};
-const fmtD=v=>{if(!isFinite(v))return isNaN(v)?'NaN':v>0?'Infinity':'-Infinity';if(Number.isInteger(v)&&Math.abs(v)<1e7)return v.toFixed(1);return String(v);};
-function lex(src){const t=[],P=['==','!=','<=','>=','&&','||','++','--','+=','-=','*=','/=','%=','->'];let i=0;const n=src.length;
- while(i<n){const c=src[i];
-  if(/\s/.test(c)){i++;continue}
-  if(src.startsWith('//',i)){while(i<n&&src[i]!='\n')i++;continue}
-  if(src.startsWith('/*',i)){const j=src.indexOf('*/',i+2);i=j<0?n:j+2;continue}
-  if(/[A-Za-z_$]/.test(c)){let j=i;while(j<n&&/[\w$]/.test(src[j]))j++;t.push({k:'id',v:src.slice(i,j),at:i});i=j;continue}
-  if(/\d/.test(c)||c=='.'&&/\d/.test(src[i+1]||'')){let j=i;while(j<n&&/[\d.]/.test(src[j]))j++;const s=src.slice(i,j),sf=src[j]||'';if(/[lLfFdD]/.test(sf))j++;t.push({k:'num',v:parseFloat(s),d:s.includes('.')||/[fFdD]/.test(sf),at:i});i=j;continue}
-  if(c=='"'){let j=i+1,s='';while(j<n&&src[j]!='"'){if(src[j]=='\\'){j++;const e=src[j];s+=e=='n'?'\n':e=='t'?'\t':e}else s+=src[j];j++}t.push({k:'str',v:s,at:i});i=j+1;continue}
-  if(c=="'"){let j=i+1,s=src[j];if(s=='\\'){j++;const e=src[j];s=e=='n'?'\n':e=='t'?'\t':e}t.push({k:'chr',v:s,at:i});i=src.indexOf("'",j)+1;continue}
-  const m=P.find(p=>src.startsWith(p,i));if(m){t.push({k:'op',v:m,at:i});i+=m.length;continue}
-  t.push({k:'op',v:c,at:i});i++}
- return t}
-function run(src,inp){
- let out='',steps=0,ip=0,activeLine=1;const MAX=3e6,classes={};
- try{
- const tk=lex(src);let pi=0;
- const lineFor=pos=>src.slice(0,Math.max(0,pos)).split('\n').length;
- const pk=(o=0)=>tk[pi+o]||{k:'eof',v:'',at:src.length},nx=()=>tk[pi++]||{k:'eof',v:'',at:src.length};
- const markToken=()=>{const t=pk();if(t.at!=null)activeLine=lineFor(t.at)};
- const err=m=>{throw new JErr(m,activeLine)};
- const isO=(v,o=0)=>{const t=pk(o);return t.k=='op'&&t.v==v},isI=(v,o=0)=>{const t=pk(o);return t.k=='id'&&t.v==v};
- const eatO=v=>{if(isO(v)){pi++;return true}return false};
- const exO=v=>{if(!eatO(v)){markToken();const prev=pk(-1);if(v===';'&&prev.at!=null)activeLine=lineFor(prev.at);err("syntax error: '"+v+"' expected near '"+pk().v+"'")}};
- const exI=()=>{const t=nx();if(t.k!='id'){if(t.at!=null)activeLine=lineFor(t.at);err("syntax error: identifier expected near '"+t.v+"'")}return t.v};
- const MODS=['public','private','protected','static','final','abstract'],PRIM=['int','double','long','float','short','byte','char'];
- const mods=()=>{const m={};while(pk().k=='id'&&MODS.includes(pk().v))m[nx().v]=1;return m};
- const skipGen=()=>{if(isO('<')){let d=0;do{if(isO('<'))d++;if(isO('>'))d--;pi++}while(d>0&&pk().k!='eof')}};
- const type=()=>{let t=exI();while(eatO('.'))t=exI();skipGen();while(isO('[')&&isO(']',1)){pi+=2;t+='[]'}return t};
- const NOT=['return','new','this','super','throw','if','else','for','while','break','continue','do','case'];
- const isDecl=()=>{const s=pi;if(pk().k!='id'||NOT.includes(pk().v))return false;try{type()}catch(e){pi=s;return false}const ok=pk().k=='id'&&(isO('=',1)||isO(';',1)||isO(',',1)||isO(':',1));pi=s;return ok};
- const args=()=>{exO('(');const a=[];if(!isO(')')){do a.push(expr());while(eatO(','))}exO(')');return a};
- const arrLit=()=>{exO('{');const v=[];if(!isO('}')){do{if(isO('}'))break;v.push(isO('{')?arrLit():expr())}while(eatO(','))}exO('}');return{e:'alit',v}};
- const params=()=>{exO('(');const p=[];if(!isO(')')){do{if(isI('final'))pi++;const t=type();p.push({t,n:exI()})}while(eatO(','))}exO(')');return p};
- const blk=()=>{exO('{');const b=[];while(!isO('}')){if(pk().k=='eof'){markToken();err('syntax error: reached end of file while parsing')}b.push(stmt())}pi++;return{s:'blk',b}};
- const decl=()=>{const t=type(),it=[];do{const n=exI();let ty=t;while(isO('[')&&isO(']',1)){pi+=2;ty+='[]'}let init=null;if(eatO('='))init=isO('{')?arrLit():expr();it.push({n,t:ty,init})}while(eatO(','));return{s:'var',it}};
- function stmt(){const t=pk(),line=t.at!=null?lineFor(t.at):activeLine;activeLine=line;const node=stmtCore();if(node&&!node.line)node.line=line;return node}
- function stmtCore(){
-  if(isO('{'))return blk();if(eatO(';'))return{s:'blk',b:[]};
-  const t=pk();
-  if(t.k=='id')switch(t.v){
-   case 'if':{pi++;exO('(');const c=expr();exO(')');const a=stmt();let b=null;if(isI('else')){pi++;b=stmt()}return{s:'if',c,a,b}}
-   case 'while':{pi++;exO('(');const c=expr();exO(')');return{s:'while',c,b:stmt()}}
-   case 'for':{pi++;exO('(');
-    if(isDecl()){const s0=pi;const ty=type(),n=exI();if(eatO(':')){const it=expr();exO(')');return{s:'each',t:ty,n,it,b:stmt()}}pi=s0}
-    let init=null;if(!isO(';'))init=isDecl()?decl():{s:'ex',e:expr()};exO(';');
-    const c=isO(';')?null:expr();exO(';');const u=[];if(!isO(')')){do u.push(expr());while(eatO(','))}exO(')');return{s:'for',init,c,u,b:stmt()}}
-   case 'return':{pi++;let e=null;if(!isO(';'))e=expr();exO(';');return{s:'ret',e}}
-   case 'break':pi++;exO(';');return{s:'brk'};
-   case 'continue':pi++;exO(';');return{s:'cnt'};
-   case 'final':pi++;return stmt()}
-  if(isDecl()){const d=decl();exO(';');return d}
-  const e=expr();exO(';');return{s:'ex',e}}
- function expr(){const l=tern(),t=pk();if(t.k=='op'&&['=','+=','-=','*=','/=','%='].includes(t.v)){pi++;return{e:'asg',op:t.v,l,r:expr()}}return l}
- function tern(){const c=bin(1);if(eatO('?')){const a=expr();exO(':');return{e:'tern',c,a,b:expr()}}return c}
- const PR={'||':1,'&&':2,'==':3,'!=':3,'<':4,'>':4,'<=':4,'>=':4,'+':5,'-':5,'*':6,'/':6,'%':6};
- function bin(min){let l=un();for(;;){const t=pk(),p=t.k=='op'?PR[t.v]:0;if(!p||p<min)return l;pi++;l={e:'bin',op:t.v,l,r:bin(p+1)}}}
- function un(){const t=pk();
-  if(t.k=='op'){
-   if(t.v=='-'||t.v=='+'||t.v=='!'){pi++;return{e:'un',op:t.v,x:un()}}
-   if(t.v=='++'||t.v=='--'){pi++;return{e:'inc',op:t.v,x:un(),pre:1}}
-   if(t.v=='('&&pk(1).k=='id'&&PRIM.includes(pk(1).v)&&isO(')',2)){const ty=pk(1).v;pi+=3;return{e:'cast',t:ty,x:un()}}}
-  let e=prim();
-  for(;;){
-   if(isO('.')){pi++;const n=exI();e=isO('(')?{e:'call',o:e,n,a:args()}:{e:'mem',o:e,n}}
-   else if(isO('[')){pi++;const i=expr();exO(']');e={e:'idx',o:e,i}}
-   else if(isO('++')||isO('--'))e={e:'inc',op:nx().v,x:e};
-   else return e}}
- function prim(){const t=nx();
-  if(t.k=='num')return{e:'lit',v:t.d?new Dbl(t.v):t.v};
-  if(t.k=='str'||t.k=='chr')return{e:'lit',v:t.v};
-  if(t.k=='op'&&t.v=='('){const e=expr();exO(')');return e}
-  if(t.k=='id'){switch(t.v){
-   case 'true':return{e:'lit',v:true};case 'false':return{e:'lit',v:false};case 'null':return{e:'lit',v:null};
-   case 'this':return isO('(')?{e:'ctor',k:'this',a:args()}:{e:'this'};
-   case 'super':{if(isO('('))return{e:'ctor',k:'super',a:args()};exO('.');const n=exI();return{e:'supc',n,a:args()}}
-   case 'new':{let n=exI();while(eatO('.'))n=exI();skipGen();
-    if(isO('[')){const d=[];let dims=0;while(isO('[')){pi++;dims++;if(!isO(']'))d.push(expr());exO(']')}return{e:'newarr',t:n,d,lit:isO('{')?arrLit():null}}
-    return{e:'new',n,a:args()}}
-   default:return isO('(')?{e:'call',o:null,n:t.v,a:args()}:{e:'name',n:t.v}}}
-  if(t.at!=null)activeLine=lineFor(t.at);err("syntax error near '"+t.v+"'")}
- function parseClass(){const m=mods();if(!isI('class')){markToken();err("syntax error: 'class' expected near '"+pk().v+"'")};pi++;const name=exI();let supN=null;if(isI('extends')){pi++;supN=type()}
-  if(isI('implements')){pi++;do type();while(eatO(','))}
-  const c={name,supN,sup:null,fields:[],methods:[],ctors:[],statics:{},m};exO('{');
-  while(!eatO('}')){if(pk().k=='eof'){markToken();err('syntax error: reached end of file while parsing')};
-   const mm=mods();
-   if(pk().k=='id'&&pk().v==name&&isO('(',1)){pi++;const ps=params();c.ctors.push({params:ps,body:blk().b,m:mm});continue}
-   const ty=type(),n=exI();
-   if(isO('(')){const ps=params();let body=null;if(isO('{'))body=blk().b;else exO(';');c.methods.push({n,t:ty,params:ps,body,m:mm})}
-   else{let nm=n;for(;;){let init=null;if(eatO('='))init=isO('{')?arrLit():expr();c.fields.push({n:nm,t:ty,init,m:mm});if(eatO(','))nm=exI();else break}exO(';')}}
-  classes[name]=c}
- while(pk().k!='eof'){if(isI('import')||isI('package')){while(!eatO(';'))pi++;continue}parseClass()}
- for(const c of Object.values(classes)){if(c.supN&&c.supN!='Object'){c.sup=classes[c.supN];if(!c.sup)err('cannot find symbol: class '+c.supN)}}
- for(const c of Object.values(classes)){let k=c.sup,n=0;while(k){if(k===c)err('cyclic inheritance involving '+c.name);k=k.sup;if(++n>100)break}}
- /* ---------- evaluation ---------- */
- const Sc=p=>({m:new Map(),p}),look=(s,n)=>{for(;s;s=s.p)if(s.m.has(n))return s.m.get(n);return null};
- const coerce=(t,v)=>{if((t=='double'||t=='float'||t=='Double')&&typeof v=='number')return new Dbl(v);if((t=='int'||t=='long'||t=='short'||t=='byte')&&isD(v))err('incompatible types: possible lossy conversion from double to '+t);if(t=='double[]'&&Array.isArray(v))return v.map(x=>coerce('double',x));return v};
- const dflt=t=>/^(int|long|short|byte)$/.test(t)?0:/^(double|float)$/.test(t)?new Dbl(0):t=='boolean'?false:t=='char'?'\0':null;
- const decl_=(s,n,t,v)=>s.m.set(n,{v:coerce(t,v),t});
- const findF=(c,n)=>{for(;c;c=c.sup){const d=c.fields.find(f=>f.n==n&&!f.m.static);if(d)return{c,d}}return null};
- const findS=(c,n)=>{for(;c;c=c.sup)if(Object.prototype.hasOwnProperty.call(c.statics,n))return{o:c.statics};return null};
- const chk=(f,cx,n)=>{if(f.d.m.private&&f.c!==cx.c)err(n+' has private access in '+f.c.name)};
- const sc_=(t,v)=>{const T=x=>x===null?-1:isD(x)?2:typeof x=='number'?1:typeof x=='string'?3:typeof x=='boolean'?4:Array.isArray(x)?5:6;
-  const k=T(v);if(t=='int'||t=='long'||t=='short'||t=='byte')return k==1?3:-9;if(t=='double'||t=='float')return k==2?3:k==1?1:-9;
-  if(t=='String'||t=='char')return k==3||k==-1?3:-9;if(t=='boolean')return k==4?3:-9;if(t.endsWith('[]'))return k==5||k==-1?3:-9;
-  if(k==6){for(let c=v.c,d=0;c;c=c.sup,d++)if(c.name==t)return 3-Math.min(d,2);return t=='Object'?1:-9}return k==-1?2:t=='Object'?1:-9};
- const pick=(list,a)=>{let best=null,bs=-1;for(const x of list){if(x.params.length!=a.length)continue;let s=0;for(let i=0;i<a.length&&s>=0;i++){const q=sc_(x.params[i].t,a[i]);if(q<0)s=-1;else s+=q}if(s>bs){bs=s;best=x}}return best};
- const findM=(c,n,a)=>{for(;c;c=c.sup){const m=pick(c.methods.filter(x=>x.n==n),a);if(m)return{m,c}}return null};
- const str=v=>{if(v===null||v===undefined)return 'null';if(isD(v))return fmtD(v.v);if(Array.isArray(v))return '[array]';if(v.c){const M=findM(v.c,'toString',[]);if(M)return String(runM(M,v,[],{c:M.c}));return v.c.name+'@1b6d3586'}return String(v)};
- const fmt=(f,a)=>{let i=0;return f.replace(/%([-0+, ]*)(\d*)(?:\.(\d+))?([dsfnbcxX%])/g,(m,fl,w,p,c)=>{if(c=='n')return '\n';if(c=='%')return '%';const v=a[i++];let s;
-  if(c=='d'){s=String(Math.trunc(num(v)));if(fl.includes(','))s=s.replace(/\B(?=(\d{3})+(?!\d))/g,',')}
-  else if(c=='f'){s=num(v).toFixed(p===undefined?6:+p);if(fl.includes(','))s=s.replace(/\B(?=(\d{3})+(?!\d))/g,',')}
-  else if(c=='x'||c=='X'){s=Math.trunc(v).toString(16);if(c=='X')s=s.toUpperCase()}else s=str(v);
-  if(fl.includes('+')&&(c=='d'||c=='f')&&num(v)>=0)s='+'+s;
-  if(w){const W=+w;s=fl.includes('-')?s.padEnd(W):fl.includes('0')&&c!='s'?s.padStart(W,'0'):s.padStart(W)}return s})};
- const binop=(op,a,b)=>{
-  if(op=='+'&&(typeof a=='string'||typeof b=='string'))return str(a)+str(b);
-  if(op=='=='||op=='!='){const r=isD(a)||isD(b)?num(a)==num(b):a===b;return op=='=='?r:!r}
-  const dd=isD(a)||isD(b),x=num(a),y=num(b);let r;
-  switch(op){case '+':r=x+y;break;case '-':r=x-y;break;case '*':r=x*y;break;
-   case '/':if(!dd){if(y==0)err('ArithmeticException: / by zero');r=Math.trunc(x/y)}else r=x/y;break;
-   case '%':if(!dd&&y==0)err('ArithmeticException: / by zero');r=x%y;break;
-   case '<':return x<y;case '>':return x>y;case '<=':return x<=y;case '>=':return x>=y}
-  return dd?new Dbl(r):r};
- const mkObj=cls=>{const o={c:cls,f:{}};for(let k=cls;k;k=k.sup)for(const f of k.fields)if(!f.m.static)o.f[f.n]=dflt(f.t);return o};
- const initF=(c,o)=>{for(const f of c.fields)if(!f.m.static&&f.init)o.f[f.n]=coerce(f.t,ev(f.init,{c,self:o,sc:Sc(null)}))};
- const needSuper=c=>{const p=c.sup;if(p&&p.ctors.length&&!p.ctors.some(k=>k.params.length==0))err('Implicit super constructor '+p.name+'() is undefined for default constructor. Must define an explicit constructor')};
- function construct(c,o,a){
-  if(!c.ctors.length){if(a.length)err('constructor '+c.name+' in class '+c.name+' cannot be applied to given types; required: no arguments, found: '+a.length+' argument'+(a.length>1?'s':''));
-   needSuper(c);if(c.sup)construct(c.sup,o,[]);initF(c,o);return}
-  const ct=pick(c.ctors,a);if(!ct)err('no suitable constructor found for '+c.name+' with '+a.length+' argument'+(a.length==1?'':'s'));
-  const sc=Sc(null);ct.params.forEach((p,i)=>decl_(sc,p.n,p.t,a[i]));const cx={c,self:o,sc};
-  let body=ct.body,f=body[0];
-  if(f&&f.s=='ex'&&f.e.e=='ctor'){const ar=f.e.a.map(x=>ev(x,cx));body=body.slice(1);
-   if(f.e.k=='this')construct(c,o,ar);else{if(c.sup)construct(c.sup,o,ar);else if(ar.length)err('constructor Object in class Object cannot be applied to given types');initF(c,o)}}
-  else{if(c.sup){if(c.sup.ctors.length&&!c.sup.ctors.some(k=>k.params.length==0))err('constructor '+c.sup.name+' in class '+c.sup.name+' cannot be applied to given types');construct(c.sup,o,[])}initF(c,o)}
-  for(const s of body){const r=ex(s,cx);if(r&&r.t=='ret')break}}
- function runM(M,self,a,cxc){const{m,c}=M;if(m.m.private&&c!==cxc.c)err(m.n+'() has private access in '+c.name);if(!m.body)err('abstract method '+m.n+'() cannot be called');
-  const sc=Sc(null);m.params.forEach((p,i)=>decl_(sc,p.n,p.t,a[i]));const cx={c,self,sc};
-  for(const s of m.body){const r=ex(s,cx);if(r&&r.t=='ret')return m.t=='void'?undefined:coerce(m.t,r.v)}return undefined}
- function store(t,v,cx){
-  if(t.e=='name'){const r=look(cx.sc,t.n);if(r){r.v=coerce(r.t,v);return r.v}
-   if(cx.self){const f=findF(cx.self.c,t.n);if(f){chk(f,cx,t.n);return cx.self.f[t.n]=coerce(f.d.t,v)}}
-   const s=findS(cx.c,t.n);if(s)return s.o[t.n]=v;err('cannot find symbol: variable '+t.n)}
-  if(t.e=='mem'){const o=ev(t.o,cx);if(!o||!o.c)err('NullPointerException');const f=findF(o.c,t.n);if(!f)err('cannot find symbol: variable '+t.n);chk(f,cx,t.n);return o.f[t.n]=coerce(f.d.t,v)}
-  if(t.e=='idx'){const a=ev(t.o,cx),i=ev(t.i,cx);if(i<0||i>=a.length)err('ArrayIndexOutOfBoundsException: Index '+i+' out of bounds for length '+a.length);return a[i]=isD(a[i])&&typeof v=='number'?new Dbl(v):v}
-  err('unexpected type: required variable')}
- const sysout=(n,a)=>{if(n=='println')out+=(a.length?str(a[0]):'')+'\n';else if(n=='print')out+=str(a[0]);else if(n=='printf'||n=='format')out+=fmt(a[0],a.slice(1));else err('cannot find symbol: method '+n);if(out.length>2e5)err('Output limit exceeded')};
- const sc2=n=>{const w=()=>{while(ip<inp.length&&/\s/.test(inp[ip]))ip++};
-  switch(n){
-   case 'nextInt':case 'nextLong':{w();const m=/^[+-]?\d+/.exec(inp.slice(ip));if(!m){if(ip>=inp.length)err('NoSuchElementException');err('InputMismatchException')}ip+=m[0].length;return parseInt(m[0])}
-   case 'nextDouble':{w();const m=/^[+-]?\d*\.?\d+/.exec(inp.slice(ip));if(!m){if(ip>=inp.length)err('NoSuchElementException');err('InputMismatchException')}ip+=m[0].length;return new Dbl(parseFloat(m[0]))}
-   case 'next':{w();const m=/^\S+/.exec(inp.slice(ip));if(!m)err('NoSuchElementException');ip+=m[0].length;return m[0]}
-   case 'nextLine':{if(ip>=inp.length)err('NoSuchElementException: No line found');const j=inp.indexOf('\n',ip);let l;if(j<0){l=inp.slice(ip);ip=inp.length}else{l=inp.slice(ip,j);ip=j+1}return l.replace(/\r$/,'')}
-   case 'hasNext':return /\S/.test(inp.slice(ip));case 'hasNextLine':return ip<inp.length;case 'hasNextInt':return /^\s*-?\d+/.test(inp.slice(ip));case 'close':return undefined}
-  err('cannot find symbol: method '+n+'() in Scanner')};
- const strM=(s,n,a)=>{switch(n){case 'length':return s.length;case 'charAt':if(a[0]<0||a[0]>=s.length)err('StringIndexOutOfBoundsException: index '+a[0]+', length '+s.length);return s[a[0]];
-  case 'equals':return s===a[0];case 'equalsIgnoreCase':return typeof a[0]=='string'&&s.toLowerCase()==a[0].toLowerCase();case 'isEmpty':return s.length==0;
-  case 'toUpperCase':return s.toUpperCase();case 'toLowerCase':return s.toLowerCase();case 'trim':return s.trim();case 'substring':return a.length>1?s.substring(a[0],a[1]):s.substring(a[0]);
-  case 'contains':return s.includes(a[0]);case 'indexOf':return s.indexOf(a[0]);case 'startsWith':return s.startsWith(a[0]);case 'endsWith':return s.endsWith(a[0]);case 'concat':return s+a[0];
-  case 'compareTo':return s<a[0]?-1:s>a[0]?1:0;case 'toString':return s;case 'split':return s.split(new RegExp(a[0]));case 'replace':return s.split(a[0]).join(a[1])}
-  err('cannot find symbol: method '+n+'() in String')};
- function callOn(t,n,a,cx){
-  if(t===null||t===undefined)err('NullPointerException: Cannot invoke "'+n+'()" because value is null');
-  if(typeof t=='string')return strM(t,n,a);
-  if(t.sc)return sc2(n);
-  if(t.c){const M=findM(t.c,n,a);if(M)return runM(M,t,a,cx);if(n=='toString')return str(t);if(n=='equals')return t===a[0];if(n=='hashCode')return 366712642}
-  if(isD(t)||typeof t=='number'){if(n=='intValue')return Math.trunc(num(t));if(n=='doubleValue')return new Dbl(num(t));if(n=='toString')return str(t);if(n=='equals')return num(t)==num(a[0])}
-  err('cannot find symbol: method '+n+'()')}
- function staticCall(cn,n,a,cx){const k=classes[cn];
-  if(k){const M=findM(k,n,a);if(!M)err('cannot find symbol: method '+n+'() in class '+cn);return runM(M,null,a,cx)}
-  const x=a[0],y=a[1];
-  switch(cn+'.'+n){
-   case 'Math.max':case 'Math.min':{const r=(n=='max'?Math.max:Math.min)(num(x),num(y));return isD(x)||isD(y)?new Dbl(r):r}
-   case 'Math.abs':return isD(x)?new Dbl(Math.abs(x.v)):Math.abs(x);
-   case 'Math.sqrt':return new Dbl(Math.sqrt(num(x)));case 'Math.pow':return new Dbl(Math.pow(num(x),num(y)));
-   case 'Math.round':return Math.round(num(x));case 'Math.floor':return new Dbl(Math.floor(num(x)));case 'Math.ceil':return new Dbl(Math.ceil(num(x)));
-   case 'Integer.parseInt':case 'Integer.valueOf':{const v=String(x).trim();if(!/^[-+]?\d+$/.test(v))err('NumberFormatException: For input string: "'+x+'"');return parseInt(v,10)}
-   case 'Double.parseDouble':case 'Double.valueOf':{const v=parseFloat(x);if(isNaN(v))err('NumberFormatException: For input string: "'+x+'"');return new Dbl(v)}
-   case 'String.valueOf':case 'Integer.toString':case 'Double.toString':return str(x);
-   case 'String.format':return fmt(x,a.slice(1));
-   case 'System.exit':throw new Exit();
-   case 'Character.isDigit':return /\d/.test(x);case 'Character.isLetter':return /[A-Za-z]/.test(x)}
-  err('cannot find symbol: '+cn+'.'+n)}
- const isCls=(e,cx)=>e.e=='name'&&!look(cx.sc,e.n)&&!(cx.self&&findF(cx.self.c,e.n))&&!findS(cx.c,e.n);
- function call(e,cx){const a=e.a.map(x=>ev(x,cx));
-  if(e.o){const o=e.o;
-   if(o.e=='mem'&&o.o.e=='name'&&o.o.n=='System'&&(o.n=='out'||o.n=='err')){if(o.n=='out')sysout(e.n,a);return undefined}
-   if(isCls(o,cx))return staticCall(o.n,e.n,a,cx);
-   return callOn(ev(o,cx),e.n,a,cx)}
-  if(cx.self){const M=findM(cx.self.c,e.n,a);if(M)return runM(M,cx.self,a,cx)}
-  const M=findM(cx.c,e.n,a);if(!M)err('cannot find symbol: method '+e.n+'()');
-  if(!M.m.m.static)err('non-static method '+e.n+'() cannot be referenced from a static context');return runM(M,null,a,cx)}
- function mkArr(d,i,t){const n=d[i];if(n<0)err('NegativeArraySizeException');return Array.from({length:n},()=>i+1<d.length?mkArr(d,i+1,t):dflt(t))}
- function ev(e,cx){switch(e.e){
-  case 'lit':return e.v;
-  case 'name':{const r=look(cx.sc,e.n);if(r)return r.v;
-   if(cx.self){const f=findF(cx.self.c,e.n);if(f){chk(f,cx,e.n);return cx.self.f[e.n]}}
-   const s=findS(cx.c,e.n);if(s)return s.o[e.n];err('cannot find symbol: variable '+e.n)}
-  case 'this':return cx.self;
-  case 'un':{const v=ev(e.x,cx);if(e.op=='!')return !v;if(e.op=='-')return isD(v)?new Dbl(-v.v):-v;return v}
-  case 'bin':if(e.op=='&&')return ev(e.l,cx)&&ev(e.r,cx);if(e.op=='||')return ev(e.l,cx)||ev(e.r,cx);return binop(e.op,ev(e.l,cx),ev(e.r,cx));
-  case 'tern':return ev(e.c,cx)?ev(e.a,cx):ev(e.b,cx);
-  case 'cast':{const v=ev(e.x,cx),x=typeof v=='string'?v.charCodeAt(0):num(v);switch(e.t){case 'int':case 'long':case 'short':case 'byte':return Math.trunc(x);case 'double':case 'float':return new Dbl(x);case 'char':return String.fromCharCode(x)}return v}
-  case 'asg':{if(e.op=='=')return store(e.l,ev(e.r,cx),cx);const cur=ev(e.l,cx);let v=binop(e.op[0],cur,ev(e.r,cx));if(isD(v)&&!isD(cur))v=Math.trunc(v.v);return store(e.l,v,cx)}
-  case 'inc':{const old=ev(e.x,cx),nv=binop(e.op=='++'?'+':'-',old,1);store(e.x,nv,cx);return e.pre?nv:old}
-  case 'idx':{const a=ev(e.o,cx),i=ev(e.i,cx);if(!a)err('NullPointerException');if(i<0||i>=a.length)err('ArrayIndexOutOfBoundsException: Index '+i+' out of bounds for length '+a.length);return a[i]}
-  case 'mem':{if(isCls(e.o,cx)){const cn=e.o.n;if(cn=='System'&&e.n=='in')return{in:1};if(cn=='Math'&&e.n=='PI')return new Dbl(Math.PI);if(cn=='Integer'&&e.n=='MAX_VALUE')return 2147483647;if(cn=='Integer'&&e.n=='MIN_VALUE')return -2147483648;
-    const s=classes[cn]&&findS(classes[cn],e.n);if(s)return s.o[e.n];err('cannot find symbol: '+cn+'.'+e.n)}
-   const o=ev(e.o,cx);if(Array.isArray(o)&&e.n=='length')return o.length;
-   if(o&&o.c){const f=findF(o.c,e.n);if(!f)err('cannot find symbol: variable '+e.n);chk(f,cx,e.n);return o.f[e.n]}err('NullPointerException')}
-  case 'new':{const a=e.a.map(x=>ev(x,cx));if(e.n=='Scanner')return{sc:1};if(e.n=='String')return str(a[0]??'');
-   const k=classes[e.n];if(!k)err('cannot find symbol: class '+e.n);if(k.m.abstract)err(e.n+' is abstract; cannot be instantiated');const o=mkObj(k);construct(k,o,a);return o}
-  case 'newarr':{if(e.lit)return ev(e.lit,cx);return mkArr(e.d.map(x=>ev(x,cx)),0,e.t)}
-  case 'alit':return e.v.map(x=>ev(x,cx));
-  case 'call':return call(e,cx);
-  case 'supc':{const a=e.a.map(x=>ev(x,cx));const M=cx.c.sup&&findM(cx.c.sup,e.n,a);if(!M)err('cannot find symbol: method '+e.n+'()');return runM(M,cx.self,a,cx)}
-  case 'ctor':err('call to '+e.k+' must be first statement in constructor')}}
- function ex(s,cx){if(s&&s.line)activeLine=s.line;if(++steps>MAX)err('Time Limit Exceeded (possible infinite loop)');
-  switch(s.s){
-   case 'blk':{const c2={c:cx.c,self:cx.self,sc:Sc(cx.sc)};for(const x of s.b){const r=ex(x,c2);if(r)return r}return null}
-   case 'var':for(const d of s.it)decl_(cx.sc,d.n,d.t,d.init?ev(d.init,cx):dflt(d.t));return null;
-   case 'ex':ev(s.e,cx);return null;
-   case 'if':return ev(s.c,cx)?ex(s.a,cx):s.b?ex(s.b,cx):null;
-   case 'while':while(ev(s.c,cx)){const r=ex(s.b,cx);if(r){if(r.t=='brk')break;if(r.t=='ret')return r}if(++steps>MAX)err('Time Limit Exceeded (possible infinite loop)')}return null;
-   case 'for':{const c2={c:cx.c,self:cx.self,sc:Sc(cx.sc)};if(s.init)ex(s.init,c2);while(!s.c||ev(s.c,c2)){const r=ex(s.b,c2);if(r){if(r.t=='brk')break;if(r.t=='ret')return r}s.u.forEach(u=>ev(u,c2));if(++steps>MAX)err('Time Limit Exceeded (possible infinite loop)')}return null}
-   case 'each':{for(const x of ev(s.it,cx)){const c2={c:cx.c,self:cx.self,sc:Sc(cx.sc)};decl_(c2.sc,s.n,s.t,x);const r=ex(s.b,c2);if(r){if(r.t=='brk')break;if(r.t=='ret')return r}}return null}
-   case 'ret':return{t:'ret',v:s.e?ev(s.e,cx):undefined};
-   case 'brk':return{t:'brk'};case 'cnt':return{t:'cnt'}}}
- for(const c of Object.values(classes))for(const f of c.fields)if(f.m.static)c.statics[f.n]=f.init?coerce(f.t,ev(f.init,{c,self:null,sc:Sc(null)})):dflt(f.t);
- let main=null;for(const c of Object.values(classes)){const m=c.methods.find(x=>x.n=='main'&&x.m.static);if(m){main={m,c};break}}
- if(!main)err('error: no main method found');
- runM(main,null,[[]],{c:main.c});
- return{out,err:null};
- }catch(e){
-  if(e instanceof Exit)return{out,err:null};
-  if(e instanceof JErr){
-   const message=e.message||'Unknown error';
-   const runtime=/ArithmeticException|NullPointerException|ArrayIndexOutOfBoundsException|StringIndexOutOfBoundsException|InputMismatchException|NoSuchElementException|NumberFormatException|NegativeArraySizeException|StackOverflowError/.test(message);
-   const tle=/Time Limit Exceeded/.test(message);
-   return{out,err:message,line:e.line||activeLine,kind:tle?'tle':runtime?'runtime':'compile'};
-  }
-  if(e instanceof RangeError)return{out,err:'StackOverflowError',line:activeLine,kind:'runtime'};
-  return{out,err:'internal error: '+e.message,line:activeLine,kind:'internal'}}
-}
-return{run}})();
+/* Real Java compiler/runtime: Judge0 CE + OpenJDK 17.
+   For production, self-host Judge0 CE and set this URL to your own HTTPS endpoint.
+   Do not place private API keys in a public HTML file. */
+const JUDGE0_BASE_URL='https://ce.judge0.com';
+const JUDGE0_LANGUAGE_ID=91; // Java (JDK 17.0.6), verified from the live Judge0 CE language list.
+const JUDGE0_POLL_DELAY_MS=650;
+const JUDGE0_MAX_POLLS=40;
+const waitMs=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+let runnerBusy=false;
 
+async function judge0Fetch(url,options={}){
+ const controller=new AbortController();
+ const timeout=setTimeout(()=>controller.abort(),15000);
+ try{
+  const requestHeaders={...(options.headers||{})};
+  if(options.body&&!requestHeaders['Content-Type']&&!requestHeaders['content-type'])requestHeaders['Content-Type']='application/json';
+  const response=await fetch(url,{...options,mode:'cors',credentials:'omit',referrerPolicy:'no-referrer',signal:controller.signal,headers:requestHeaders});
+  const raw=await response.text();
+  let data={};
+  try{data=raw?JSON.parse(raw):{}}catch(e){throw new Error('Judge0 returned an unreadable response ('+response.status+').')}
+  if(!response.ok){
+   const detail=data.error||data.message||data.description||raw||('HTTP '+response.status);
+   throw new Error('Judge0 API error ('+response.status+'): '+detail);
+  }
+  return data;
+ }catch(error){
+  if(error.name==='AbortError')throw new Error('The request to Judge0 timed out. Check the connection and try again.');
+  if(error instanceof TypeError)throw new Error('Could not connect to Judge0. Check your internet connection and browser CORS access, or configure your own Judge0 CE endpoint.');
+  throw error;
+ }finally{clearTimeout(timeout)}
+}
+
+function extractJavaLine(text){
+ const src=String(text||'');
+ const m=src.match(/Main\.java:(\d+):/)||src.match(/Main\.main\(Main\.java:(\d+)\)/);
+ return m?Number(m[1]):null;
+}
+
+async function exec(code,input){
+ try{
+  const payload={
+   source_code:code,
+   language_id:JUDGE0_LANGUAGE_ID,
+   stdin:String(input??''),
+   cpu_time_limit:2,
+   cpu_extra_time:1,
+   wall_time_limit:6,
+   memory_limit:128000,
+   stack_limit:64000,
+   max_file_size:1024
+  };
+  const created=await judge0Fetch(JUDGE0_BASE_URL+'/submissions?base64_encoded=false&wait=false',{
+   method:'POST',body:JSON.stringify(payload)
+  });
+  if(!created.token)throw new Error(created.error||'Judge0 did not return a submission token.');
+  const token=encodeURIComponent(created.token);
+  const fields='stdout,stderr,compile_output,message,status,time,memory,exit_code,exit_signal';
+  let result=null;
+  for(let attempt=0;attempt<JUDGE0_MAX_POLLS;attempt++){
+   await waitMs(JUDGE0_POLL_DELAY_MS);
+   result=await judge0Fetch(JUDGE0_BASE_URL+'/submissions/'+token+'?base64_encoded=false&fields='+fields,{method:'GET',headers:{}});
+   const statusId=result.status&&Number(result.status.id);
+   if(statusId!==1&&statusId!==2)break;
+   result=null;
+  }
+  if(!result)return{out:'',stderr:'',err:'Judge0 has not returned a finished result yet. Please try again in a moment.',kind:'runner',line:null};
+
+  const statusId=result.status?Number(result.status.id):0;
+  const stdout=result.stdout==null?'':String(result.stdout);
+  const stderr=result.stderr==null?'':String(result.stderr);
+  const compileOutput=result.compile_output==null?'':String(result.compile_output);
+  const message=result.message==null?'':String(result.message);
+  let err=null,kind=null;
+  if(statusId===5){err='Time Limit Exceeded';kind='tle'}
+  else if(statusId===6){err=compileOutput||stderr||message||'The Java compiler rejected the program.';kind='compile'}
+  else if(statusId>=7&&statusId<=12){err=stderr||message||('Java process failed: '+(result.status?.description||'runtime error'));kind='runtime'}
+  else if(statusId===13||statusId===0||statusId===14){err=message||'Judge0 could not complete this execution.';kind='runner'}
+  else if(result.exit_code!==null&&result.exit_code!==undefined&&Number(result.exit_code)!==0){err=stderr||message||('Java process exited with code '+result.exit_code);kind='runtime'}
+  const line=extractJavaLine(err||stderr||compileOutput);
+  return{
+   out:stdout,stderr,err,kind,line,
+   time:result.time==null?'':String(result.time),
+   memory:result.memory==null?'':String(result.memory),
+   status:result.status?.description||'Finished'
+  };
+ }catch(error){
+  return{out:'',stderr:'',err:error&&error.message?error.message:String(error),kind:'network',line:null};
+ }
+}
 
 const PROBS=[
 {id:1,t:'Product Review Submission and Display',lv:'Easy',
@@ -1443,47 +1280,104 @@ function setLeftTab(tab){document.querySelectorAll('[data-left-tab]').forEach(b=
  }
 }
 function syncHeader(){const idx=PROBS.findIndex(p=>p.id===cur.id);g('iprev').disabled=idx<=0;g('inext').disabled=idx>=PROBS.length-1;const saved=store.get('jlab_bookmark_'+cur.id)==='1';g('ibook').classList.toggle('saved',saved);g('ibook').setAttribute('aria-pressed',String(saved));g('ibook').title=saved?'Remove bookmark':'Bookmark problem'}
-function openP(id){cur=PROBS.find(p=>p.id==id);if(!cur)return;setEditorInstructions(false);closeSuggestions();updateEditorStatus('Autocomplete: words already used in this code · clipboard off');editorErrorLine=null;g('it').textContent=cur.t;g('ilv').textContent=cur.lv.toUpperCase();g('idesc').innerHTML=desc(cur);g('idesc').scrollTop=0;g('ed').value=store.get('jlab_code_'+cur.id)||cur.start;g('ires').innerHTML='<div class="hint">Run your code to see the output and test case results here.</div>';
+function openP(id){if(cur&&!g('ide').hidden)persistEditorDraft();cur=PROBS.find(p=>p.id==id);if(!cur)return;setEditorInstructions(false);closeSuggestions();updateEditorStatus('Type to get Java suggestions · Ctrl+Space for all matches');editorErrorLine=null;g('it').textContent=cur.t;g('ilv').textContent=cur.lv.toUpperCase();g('idesc').innerHTML=desc(cur);g('idesc').scrollTop=0;g('ed').value=store.get('jlab_code_'+cur.id)||cur.start;resetEditorHistory();g('ires').innerHTML='<div class="hint">Run your code to see the output and test case results here.</div>';
  g('cin').value=cur.samples[0].i;highlightEditor();setMobileView('desc');setTestTab('results');setLeftTab('description');syncHeader();g('ide').hidden=false;document.body.style.overflow='hidden';gut();if(window.matchMedia('(min-width: 901px)').matches)g('ed').focus()}
-function closeP(){setEditorInstructions(false);g('ide').hidden=true;document.body.style.overflow='';grid()}
-function exec(code,input){const r=JI.run(code,input+'\n');return{out:r.out,err:r.err,line:r.line,kind:r.kind}}
+function closeP(){persistEditorDraft();setEditorInstructions(false);g('ide').hidden=true;document.body.style.overflow='';grid()}
 function diagnostic(r){
  if(!r.err)return '';
- const msg=String(r.err),line=r.line||null;
- if(r.kind==='tle')return '<div class="diagnostic tle"><div class="diag-head">Time Limit Exceeded</div><pre>Time Limit Exceeded</pre><div class="diag-hint">Your program did not finish within the runner limit. Check while/for loop conditions and make sure each loop can eventually stop.</div></div>';
- if(r.kind==='runtime'){
-  let m=msg.match(/^(?:java\.lang\.)?([A-Za-z]+(?:Exception|Error))(?::\s*(.*))?$/);
-  let type=m?m[1]:'RuntimeException',detail=m&&m[2]?m[2]:msg;
-  const packageName=['InputMismatchException','NoSuchElementException'].includes(type)?'java.util.':'java.lang.';
-  let trace='Exception in thread "main" '+packageName+type+': '+detail;
-  if(line)trace+='\n\tat Main.main(Main.java:'+line+')';
-  return '<div class="diagnostic"><div class="diag-head">Runtime Error · '+esc(type)+'</div><pre>'+esc(trace)+'</pre><div class="diag-hint">This error happened while your program was executing. Check the highlighted line and the values used in that operation.</div></div>';
- }
- if(r.kind==='compile'){
-  let detail=msg.replace(/^syntax error:\s*/i,'').replace(/^error:\s*/i,'');
-  if(/reached end of file while parsing/i.test(detail))detail='reached end of file while parsing';
-  const loc='Main.java'+(line?':'+line:'')+': error: ';
-  return '<div class="diagnostic compile"><div class="diag-head">Compilation Error</div><pre>'+esc(loc+detail)+'</pre><div class="diag-hint">The code could not be compiled. Check the spelling of identifiers, braces, parentheses, semicolons, data types and constructor declarations.</div></div>';
- }
- return '<div class="diagnostic"><div class="diag-head">Runner Error</div><pre>'+esc(msg)+(line?'\n at Main.java:'+line:'')+'</pre><div class="diag-hint">The built-in learning runner could not process this program. It supports the Java features used in these exercises, but it is not a full javac compiler.</div></div>';
+ const msg=String(r.err);
+ if(r.kind==='tle')return '<div class="diagnostic tle"><div class="diag-head">Time Limit Exceeded</div><pre>'+esc(msg)+'</pre><div class="diag-hint">The Java execution service reached the configured time limit. Check whether your loop can finish.</div></div>';
+ if(r.kind==='runtime')return '<div class="diagnostic"><div class="diag-head">Runtime Error · OpenJDK 17</div><pre>'+esc(msg)+'</pre><div class="diag-hint">This is the runtime diagnostic returned by Java. Check the exception type, message and stack trace.</div></div>';
+ if(r.kind==='compile')return '<div class="diagnostic compile"><div class="diag-head">Compilation Error · javac</div><pre>'+esc(msg)+'</pre><div class="diag-hint">OpenJDK could not compile the submitted source. Review the exact compiler messages above, including file names and line numbers.</div></div>';
+ if(r.kind==='network')return '<div class="diagnostic"><div class="diag-head">Java execution service unavailable</div><pre>'+esc(msg)+'</pre><div class="diag-hint">This page uses Judge0 CE. Check your internet connection or configure JUDGE0_BASE_URL to point to your own Judge0 CE server.</div></div>';
+ return '<div class="diagnostic"><div class="diag-head">Execution Error</div><pre>'+esc(msg)+'</pre><div class="diag-hint">The Java execution service could not complete this program.</div></div>';
 }
-function card(t,k,r,show){const ok=!r.err&&norm(r.out)===norm(t.o);
- let status=ok?'✓ Passed':r.kind==='tle'?'Time Limit Exceeded':r.kind==='runtime'?'Runtime Error':r.kind==='compile'?'Compile Error':r.err?'✗ Error':'✗ Wrong Answer';
+
+function card(t,k,r,show){
+ const ok=!r.err&&norm(r.out)===norm(t.o);
+ let status=ok?'✓ Passed':r.kind==='tle'?'Time Limit Exceeded':r.kind==='runtime'?'Runtime Error':r.kind==='compile'?'Compile Error':r.kind==='network'?'Service Unavailable':r.err?'✗ Error':'✗ Wrong Answer';
  let h='<div class="rc '+(ok?'p':'f')+'"><div class="rh"><b>'+k+'</b><span class="st">'+status+'</span></div>';
- if(show)h+='<div class="rl">Input</div><pre class="io">'+esc(t.i)+'</pre><div class="rl">Expected output</div><pre class="io">'+esc(t.o)+'</pre><div class="rl">Your output</div><pre class="io">'+esc(r.out)+'</pre>';
- if(r.err)h+=diagnostic(r);return{ok,h:h+'</div>'}}
-function saveSubmission(passed,total){let hist=[];try{hist=JSON.parse(store.get('jlab_submissions')||'[]')}catch(e){};hist.unshift({id:cur.id,accepted:passed===total,passed,total,when:new Date().toLocaleString()});store.set('jlab_submissions',JSON.stringify(hist.slice(0,100)))}
-function runAll(sub){const code=g('ed').value;store.set('jlab_code_'+cur.id,code);let pass=0,total=0,html='',firstErrorLine=null,firstError=null;
- const addCase=(t,label,show)=>{const r=exec(code,t.i);if(!firstError&&r.err)firstError=r;if(!firstErrorLine&&r.err&&r.line)firstErrorLine=r.line;const c=card(t,label,r,show);total++;if(c.ok)pass++;html+=c.h};
- cur.samples.forEach((t,i)=>addCase(t,'Sample Case '+(i+1),true));
- if(sub)cur.hidden.forEach((t,i)=>addCase(t,'Hidden Test Case '+(i+1),false));
- editorErrorLine=firstErrorLine;gut();highlightEditor();
- const all=pass===total;let summary=all?(sub?'🎉 Accepted! All '+total+' test cases passed.':'✓ All '+total+' sample cases passed. Press Submit to run hidden tests.'):firstError?(firstError.kind==='runtime'?'Runtime Error. The program stopped while executing. See the exception and stack trace below.':firstError.kind==='compile'?'Compilation Error. Fix the Java syntax or declaration error shown below.':firstError.kind==='tle'?'Time Limit Exceeded. Check whether your loop can finish.':'Runner Error. See the diagnostic details below.'):'Wrong Answer. '+pass+'/'+total+' test cases passed.';
- let sum='<div class="sum '+(all?'p':'f')+'">'+summary+(all?'':' <span style="opacity:.8">('+pass+'/'+total+' passed)</span>')+'</div>';
- if(sub){saveSubmission(pass,total);if(all){done.add(cur.id);store.set('jlab_ok_'+cur.id,'1');}}
- g('ires').innerHTML=sum+html;g('ires').scrollTop=0;setTestTab('results');setMobileView('test');if(sub)setLeftTab('submissions');}
-function runCustom(){const r=exec(g('ed').value,g('cin').value);editorErrorLine=r.err?(r.line||null):null;gut();highlightEditor();g('ires').innerHTML='<div class="rc '+(r.err?'f':'p')+'"><div class="rh"><b>Custom run</b><span class="st">'+(r.err?(r.kind==='runtime'?'Runtime Error':r.kind==='compile'?'Compile Error':r.kind==='tle'?'Time Limit Exceeded':'✕ Error'):'✓ Finished')+'</span></div><div class="rl">Output</div><pre class="io">'+esc(r.out)+'</pre>'+(r.err?diagnostic(r):'')+'</div>';setTestTab('results');setMobileView('test')}
-function resetCode(){closeSuggestions();editorErrorLine=null;g('ed').value=cur.start;store.set('jlab_code_'+cur.id,'');gut();highlightEditor();g('ires').innerHTML='<div class="hint">Starter code restored. Write your solution and run it again.</div>'}
+ if(show){
+  h+='<div class="rl">Input</div><pre class="io">'+esc(t.i)+'</pre>';
+  h+='<div class="rl">Expected output</div><pre class="io">'+esc(t.o)+'</pre>';
+  h+='<div class="rl">Console output · System.out</div><pre class="io console-output">'+(r.out?esc(r.out):'<span class="console-empty">(No output printed)</span>')+'</pre>';
+  if(r.stderr&&!r.err)h+='<div class="rl">Standard error · System.err</div><pre class="io">'+esc(r.stderr)+'</pre>';
+ }
+ if(r.err)h+=diagnostic(r);
+ if(r.time||r.memory)h+='<div class="rl">Execution: '+(r.time?r.time+' s':'—')+' · Memory: '+(r.memory?Math.round(Number(r.memory)/1024)+' MB':'—')+'</div>';
+ return{ok,h:h+'</div>'};
+}
+function saveSubmission(passed,total){
+ let hist=[];try{hist=JSON.parse(store.get('jlab_submissions')||'[]')}catch(e){}
+ hist.unshift({id:cur.id,accepted:passed===total,passed,total,when:new Date().toLocaleString()});
+ store.set('jlab_submissions',JSON.stringify(hist.slice(0,100)));
+}
+function setRunnerBusy(busy,label){
+ runnerBusy=busy;
+ ['irun','isub','icus'].forEach(id=>{const el=g(id);if(el)el.disabled=busy});
+ updateEditorStatus(busy?label:'Type to get Java suggestions · Ctrl+Space for all matches');
+}
+async function runAll(sub){
+ if(runnerBusy||!cur)return;
+ const code=g('ed').value;
+ store.set('jlab_code_'+cur.id,code);
+ const cases=cur.samples.map((t,i)=>({t,label:'Sample Case '+(i+1),show:true}));
+ if(sub)cur.hidden.forEach((t,i)=>cases.push({t,label:'Hidden Test Case '+(i+1),show:false}));
+ setRunnerBusy(true,'Compiling with OpenJDK 17…');
+ g('ires').innerHTML='<div class="hint">Compiling and running your Java program with OpenJDK 17. System.out.println() output will appear here…</div>';
+ setTestTab('results');setMobileView('test');
+ try{
+  let pass=0,total=0,html='',firstError=null,firstErrorLine=null;
+  for(let i=0;i<cases.length;i++){
+   const item=cases[i];
+   updateEditorStatus('OpenJDK 17 · '+item.label+' ('+(i+1)+'/'+cases.length+')');
+   const r=await exec(code,item.t.i);
+   if(!firstError&&r.err)firstError=r;
+   if(!firstErrorLine&&r.err&&r.line)firstErrorLine=r.line;
+   const rendered=card(item.t,item.label,r,item.show);
+   if(rendered.ok)pass++;
+   total++;
+   html+=rendered.h;
+   if(r.kind==='compile'||r.kind==='network'||r.kind==='runner')break;
+  }
+  editorErrorLine=firstErrorLine;gut();highlightEditor();
+  const all=pass===cases.length;
+  let summary=all?(sub?'🎉 Accepted! All '+cases.length+' test cases passed.':'✓ All '+cases.length+' sample cases passed. Press Submit to run hidden tests.'):
+   firstError?(firstError.kind==='runtime'?'Runtime Error. See the Java stack trace below.':firstError.kind==='compile'?'Compilation Error. See the javac messages below.':firstError.kind==='tle'?'Time Limit Exceeded.':firstError.kind==='network'?'Java execution service unavailable. See the connection details below.':'Java execution service error. See the details below.'):
+   'Wrong Answer. '+pass+'/'+cases.length+' test cases passed.';
+  if(total<cases.length)summary+=' Remaining test cases were not run.';
+  const sum='<div class="sum '+(all?'p':'f')+'">'+summary+(all?'':' <span style="opacity:.8">('+pass+'/'+cases.length+' passed)</span>')+'</div>';
+  if(sub){saveSubmission(pass,cases.length);if(all){done.add(cur.id);store.set('jlab_ok_'+cur.id,'1');}}
+  g('ires').innerHTML=sum+html;g('ires').scrollTop=0;
+  if(sub)setLeftTab('submissions');
+ }catch(error){
+  g('ires').innerHTML='<div class="sum f">Execution failed</div>'+diagnostic({err:error.message||String(error),kind:'network'});
+ }finally{setRunnerBusy(false)}
+}
+async function runCustom(){
+ if(runnerBusy||!cur)return;
+ const code=g('ed').value,input=g('cin').value;
+ store.set('jlab_code_'+cur.id,code);
+ setRunnerBusy(true,'Running custom input with OpenJDK 17…');
+ g('ires').innerHTML='<div class="hint">Running your Java program with the custom input…</div>';
+ try{
+  const r=await exec(code,input);
+  editorErrorLine=r.err?(r.line||null):null;gut();highlightEditor();
+  let html='<div class="rc '+(r.err?'f':'p')+'"><div class="rh"><b>Custom run · OpenJDK 17</b><span class="st">'+(r.err?(r.kind==='runtime'?'Runtime Error':r.kind==='compile'?'Compile Error':r.kind==='tle'?'Time Limit Exceeded':r.kind==='network'?'Service Unavailable':'✕ Error'):'✓ Finished')+'</span></div>';
+  html+='<div class="rl">Console output · System.out</div><pre class="io console-output">'+(r.out?esc(r.out):'<span class="console-empty">(No output printed)</span>')+'</pre>';
+  if(r.stderr&&!r.err)html+='<div class="rl">Standard error · System.err</div><pre class="io">'+esc(r.stderr)+'</pre>';
+  if(r.err)html+=diagnostic(r);
+  if(r.time||r.memory)html+='<div class="rl">Execution: '+(r.time?r.time+' s':'—')+' · Memory: '+(r.memory?Math.round(Number(r.memory)/1024)+' MB':'—')+'</div>';
+  g('ires').innerHTML=html+'</div>';
+ }catch(error){g('ires').innerHTML=diagnostic({err:error.message||String(error),kind:'network'})}
+ finally{setRunnerBusy(false);setTestTab('results');setMobileView('test')}
+}
+function resetCode(){
+ closeSuggestions();editorErrorLine=null;
+ const before=editorSnapshot();g('ed').value=cur.start;g('ed').setSelectionRange(0,0);
+ commitProgrammaticEditorEdit(before);store.set('jlab_code_'+cur.id,'');
+ refreshEditor(false);g('ires').innerHTML='<div class="hint">Starter code restored. Write your solution and run it again.</div>';
+}
 
 document.addEventListener('click',e=>{const b=e.target.closest('[data-lab]');if(b)openP(b.dataset.lab)});
 g('ix').onclick=closeP;g('irun').onclick=()=>runAll(false);g('isub').onclick=()=>runAll(true);g('resetEditor').onclick=resetCode;
@@ -1506,19 +1400,83 @@ document.querySelectorAll('[data-mobile-view]').forEach(b=>{if(b.tagName==='BUTT
 document.querySelectorAll('[data-left-tab]').forEach(b=>b.addEventListener('click',()=>setLeftTab(b.dataset.leftTab)));
 document.querySelectorAll('[data-test-tab]').forEach(b=>b.addEventListener('click',()=>setTestTab(b.dataset.testTab)));
 g('icus').onclick=runCustom;
-function refreshEditor(){editorErrorLine=null;gut();highlightEditor();if(cur)store.set('jlab_code_'+cur.id,g('ed').value);updateSuggestions()}
+let editorPaintFrame=0,editorPaintNeedsSuggestions=false,editorSaveTimer=0;
+function scheduleEditorPaint(showSuggestions=false){
+ editorPaintNeedsSuggestions=editorPaintNeedsSuggestions||showSuggestions;
+ if(editorPaintFrame)return;
+ editorPaintFrame=requestAnimationFrame(()=>{
+  editorPaintFrame=0;gut();highlightEditor();
+  const shouldSuggest=editorPaintNeedsSuggestions;editorPaintNeedsSuggestions=false;
+  if(shouldSuggest)updateSuggestions(false,true);
+ });
+}
+function persistEditorDraft(){
+ if(!cur)return;
+ clearTimeout(editorSaveTimer);store.set('jlab_code_'+cur.id,g('ed').value);
+}
+function refreshEditor(showSuggestions=false){
+ editorErrorLine=null;scheduleEditorPaint(showSuggestions);
+ if(cur){clearTimeout(editorSaveTimer);const id=cur.id;editorSaveTimer=setTimeout(()=>{
+   if(cur&&cur.id===id)store.set('jlab_code_'+id,g('ed').value);
+  },250);}
+}
+
+/* Explicit editor history keeps undo/redo reliable even for auto-pairs,
+   indentation and other programmatic edits. Typing bursts are grouped. */
+const EDITOR_HISTORY_LIMIT=250;
+let editorUndoStack=[],editorRedoStack=[],editorHistoryLast=null,editorHistoryGroup={type:'',time:0};
+function editorSnapshot(){const t=g('ed');return{value:t.value,start:t.selectionStart,end:t.selectionEnd}}
+function resetEditorHistory(){editorUndoStack=[];editorRedoStack=[];editorHistoryGroup={type:'',time:0};editorHistoryLast=editorSnapshot()}
+function pushEditorUndo(state){if(!state)return;editorUndoStack.push(state);if(editorUndoStack.length>EDITOR_HISTORY_LIMIT)editorUndoStack.shift()}
+function recordNativeEditorInput(e){
+ const now=editorSnapshot(),previous=editorHistoryLast||now;
+ if(previous.value!==now.value){
+  const type=e.inputType||'insertText',time=performance.now();
+  const groupable=['insertText','deleteContentBackward','deleteContentForward'].includes(type)&&
+    editorHistoryGroup.type===type&&time-editorHistoryGroup.time<700&&
+    previous.start===previous.end&&now.start===now.end;
+  if(!groupable)pushEditorUndo(previous);
+  editorRedoStack=[];editorHistoryGroup={type,time};
+ }
+ editorHistoryLast=now;
+}
+function commitProgrammaticEditorEdit(before){
+ const after=editorSnapshot();
+ if(before&&before.value!==after.value){pushEditorUndo(before);editorRedoStack=[];}
+ editorHistoryGroup={type:'',time:0};editorHistoryLast=after;
+}
+function restoreEditorHistory(from,to,label){
+ if(!from.length){updateEditorStatus('Nothing to '+label.toLowerCase());return}
+ const current=editorSnapshot(),target=from.pop();to.push(current);
+ const t=g('ed');t.value=target.value;
+ const start=Math.max(0,Math.min(t.value.length,target.start)),end=Math.max(start,Math.min(t.value.length,target.end));
+ t.setSelectionRange(start,end);editorHistoryGroup={type:'',time:0};editorHistoryLast=editorSnapshot();
+ closeSuggestions();refreshEditor(false);t.focus();updateEditorStatus(label+' complete');
+}
+function undoEditor(){restoreEditorHistory(editorUndoStack,editorRedoStack,'Undo')}
+function redoEditor(){restoreEditorHistory(editorRedoStack,editorUndoStack,'Redo')}
+
 let suggestionItems=[],suggestionIndex=0,suggestionTokenStart=-1,suggestionTokenEnd=-1,suggestionPrefix='',suggestionForced=false;
 function updateEditorStatus(msg){const el=g('editorStatus');if(el)el.textContent=msg}
-function closeSuggestions(){const box=g('edSuggest');if(!box)return;box.hidden=true;box.innerHTML='';suggestionItems=[];suggestionIndex=0;suggestionTokenStart=-1;suggestionTokenEnd=-1;suggestionForced=false;g('ed').setAttribute('aria-expanded','false');g('ed').removeAttribute('aria-activedescendant')}
+function closeSuggestions(){editorPaintNeedsSuggestions=false;const box=g('edSuggest');if(!box)return;box.hidden=true;box.innerHTML='';suggestionItems=[];suggestionIndex=0;suggestionTokenStart=-1;suggestionTokenEnd=-1;suggestionForced=false;g('ed').setAttribute('aria-expanded','false');g('ed').removeAttribute('aria-activedescendant')}
 function codeIdentifiers(src){const clean=src.replace(/\/\*[\s\S]*?\*\/|\/\/[^\n]*|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'/g,' ');return [...new Set((clean.match(/[A-Za-z_$][\w$]*/g)||[]))]}
+const JAVA_COMPLETIONS=[
+ ['abstract','keyword'],['boolean','type'],['break','keyword'],['byte','type'],['case','keyword'],['catch','keyword'],['char','type'],['class','keyword'],['continue','keyword'],['default','keyword'],['do','keyword'],['double','type'],['else','keyword'],['enum','keyword'],['extends','keyword'],['final','keyword'],['finally','keyword'],['float','type'],['for','keyword'],['if','keyword'],['implements','keyword'],['import','keyword'],['instanceof','keyword'],['int','type'],['interface','keyword'],['long','type'],['new','keyword'],['package','keyword'],['private','keyword'],['protected','keyword'],['public','keyword'],['return','keyword'],['short','type'],['static','keyword'],['super','keyword'],['switch','keyword'],['this','keyword'],['throw','keyword'],['throws','keyword'],['try','keyword'],['void','type'],['while','keyword'],
+ ['String','type'],['Object','type'],['System','class'],['Scanner','class'],['Math','class'],['Arrays','class'],['ArrayList','class'],['List','type'],['Map','type'],['Set','type'],['HashMap','class'],['Integer','class'],['Double','class'],['Boolean','class'],['StringBuilder','class'],['Exception','class'],['RuntimeException','class'],
+ ['main','method'],['args','parameter'],['println','method'],['print','method'],['printf','method'],['nextInt','method'],['nextDouble','method'],['nextLine','method'],['next','method'],['hasNext','method'],['length','method'],['size','method'],['equals','method'],['equalsIgnoreCase','method'],['charAt','method'],['substring','method'],['split','method'],['parseInt','method'],['parseDouble','method'],['valueOf','method'],['toString','method'],['out','field'],['in','field'],['err','field'],['close','method']
+].map(([name,kind])=>({name,kind}));
 function getSuggestions(prefix,src){
- // Deliberately learn completions only from identifiers already typed in this
- // problem's editor. No preset Java keyword, class, method or library catalog.
- const p=prefix.toLowerCase();
- return codeIdentifiers(src)
-  .filter(name=>name.toLowerCase().startsWith(p)&&name.toLowerCase()!==p)
-  .slice(0,10)
-  .map(name=>({name,kind:'in code'}));
+ const p=prefix.toLowerCase(),seen=new Set(),matches=[];
+ const add=(name,kind)=>{
+  const key=name.toLowerCase();
+  if(!key.startsWith(p)||key===p||seen.has(key))return;
+  seen.add(key);matches.push({name,kind});
+ };
+ // Offer familiar Java/JDK completions first, followed by names the learner
+ // has already declared in this exercise.
+ JAVA_COMPLETIONS.forEach(x=>add(x.name,x.kind));
+ codeIdentifiers(src).forEach(name=>add(name,'in code'));
+ return matches.slice(0,12);
 }
 function positionSuggestionBox(start){
  const t=g('ed'),box=g('edSuggest'),cs=getComputedStyle(t),lineStart=t.value.lastIndexOf('\n',start-1)+1,lineText=t.value.slice(lineStart,start),lineNo=t.value.slice(0,start).split('\n').length-1;
@@ -1535,14 +1493,13 @@ function positionSuggestionBox(start){
 function renderSuggestions(items,start,prefix,forced=false,tokenEnd=start+prefix.length){
  const box=g('edSuggest');suggestionItems=items;suggestionIndex=0;suggestionTokenStart=start;suggestionTokenEnd=tokenEnd;suggestionPrefix=prefix;suggestionForced=forced;
  if(!items.length){closeSuggestions();return}
- box.innerHTML='<div class="suggest-head">Used in this code <span style="float:right;text-transform:none;letter-spacing:0">↑ ↓ navigate · Tab accept</span></div>'+items.map((x,i)=>'<button type="button" id="ed-suggestion-'+i+'" class="suggest-item'+(i===0?' active':'')+'" role="option" aria-selected="'+(i===0?'true':'false')+'" data-suggest-index="'+i+'"><span class="suggest-name">'+esc(x.name)+'</span><span class="suggest-kind">'+esc(x.kind)+'</span></button>').join('');
+ box.innerHTML='<div class="suggest-head">Java &amp; in-code suggestions <span style="float:right;text-transform:none;letter-spacing:0">↑ ↓ navigate · Tab accept</span></div>'+items.map((x,i)=>'<button type="button" id="ed-suggestion-'+i+'" class="suggest-item'+(i===0?' active':'')+'" role="option" aria-selected="'+(i===0?'true':'false')+'" data-suggest-index="'+i+'"><span class="suggest-name">'+esc(x.name)+'</span><span class="suggest-kind">'+esc(x.kind)+'</span></button>').join('');
  box.hidden=false;g('ed').setAttribute('aria-expanded','true');g('ed').setAttribute('aria-activedescendant','ed-suggestion-0');positionSuggestionBox(g('ed').selectionStart);
- box.querySelectorAll('[data-suggest-index]').forEach(row=>{
-  row.addEventListener('mouseenter',()=>setSuggestionIndex(Number(row.dataset.suggestIndex)));
-  row.addEventListener('mousedown',e=>{e.preventDefault();acceptSuggestion(Number(row.dataset.suggestIndex))});
- });
  updateEditorStatus('↑ ↓ navigate · PgUp / PgDn jump · Tab / Enter accept');
 }
+// One delegated handler keeps autocomplete lightweight as the list is refreshed.
+g('edSuggest').addEventListener('pointerover',e=>{const row=e.target.closest('[data-suggest-index]');if(row)setSuggestionIndex(Number(row.dataset.suggestIndex))});
+g('edSuggest').addEventListener('mousedown',e=>{const row=e.target.closest('[data-suggest-index]');if(row){e.preventDefault();acceptSuggestion(Number(row.dataset.suggestIndex))}});
 function setSuggestionIndex(i){
  if(!suggestionItems.length)return;
  suggestionIndex=(i+suggestionItems.length)%suggestionItems.length;
@@ -1560,23 +1517,24 @@ function setSuggestionIndex(i){
  }
  g('ed').setAttribute('aria-activedescendant',active?'ed-suggestion-'+suggestionIndex:'');
 }
-function acceptSuggestion(i=suggestionIndex){const item=suggestionItems[i];if(!item)return;const t=g('ed'),start=suggestionTokenStart,end=Math.max(start,suggestionTokenEnd);if(start<0)return;const value=item.name;t.setRangeText(value,start,end,'end');closeSuggestions();t.focus();refreshEditor();updateEditorStatus('Inserted '+value);}
-function updateSuggestions(force=false){
+function acceptSuggestion(i=suggestionIndex){const item=suggestionItems[i];if(!item)return;const t=g('ed'),before=editorSnapshot(),start=suggestionTokenStart,end=Math.max(start,suggestionTokenEnd);if(start<0)return;const value=item.name;t.setRangeText(value,start,end,'end');commitProgrammaticEditorEdit(before);closeSuggestions();t.focus();refreshEditor(false);updateEditorStatus('Inserted '+value);}
+function updateSuggestions(force=false,fromTyping=false){
  const t=g('ed');if(document.activeElement!==t){if(!force)closeSuggestions();return}
  const start=t.selectionStart,end=t.selectionEnd,src=t.value;
  if(start!==end){closeSuggestions();return}
- if(editorLexicalState(src,start)!=='normal'){closeSuggestions();updateEditorStatus('Autocomplete: words already used in this code · clipboard off');return}
+ if(!force&&!fromTyping){closeSuggestions();return}
+ if(editorLexicalState(src,start)!=='normal'){closeSuggestions();updateEditorStatus('Type to get Java suggestions · Ctrl+Space for all matches');return}
  const before=src.slice(0,start),m=before.match(/[A-Za-z_$][\w$]*$/);
  if(!m){
   if(force){const items=getSuggestions('',src);renderSuggestions(items,start,'',true,start);return}
-  closeSuggestions();updateEditorStatus('Autocomplete: words already used in this code · clipboard off');return;
+  closeSuggestions();updateEditorStatus('Type to get Java suggestions · Ctrl+Space for all matches');return;
  }
  const prefix=m[0],tokenStart=start-prefix.length,rest=src.slice(start).match(/^[A-Za-z_$][\w$]*/),tokenEnd=start+(rest?rest[0].length:0);
  const items=getSuggestions(prefix,src);
- if(!items.length){closeSuggestions();updateEditorStatus('Autocomplete: words already used in this code · clipboard off');return}
+ if(!items.length){closeSuggestions();updateEditorStatus('Type to get Java suggestions · Ctrl+Space for all matches');return}
  renderSuggestions(items,tokenStart,prefix,force,tokenEnd);
 }
-function replaceEditorRange(text,start,end,caret){const t=g('ed');t.setRangeText(text,start,end,'select');const pos=caret==null?start+text.length:caret;t.setSelectionRange(pos,pos);refreshEditor()}
+function replaceEditorRange(text,start,end,caret){const t=g('ed'),before=editorSnapshot();t.setRangeText(text,start,end,'select');const pos=caret==null?start+text.length:caret;t.setSelectionRange(pos,pos);commitProgrammaticEditorEdit(before);refreshEditor(false)}
 function editorLineBounds(src,start,end){
  const first=start<=0?0:src.lastIndexOf('\n',start-1)+1;
  const probe=end>start&&src[end-1]==='\n'?end-1:end;
@@ -1585,11 +1543,11 @@ function editorLineBounds(src,start,end){
  return {start:first,end:nl<0?src.length:nl+1};
 }
 function applyEditorDocument(next,selectionStart,selectionEnd=selectionStart){
- const t=g('ed'),max=next.length;
+ const t=g('ed'),before=editorSnapshot(),max=next.length;
  closeSuggestions();
  t.setRangeText(next,0,t.value.length,'end');
  const a=Math.max(0,Math.min(max,selectionStart)),b=Math.max(a,Math.min(max,selectionEnd));
- t.setSelectionRange(a,b);refreshEditor();t.focus();
+ t.setSelectionRange(a,b);commitProgrammaticEditorEdit(before);refreshEditor(false);t.focus();
 }
 function selectedLineBlock(src,start,end){const r=editorLineBounds(src,start,end);return {...r,block:src.slice(r.start,r.end),relativeStart:start-r.start,relativeEnd:end-r.start};}
 function editorCommentLines(){
@@ -1658,10 +1616,13 @@ function handleVsCodeShortcut(e,src,start,end){
 }
 function editorLexicalState(src,pos){let state='normal',escape=false;for(let i=0;i<pos;i++){const c=src[i],n=src[i+1];if(state==='line'){if(c==='\n')state='normal';continue}if(state==='block'){if(c==='*'&&n==='/'){state='normal';i++}continue}if(state==='string'||state==='char'){if(escape){escape=false;continue}if(c==='\\'){escape=true;continue}if((state==='string'&&c==='"')||(state==='char'&&c==="'"))state='normal';continue}if(c==='/'&&n==='/'){state='line';i++;continue}if(c==='/'&&n==='*'){state='block';i++;continue}if(c==='"')state='string';else if(c==="'")state='char'}return state}
 function editorIndent(src,pos){const ls=src.lastIndexOf('\n',pos-1)+1;const line=src.slice(ls,pos);return (line.match(/^\s*/) || [''])[0]}
-g('ed').addEventListener('input',refreshEditor);
+g('ed').addEventListener('input',e=>{recordNativeEditorInput(e);refreshEditor(true)});
 g('ed').addEventListener('scroll',syncEditorScroll);
 g('ed').addEventListener('keydown',e=>{
  const t=e.target,src=t.value,start=t.selectionStart,end=t.selectionEnd,selected=start!==end,box=g('edSuggest'),hasSuggestions=!box.hidden&&suggestionItems.length>0;
+ const mod=e.ctrlKey||e.metaKey,key=e.key.toLowerCase();
+ if(mod&&!e.altKey&&key==='z'){e.preventDefault();e.stopPropagation();if(e.shiftKey)redoEditor();else undoEditor();return}
+ if(mod&&!e.altKey&&!e.shiftKey&&key==='y'){e.preventDefault();e.stopPropagation();redoEditor();return}
  if(handleVsCodeShortcut(e,src,start,end))return;
  if((e.ctrlKey||e.metaKey)&&['c','x','v'].includes(e.key.toLowerCase())||e.shiftKey&&e.key==='Insert'||e.ctrlKey&&e.key==='Insert'){e.preventDefault();updateEditorStatus('Copy / paste blocked');return}
  if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();closeSuggestions();runAll(false);return}
@@ -1697,8 +1658,10 @@ g('ed').addEventListener('keydown',e=>{
  }
  if(((e.key==='}'||e.key===')'||e.key===']')&&state==='normal'&&src[start]===e.key)||((e.key==='"'&&state==='string'&&src[start]==='"')||(e.key==="'"&&state==='char'&&src[start]==="'"))){e.preventDefault();t.setSelectionRange(start+1,start+1)}
 });
-/* Fallback for mobile keyboards that dispatch beforeinput without a usable keydown. */
+/* Catch browser or OS undo/redo commands that arrive through beforeinput. */
 g('ed').addEventListener('beforeinput',e=>{
+ if(e.inputType==='historyUndo'){e.preventDefault();undoEditor();return}
+ if(e.inputType==='historyRedo'){e.preventDefault();redoEditor();return}
  if(['insertFromPaste','insertFromDrop','deleteByCut'].includes(e.inputType)){e.preventDefault();updateEditorStatus('Copy / paste blocked');return}
  if(e.inputType!=='insertText'||!e.data||e.data.length!==1)return;
  const t=e.target,src=t.value,start=t.selectionStart,end=t.selectionEnd,selected=start!==end,key=e.data,state=editorLexicalState(src,start);
@@ -1710,15 +1673,13 @@ g('ed').addEventListener('beforeinput',e=>{
   e.preventDefault();t.setSelectionRange(start+1,start+1);
  }
 });
-/* Keep the visible syntax layer and suggestions in sync with caret movement.
-   Do not rebuild the list on ArrowUp/ArrowDown keyup: doing so reset the active
-   row to item 1 immediately after each keydown and made lower suggestions unreachable. */
+/* Keep syntax highlighting in sync with caret movement, but never trigger
+   autocomplete just because the learner clicks or moves the cursor over a word. */
 g('ed').addEventListener('keyup',e=>{
- highlightEditor();
- if(!g('edSuggest').hidden && ['ArrowUp','ArrowDown','PageUp','PageDown','Home','End','Enter','Tab','Escape'].includes(e.key))return;
- updateSuggestions();
+ if(!g('edSuggest').hidden && ['ArrowUp','ArrowDown','PageDown','PageUp','Home','End','Enter','Tab','Escape'].includes(e.key))return;
+ scheduleEditorPaint(false);
 });
-['click','mouseup','select'].forEach(type=>g('ed').addEventListener(type,()=>{highlightEditor();updateSuggestions()}));
+['click','mouseup','select'].forEach(type=>g('ed').addEventListener(type,()=>{closeSuggestions();scheduleEditorPaint(false)}));
 /* This is a typing-practice editor: clipboard transfer is intentionally disabled. */
 ['copy','cut','paste'].forEach(type=>g('ed').addEventListener(type,e=>{e.preventDefault();updateEditorStatus('Copy / paste blocked')}));
 g('ed').addEventListener('contextmenu',e=>{e.preventDefault();updateEditorStatus('Clipboard actions blocked')});
@@ -1728,6 +1689,7 @@ g('ed').addEventListener('drop',e=>{e.preventDefault();updateEditorStatus('Code 
 /* Drag handles: resize the description/editor split and the editor/results split. */
 function attachSplitter(el,axis){let active=false;el.addEventListener('pointerdown',e=>{if(!window.matchMedia('(min-width: 901px)').matches)return;active=true;el.classList.add('dragging');el.setPointerCapture?.(e.pointerId);e.preventDefault();});el.addEventListener('pointermove',e=>{if(!active)return;const body=g('idebody'),right=g('rightpane');if(axis==='x'){const r=body.getBoundingClientRect();const x=Math.max(280,Math.min(r.width-390,e.clientX-r.left));body.style.gridTemplateColumns=x+'px 6px minmax(0,1fr)';}else{const r=right.getBoundingClientRect();const y=Math.max(190,Math.min(r.height-170,e.clientY-r.top));right.style.gridTemplateRows=y+'px 6px minmax(160px,1fr)';}});const stop=()=>{active=false;el.classList.remove('dragging')};el.addEventListener('pointerup',stop);el.addEventListener('pointercancel',stop);el.addEventListener('keydown',e=>{const step=e.shiftKey?50:20;if(axis==='x'&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){const cols=getComputedStyle(g('idebody')).gridTemplateColumns.split(' ');let w=parseFloat(cols[0])||g('idebody').clientWidth*.35;w+=e.key==='ArrowRight'?step:-step;w=Math.max(280,Math.min(g('idebody').clientWidth-390,w));g('idebody').style.gridTemplateColumns=w+'px 6px minmax(0,1fr)';e.preventDefault()}else if(axis==='y'&&(e.key==='ArrowUp'||e.key==='ArrowDown')){const rows=getComputedStyle(g('rightpane')).gridTemplateRows.split(' ');let h=parseFloat(rows[0])||g('rightpane').clientHeight*.58;h+=e.key==='ArrowDown'?step:-step;h=Math.max(190,Math.min(g('rightpane').clientHeight-170,h));g('rightpane').style.gridTemplateRows=h+'px 6px minmax(160px,1fr)';e.preventDefault()}});}
 attachSplitter(g('splitV'),'x');attachSplitter(g('splitH'),'y');
+resetEditorHistory();
 addEventListener('keydown',e=>{
  if(g('ide').hidden||e.key!=='Escape')return;
  if(!g('editorInstructions').hidden){setEditorInstructions(false);g('editorHelp').focus();return;}
